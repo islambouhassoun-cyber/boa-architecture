@@ -1,0 +1,4285 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BOA ARCHITECTURE — Studio d'Architecture &amp; CMS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600;700&amp;family=Geist:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #ffffff;
+  --text: #050505;
+  --text-muted: #666666;
+  --border: #000000;
+  --border-fine: rgba(0, 0, 0, 0.18);
+  --safety-orange: #ff4d00;
+  --surface: #f7f7f7;
+  --surface-alt: #ececec;
+}
+[data-theme="dark"] {
+  --bg: #0c0d0e;
+  --text: #ffffff;
+  --text-muted: #949599;
+  --border: #ffffff;
+  --border-fine: rgba(255, 255, 255, 0.2);
+  --safety-orange: #ff5500;
+  --surface: #141518;
+  --surface-alt: #1e2024;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+.mono { font-family: 'Geist Mono', monospace; }
+a { color: inherit; text-decoration: none; cursor: pointer; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+/* EDIT ADMIN BAR */
+#edit-admin-bar {
+  display: none;
+  position: fixed;
+  top: 64px;
+  left: 0;
+  right: 0;
+  z-index: 10001;
+  background: var(--safety-orange);
+  color: #000;
+  padding: 10px 24px;
+  border-bottom: 2px solid #000;
+  font-family: 'Geist Mono', monospace;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+}
+body.is-editing #edit-admin-bar { display: flex; }
+.admin-color-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #ffffff;
+  color: #000000;
+  padding: 4px 10px;
+  border: 1.5px solid #000;
+}
+.color-gradient-bar {
+  width: 110px;
+  height: 16px;
+  border: 1px solid #000;
+  background: linear-gradient(90deg, #ff0000 0%, #ff8800 16%, #ffff00 33%, #00cc44 50%, #0066ff 67%, #8800ff 83%, #ff0088 100%);
+  cursor: crosshair;
+  position: relative;
+}
+.color-hex-input {
+  width: 72px;
+  padding: 2px 5px;
+  border: 1px solid #000;
+  font-family: 'Geist Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: #000;
+  background: #f7f7f7;
+  text-transform: uppercase;
+  outline: none;
+}
+.custom-color-picker-input {
+  width: 22px;
+  height: 20px;
+  border: 1px solid #000;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+}
+.btn-reset-color {
+  background: #ff4d00;
+  color: #000;
+  border: 1px solid #000;
+  padding: 2px 6px;
+  font-family: 'Geist Mono', monospace;
+  font-size: 9.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.btn-save-export {
+  background: #000;
+  color: #fff;
+  border: 1px solid #000;
+  padding: 6px 14px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  transition: all 0.15s ease;
+}
+.btn-save-export:hover { opacity: 0.85; transform: translateY(-1px); }
+
+body.is-editing [contenteditable="true"] {
+  outline: 2px dashed var(--safety-orange) !important;
+  background: rgba(255, 77, 0, 0.08);
+  cursor: text;
+}
+.image-upload-wrapper { position: relative; }
+.btn-replace-img {
+  display: none;
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: #000;
+  color: #fff;
+  border: 1px solid var(--safety-orange);
+  padding: 5px 11px;
+  font-family: 'Geist Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  z-index: 70;
+}
+body.is-editing .btn-replace-img { display: inline-block; }
+.btn-replace-img:hover { background: var(--safety-orange); color: #000; }
+.hidden-file-input { display: none; }
+
+.btn-delete-item {
+  display: none;
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #ff2200;
+  color: #fff;
+  border: 1px solid #000;
+  padding: 5px 9px;
+  font-family: 'Geist Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  z-index: 70;
+}
+body.is-editing .btn-delete-item { display: inline-block; }
+
+/* ==================== GLOBAL PERMANENT FIXED HEADER ==================== */
+header.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10000;
+  background: var(--bg);
+  border-bottom: 2px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 24px;
+  height: 64px;
+}
+.brand-group { display: flex; align-items: center; gap: 12px; cursor: pointer; user-select: none; }
+.logo-square {
+  width: 44px;
+  height: 44px;
+  border: none;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  background: transparent;
+  flex-shrink: 0;
+}
+body.is-editing .logo-square {
+  outline: 1.5px dashed var(--safety-orange);
+}
+.logo-square img,
+.logo-square svg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.btn-replace-logo {
+  display: none;
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  color: #fff;
+  font-size: 11px;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  cursor: pointer;
+  border: none;
+}
+body.is-editing .btn-replace-logo {
+  display: flex;
+}
+.btn-replace-logo:hover {
+  background: var(--safety-orange);
+  color: #000;
+}
+.brand-name { font-weight: 800; font-size: 14px; }
+nav.main-nav { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+.nav-item-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  position: relative;
+}
+nav.main-nav a {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  transition: color 0.15s ease;
+  cursor: pointer;
+}
+nav.main-nav a:hover { color: var(--safety-orange); }
+.btn-nav-target, .btn-nav-del {
+  display: none;
+  font-family: 'Geist Mono', monospace;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 1px 4px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  line-height: 1;
+}
+.btn-nav-del {
+  background: #ff2200;
+  color: #fff;
+  border-color: #000;
+}
+body.is-editing .btn-nav-target,
+body.is-editing .btn-nav-del {
+  display: inline-block;
+}
+.btn-add-nav {
+  display: none;
+  background: var(--safety-orange);
+  color: #000;
+  border: 1px solid #000;
+  padding: 3px 8px;
+  font-family: 'Geist Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+body.is-editing .btn-add-nav {
+  display: inline-block;
+}
+
+.header-controls { display: flex; align-items: center; gap: 10px; }
+.theme-switch-btn, .lang-btn, .lock-edit-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 6px 12px;
+  font-family: 'Geist Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  transition: all 0.15s ease;
+}
+.lock-edit-btn {
+  display: none !important;
+}
+.lock-edit-btn.admin-authorized {
+  display: inline-block !important;
+}
+.theme-switch-btn:hover, .lang-btn:hover { background: var(--surface-alt); }
+.lock-edit-btn.unlocked {
+  background: var(--safety-orange);
+  color: #000;
+  border-color: #000;
+}
+.mobile-menu-toggle { display: none; }
+
+#mainHomePageView { padding-top: 64px; }
+body.is-editing #mainHomePageView { padding-top: 106px; }
+.full-screen-view { padding-top: 96px !important; }
+
+/* ==================== HERO DIAPORAMA + CONCENTRIC WAVE ==================== */
+section.hero-cinematic-sec {
+  position: relative;
+  width: 100%;
+  height: 68vh;
+  min-height: 520px;
+  max-height: 660px;
+  border-bottom: 2px solid var(--border);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 24px 32px 28px;
+  cursor: crosshair;
+}
+
+.hero-diaporama-container {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: scale(1.03);
+}
+.hero-slide.active {
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1), transform 6s ease-out;
+}
+
+.hero-dark-veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.25) 45%, rgba(0,0,0,0.8) 100%);
+  z-index: 1;
+}
+
+#heroRippleCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.hero-screen-layer {
+  position: relative;
+  z-index: 3;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  width: 100%;
+  pointer-events: none;
+}
+.hero-screen-layer * { pointer-events: auto; }
+
+.hero-top-bar-mono {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.hero-kicker-mono {
+  font-family: 'Geist Mono', monospace;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  color: rgba(255,255,255,0.95);
+}
+.hero-diapo-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.hero-nav-arrow {
+  border: 1px solid rgba(255,255,255,0.3);
+  background: rgba(0,0,0,0.3);
+  color: #fff;
+  padding: 4px 10px;
+  font-family: 'Geist Mono', monospace;
+  font-size: 12px;
+  transition: background 0.2s ease;
+}
+.hero-nav-arrow:hover { background: var(--safety-orange); color: #000; border-color: var(--safety-orange); }
+
+.hero-cinematic-center {
+  margin: auto auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.hero-cinematic-title {
+  font-size: clamp(2.8rem, 6.4vw, 5.8rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+  color: #ffffff;
+  text-transform: uppercase;
+  margin-bottom: 22px;
+}
+.hero-cinematic-buttons {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+}
+.btn-cinema-glass {
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: #ffffff;
+  padding: 10px 24px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: all 0.2s ease;
+}
+.btn-cinema-glass:hover {
+  background: var(--safety-orange);
+  color: #000000;
+  border-color: var(--safety-orange);
+}
+
+.hero-cinematic-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+}
+.hero-manifesto-unit {
+  max-width: 650px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: rgba(255,255,255,0.95);
+}
+.availability-cue-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  font-family: 'Geist Mono', monospace;
+  font-size: 11.5px;
+  color: rgba(255,255,255,0.9);
+}
+.dot-green-square {
+  width: 7px;
+  height: 7px;
+  background: #00ff66;
+  box-shadow: 0 0 10px #00ff66;
+  display: inline-block;
+  flex-shrink: 0;
+}
+.scroll-cue-txt {
+  font-family: 'Geist Mono', monospace;
+  font-size: 12.5px;
+  color: rgba(255,255,255,0.9);
+}
+
+.section-kicker {
+  font-family: 'Geist Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+/* 00 / PRESENTATION */
+section.presentation-sec {
+  padding: 60px 24px;
+  border-bottom: 2px solid var(--border);
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 40px;
+}
+.presentation-body {
+  font-size: clamp(1.2rem, 2vw, 1.8rem);
+  font-weight: 500;
+  line-height: 1.35;
+  max-width: 980px;
+}
+.btn-profile {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 24px;
+  font-family: 'Geist Mono', monospace;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text);
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 4px;
+}
+
+/* ==================== 01 / PROJETS MATRIX ==================== */
+section.projects-sec { border-bottom: 2px solid var(--border); }
+.projects-header-bar {
+  padding: 32px 24px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+.btn-action-primary {
+  display: none;
+  background: var(--safety-orange);
+  color: #000;
+  border: 2px solid #000;
+  padding: 8px 16px;
+  font-family: 'Geist Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+body.is-editing .btn-action-primary { display: inline-block; }
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 2px solid var(--border);
+  background-color: var(--border);
+  gap: 2px;
+}
+.project-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  cursor: pointer;
+}
+.project-square-media {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 2px solid var(--border);
+  background: #111;
+}
+.project-square-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+  display: block;
+}
+.project-card:hover .project-square-media img { transform: scale(1.03); }
+.project-num-stamp {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: #000;
+  color: #fff;
+  padding: 4px 10px;
+  font-family: 'Geist Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  z-index: 10;
+}
+body.is-editing .project-num-stamp {
+  left: 112px;
+}
+.project-meta-box {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--bg);
+}
+.project-category {
+  font-family: 'Geist Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.project-category-select {
+  display: none;
+  font-family: 'Geist Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  padding: 4px 8px;
+  border-radius: 3px;
+  margin-bottom: 4px;
+  outline: none;
+}
+body.is-editing .project-category-select { display: inline-block; }
+body.is-editing .project-category-label-display { display: none; }
+.project-title { font-size: 16px; font-weight: 700; }
+.project-place { font-family: 'Geist Mono', monospace; font-size: 12px; color: var(--text-muted); }
+
+/* ==================== 3-PROJECT AVANT / APRES CAROUSEL ==================== */
+section.slider-compare-sec {
+  border-bottom: 2px solid var(--border);
+  background: var(--surface);
+  padding: 48px 0;
+  overflow: hidden;
+}
+.compare-carousel-stage {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  padding: 24px 0;
+  width: 100%;
+}
+.carousel-card {
+  position: relative;
+  border: none;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+  background: #000;
+}
+.carousel-card.is-side {
+  width: 240px;
+  height: 420px;
+  opacity: 0.38;
+  filter: grayscale(80%) brightness(0.65);
+  transform: scale(0.92);
+}
+.carousel-card.is-side:hover {
+  opacity: 0.85;
+  filter: grayscale(15%) brightness(0.95);
+  transform: scale(0.95);
+}
+.carousel-card.is-active {
+  width: 840px;
+  height: 520px;
+  opacity: 1;
+  filter: none;
+  transform: scale(1);
+  box-shadow: 0 20px 45px rgba(0,0,0,0.24);
+}
+.side-preview-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.active-slider-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  overflow: hidden;
+}
+.slider-img-after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.slider-clip-before {
+  position: absolute;
+  inset: 0;
+  width: 50%;
+  height: 100%;
+  overflow: hidden;
+  border-right: 2px solid var(--safety-orange);
+  z-index: 5;
+}
+.slider-clip-before img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 840px;
+  max-width: none;
+  object-fit: cover;
+}
+.slider-handle-bar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 4px;
+  background: var(--safety-orange);
+  z-index: 20;
+  cursor: ew-resize;
+  transform: translateX(-50%);
+}
+.slider-handle-knob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 42px;
+  height: 42px;
+  background: var(--safety-orange);
+  color: #000;
+  border: 2px solid #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Geist Mono', monospace;
+  font-size: 13px;
+  font-weight: 800;
+  border-radius: 4px;
+}
+.badge-stamp-avant, .badge-stamp-apres {
+  position: absolute;
+  bottom: 18px;
+  background: #000;
+  color: #fff;
+  padding: 5px 12px;
+  font-family: 'Geist Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  z-index: 25;
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 3px;
+}
+.badge-stamp-avant { left: 18px; }
+.badge-stamp-apres { right: 18px; }
+
+/* ==================== VOIR TOUS LES PROJETS BANNER ==================== */
+.banner-all-projects {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 34px 24px;
+  background: var(--bg);
+  color: var(--text);
+  border-bottom: 2px solid var(--border);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.banner-all-projects:hover {
+  background: #000000;
+  color: #ffffff;
+}
+[data-theme="dark"] .banner-all-projects:hover {
+  background: #ffffff !important;
+  color: #000000 !important;
+}
+.banner-title {
+  font-size: clamp(2rem, 4.2vw, 3.4rem);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  text-align: left;
+}
+.banner-arrow {
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* ==================== OUTILS STRIP ==================== */
+section.tools-strip-sec { border-bottom: 2px solid var(--border); }
+.tools-grid {
+  display: grid;
+  grid-template-columns: 180px repeat(9, 1fr);
+  border-top: 2px solid var(--border);
+}
+.tool-header-cell {
+  padding: 20px;
+  border-right: 2px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--surface);
+}
+.tool-item-cell {
+  position: relative;
+  padding: 20px 8px;
+  border-right: 2px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: background-color 0.15s ease;
+}
+.tool-item-cell:last-child { border-right: none; }
+.tool-item-cell:hover { background: rgba(255, 77, 0, 0.08); }
+.tool-icon-media {
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.tool-icon-media svg { width: 100%; height: 100%; fill: currentColor; }
+.tool-icon-media img { width: 100%; height: 100%; object-fit: contain; }
+.tool-label { font-family: 'Geist Mono', monospace; font-size: 10px; font-weight: 600; text-align: center; }
+
+/* ==================== 02 / SERVICES ==================== */
+section.services-sec { padding: 60px 24px; border-bottom: 2px solid var(--border); }
+.services-container { max-width: 1200px; margin: 0 auto; }
+.services-split-layout {
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  gap: 48px;
+  align-items: start;
+}
+.services-sticky-photo {
+  position: sticky;
+  top: 90px;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border: 2px solid var(--border);
+  overflow: hidden;
+}
+.services-sticky-photo img { width: 100%; height: 100%; object-fit: cover; }
+.services-list-stack { display: flex; flex-direction: column; }
+.service-row-item {
+  border-top: 1px solid var(--border-fine);
+  padding: 24px 0;
+  display: grid;
+  grid-template-columns: 36px 1fr 52px;
+  gap: 20px;
+  align-items: start;
+}
+.service-row-item:first-child { border-top: 2px solid var(--border); }
+.service-num { font-family: 'Geist Mono', monospace; font-size: 13px; font-weight: 700; color: var(--safety-orange); }
+.service-body h3 { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+.service-body p { font-size: 13px; color: var(--text-muted); line-height: 1.5; margin-bottom: 10px; }
+.service-deliverables { font-family: 'Geist Mono', monospace; font-size: 11px; }
+.service-deliverables dt { font-weight: 700; text-transform: uppercase; color: var(--text-muted); display: inline; }
+.service-deliverables dd { display: inline; margin-left: 6px; }
+.service-icon-box {
+  width: 48px;
+  height: 48px;
+  border: 2px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  position: relative;
+  transition: all 0.2s ease;
+  background: var(--bg);
+}
+.service-icon-box svg { width: 100%; height: 100%; stroke: currentColor; fill: none; stroke-width: 1.8; }
+.service-icon-box img { width: 100%; height: 100%; object-fit: contain; }
+.service-row-item:hover .service-icon-box {
+  background: var(--safety-orange);
+  color: #000;
+  border-color: var(--safety-orange);
+}
+
+/* ==================== 03 / TRAVAUX PERSONNELS ==================== */
+section.personal-sec { border-bottom: 2px solid var(--border); }
+.personal-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 2px solid var(--border);
+}
+.personal-card {
+  padding: 44px 28px;
+  border-right: 2px solid var(--border);
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.personal-card:last-child { border-right: none; }
+.personal-card:hover { background: var(--safety-orange); color: #000; }
+.personal-title { font-size: 26px; font-weight: 800; }
+
+/* ==================== 04 / DEMANDE DE PROJET ==================== */
+section.enquiry-sec { padding: 60px 24px; border-bottom: 2px solid var(--border); }
+.enquiry-container { max-width: 1000px; margin: 0 auto; }
+.enquiry-table {
+  border: 2px solid var(--border);
+  border-collapse: collapse;
+  width: 100%;
+}
+.table-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid var(--border);
+}
+.table-cell {
+  padding: 16px 20px;
+  border-right: 1px solid var(--border);
+}
+.table-cell:last-child { border-right: none; }
+.cell-label {
+  font-family: 'Geist Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  color: var(--text-muted);
+}
+.table-input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--text);
+  outline: none;
+}
+textarea.table-input {
+  resize: none;
+  line-height: 1.5;
+}
+.enquiry-footer-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+.btn-submit-orange {
+  background: var(--safety-orange);
+  color: #000;
+  border: 1px solid #000;
+  padding: 12px 28px;
+  font-family: 'Geist Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  transition: opacity 0.15s ease;
+}
+.btn-submit-orange:hover { opacity: 0.9; }
+
+/* ==================== 05 / CONTACT ACCORDION ==================== */
+section.contact-accordion-sec {
+  background: var(--safety-orange);
+  color: #000;
+  border-bottom: 2px solid #000;
+  overflow: hidden;
+  position: relative;
+}
+.contact-accordion-header {
+  padding: 16px 24px 10px;
+  font-family: 'Geist Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.contact-accordion-row {
+  display: flex;
+  border-top: 2px solid #000;
+  height: 150px;
+}
+.contact-col {
+  flex: 1;
+  padding: 18px 20px;
+  border-right: 2px solid #000;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #000;
+  overflow: hidden;
+  transition: flex 0.45s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease;
+  white-space: nowrap;
+  position: relative;
+}
+.contact-col:last-child { border-right: none; }
+.contact-col:hover {
+  flex: 2.5;
+  background: var(--safety-orange);
+  filter: brightness(1.08);
+}
+.contact-icon-circle {
+  width: 38px;
+  height: 38px;
+  border: 2px solid #000;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Geist Mono', monospace;
+  font-size: 14px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+.contact-col-meta {
+  display: none;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  overflow: hidden;
+  margin-top: 8px;
+  text-align: center;
+}
+.contact-col:hover .contact-col-meta {
+  display: flex;
+}
+.contact-col-meta strong {
+  font-size: 14.5px;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.contact-col-meta strong.contact-email-txt {
+  font-size: clamp(10px, 1.05vw, 13px);
+  letter-spacing: -0.02em;
+  white-space: normal;
+  word-break: break-all;
+  line-height: 1.25;
+}
+.contact-arrow-indicator {
+  display: none;
+  font-size: 18px;
+  margin-top: 6px;
+}
+.contact-col:hover .contact-arrow-indicator {
+  display: block;
+}
+
+.btn-edit-contact-link {
+  display: none;
+  margin-top: 10px;
+  background: #000;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  padding: 5px 12px;
+  font-family: 'Geist Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 4px;
+  cursor: pointer;
+  z-index: 100;
+  position: relative;
+  pointer-events: auto;
+  transition: all 0.15s ease;
+}
+.btn-edit-contact-link:hover {
+  background: #ffffff;
+  color: #000000;
+  border-color: #000000;
+  transform: translateY(-1px);
+}
+body.is-editing .btn-edit-contact-link {
+  display: inline-block;
+}
+
+/* MINIMALIST CONTACT LINK MODAL */
+#contactLinkModal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 100005;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+#contactLinkModal.is-open {
+  display: flex;
+}
+.contact-modal-window {
+  background: var(--bg);
+  color: var(--text);
+  border: 2px solid var(--border);
+  padding: 28px;
+  width: 100%;
+  max-width: 480px;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.4);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: relative;
+}
+.contact-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border-fine);
+  padding-bottom: 12px;
+}
+.contact-modal-title {
+  font-family: 'Geist Mono', monospace;
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--safety-orange);
+}
+.contact-modal-close {
+  font-size: 18px;
+  cursor: pointer;
+  color: var(--text-muted);
+}
+.contact-modal-close:hover { color: var(--text); }
+.contact-modal-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.contact-modal-label {
+  font-family: 'Geist Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.contact-modal-input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13.5px;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+.contact-modal-input:focus {
+  border-color: var(--safety-orange);
+}
+.contact-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 8px;
+}
+.btn-modal-cancel {
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  font-family: 'Geist Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+}
+.btn-modal-cancel:hover { background: var(--surface-alt); }
+.btn-modal-save {
+  padding: 8px 18px;
+  border: 1px solid #000;
+  background: var(--safety-orange);
+  color: #000;
+  font-family: 'Geist Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+}
+.btn-modal-save:hover { opacity: 0.9; }
+
+/* SUBPAGE SCREENS */
+.full-screen-view {
+  display: none;
+  min-height: 100vh;
+  padding: 40px 24px 80px;
+  background: var(--bg);
+}
+.full-screen-view.is-visible { display: block; }
+.subpage-container { max-width: 1200px; margin: 0 auto; }
+.btn-back-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: 2px solid var(--border);
+  color: var(--text);
+  padding: 10px 20px;
+  font-family: 'Geist Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 40px;
+}
+.btn-back-nav:hover { background: var(--safety-orange); color: #000; }
+
+/* TEAM SECTION */
+.team-grid-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 32px;
+}
+.team-card-member {
+  border: 2px solid var(--border);
+  background: var(--surface);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+.team-portrait-box {
+  width: 100%;
+  aspect-ratio: 1 / 1.1;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 2px solid var(--border);
+  background: #111;
+}
+.team-portrait-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.team-details-box {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* PROJECT DETAIL VIEW SPECIFICATIONS */
+.specs-table-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: 2px solid var(--border);
+  margin-bottom: 40px;
+  background: var(--surface);
+}
+.spec-box { padding: 16px 20px; border-right: 1px solid var(--border); }
+.spec-box:last-child { border-right: none; }
+.spec-label {
+  font-family: 'Geist Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+.spec-val { font-size: 14px; font-weight: 700; }
+
+.slides-deck-list { display: flex; flex-direction: column; gap: 50px; }
+.slide-drawing-item {
+  border: none;
+  background: transparent;
+  position: relative;
+}
+.slide-drawing-media {
+  width: 100%;
+  max-height: 800px;
+  overflow: hidden;
+  border: none;
+  position: relative;
+  background: transparent;
+}
+.slide-drawing-media img {
+  width: 100%;
+  height: auto;
+  max-height: 800px;
+  object-fit: contain;
+  display: block;
+}
+.slide-caption-bar {
+  padding: 12px 0 0 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'Geist Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+}
+.slide-scale-badge {
+  background: transparent;
+  color: var(--text-muted);
+  padding: 0;
+  font-size: 11px;
+  border: none;
+}
+body.is-editing .slide-scale-badge {
+  background: #000;
+  color: #fff;
+  padding: 3px 8px;
+  border: 1px solid var(--border);
+}
+
+.creative-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.creative-card-item {
+  border: 2px solid var(--border);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+.creative-media-box {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-bottom: 2px solid var(--border);
+  position: relative;
+  background: #111;
+}
+.creative-media-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.creative-info-box {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ==================== CATEGORY FILTER BAR (ARCHIVE) ==================== */
+.archive-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 28px 0 32px 0;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-fine);
+}
+.filter-btn-pill {
+  padding: 6px 14px;
+  font-family: 'Geist Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  border-radius: 9999px;
+  transition: all 0.2s ease;
+  position: relative;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.filter-btn-pill:hover {
+  background: var(--surface-alt);
+}
+.filter-btn-pill.is-active {
+  background: var(--text);
+  color: var(--bg);
+}
+.btn-del-cat {
+  display: none;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--safety-orange);
+  cursor: pointer;
+  padding: 0 2px;
+}
+body.is-editing .btn-del-cat {
+  display: inline-block;
+}
+.btn-add-cat-pill {
+  display: none;
+  padding: 6px 14px;
+  background: var(--safety-orange);
+  color: #000;
+  border: 1px solid #000;
+  border-radius: 9999px;
+  font-family: 'Geist Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+body.is-editing .btn-add-cat-pill {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* ==================== IN-PROJECT AVANT / APRES SLIDE ==================== */
+.inproject-compare-wrapper {
+  position: relative;
+  width: 100%;
+  height: 580px;
+  overflow: hidden;
+  border: none;
+  background: #000;
+  user-select: none;
+}
+.inproject-after-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.inproject-clip-before {
+  position: absolute;
+  inset: 0;
+  width: 50%;
+  height: 100%;
+  overflow: hidden;
+  border-right: 2px solid var(--safety-orange);
+  z-index: 5;
+}
+.inproject-clip-before img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  min-width: 1200px;
+  max-width: none;
+  object-fit: cover;
+}
+.inproject-slider-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 3px;
+  background: var(--safety-orange);
+  z-index: 20;
+  cursor: ew-resize;
+  transform: translateX(-50%);
+}
+.inproject-handle-knob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 36px;
+  height: 36px;
+  background: var(--safety-orange);
+  color: #000;
+  border: 2px solid #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Geist Mono', monospace;
+  font-size: 12px;
+  font-weight: 800;
+  border-radius: 4px;
+}
+.slide-type-switcher-bar {
+  display: none;
+  position: absolute;
+  top: 10px;
+  right: 120px;
+  z-index: 80;
+  gap: 6px;
+}
+body.is-editing .slide-type-switcher-bar {
+  display: flex;
+}
+.btn-type-switch {
+  background: #000;
+  color: #fff;
+  border: 1px solid var(--border-fine);
+  padding: 4px 8px;
+  font-family: 'Geist Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+}
+.btn-type-switch.active-type {
+  background: var(--safety-orange);
+  color: #000;
+  border-color: #000;
+}
+
+/* ========================================================
+   RESPONSIVE DESIGN STRICTLY ON PHONES (@media max-width: 768px)
+======================================================== */
+@media (max-width: 768px) {
+  header.site-header {
+    padding: 0 14px;
+    height: 50px;
+  }
+  .logo-square {
+    width: 34px;
+    height: 34px;
+  }
+  .brand-name {
+    font-size: 12px;
+  }
+  .theme-switch-btn, .lang-btn, .lock-edit-btn {
+    padding: 4px 8px;
+    font-size: 10px;
+  }
+  #mainHomePageView {
+    padding-top: 50px;
+  }
+  body.is-editing #mainHomePageView {
+    padding-top: 92px;
+  }
+  .full-screen-view {
+    padding-top: 64px !important;
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+  }
+  .mobile-menu-toggle {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text);
+    width: 28px;
+    height: 28px;
+    font-size: 14px;
+  }
+  nav.main-nav {
+    display: none;
+    position: fixed;
+    top: 50px;
+    left: 0;
+    right: 0;
+    background: var(--bg);
+    border-bottom: 2px solid var(--border);
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 14px 18px;
+    gap: 12px;
+    z-index: 999;
+  }
+  nav.main-nav.is-open {
+    display: flex;
+  }
+
+  /* 1. APP-LIKE FRAMED HERO CARD (DOES NOT TAKE WHOLE SCREEN) */
+  section.hero-cinematic-sec {
+    width: calc(100% - 24px);
+    margin: 10px 12px 14px;
+    height: 270px;
+    min-height: 270px;
+    max-height: 270px;
+    border: 2px solid var(--border);
+    border-radius: 0 !important;
+    padding: 14px 16px;
+  }
+  .hero-kicker-mono,
+  .hero-manifesto-unit,
+  .scroll-cue-txt {
+    display: none !important;
+  }
+  .hero-top-bar-mono {
+    justify-content: flex-end;
+  }
+  .hero-nav-arrow {
+    padding: 2px 7px;
+    font-size: 10px;
+    border-radius: 0 !important;
+  }
+  .hero-cinematic-title {
+    font-size: clamp(1.65rem, 7.5vw, 2.2rem);
+    margin-bottom: 12px;
+    letter-spacing: -0.02em;
+  }
+  .hero-cinematic-buttons {
+    flex-direction: row;
+    width: 100%;
+    max-width: 270px;
+    gap: 8px;
+  }
+  .btn-cinema-glass {
+    flex: 1;
+    font-size: 10px;
+    padding: 8px 10px;
+    text-align: center;
+    border-radius: 0 !important;
+  }
+  .hero-cinematic-bottom {
+    display: none !important;
+  }
+
+  /* 00 / PRESENTATION: ULTRA COMPACT APP SUMMARY */
+  section.presentation-sec {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 16px 14px;
+  }
+  .presentation-body {
+    font-size: 0.88rem;
+    line-height: 1.35;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .btn-profile {
+    margin-top: 8px;
+    font-size: 11px;
+  }
+
+  /* 01 / PROJECTS: ONLY 1 FEATURED PROJECT ON HOMEPAGE TO SAVE SPACE */
+  .projects-header-bar {
+    padding: 16px 14px 10px;
+  }
+  .projects-header-bar h2 {
+    font-size: 18px;
+  }
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+  #homepageProjectsGrid .project-card:not(:first-child) {
+    display: none !important;
+  }
+  body.is-editing #homepageProjectsGrid .project-card:not(:first-child) {
+    display: flex !important;
+  }
+  .project-square-media {
+    aspect-ratio: 16 / 10;
+    max-height: 210px;
+  }
+  .project-meta-box {
+    padding: 10px 14px;
+    gap: 3px;
+  }
+  .project-category {
+    font-size: 9.5px;
+  }
+  .project-title {
+    font-size: 14px;
+  }
+  .project-place {
+    font-size: 10.5px;
+  }
+
+  /* 3-SLIDE AVANT / APRES: SLEEK PROPORTIONS RIGHT BELOW THE PROJECT */
+  section.slider-compare-sec {
+    padding: 18px 0;
+  }
+  section.slider-compare-sec > div:first-child {
+    padding: 0 14px 8px !important;
+  }
+  .compare-carousel-stage {
+    padding: 4px 10px;
+    gap: 8px;
+  }
+  .carousel-card,
+  .carousel-card.is-side {
+    display: block;
+    width: 34px;
+    height: 170px;
+    border-radius: 0 !important;
+    flex-shrink: 0;
+  }
+  .carousel-card.is-active {
+    flex: 1;
+    width: auto !important;
+    height: 210px !important;
+    border-radius: 0 !important;
+  }
+  .slider-clip-before img {
+    width: calc(100vw - 104px);
+  }
+  .slider-handle-knob,
+  .inproject-handle-knob {
+    width: 28px;
+    height: 28px;
+    font-size: 10px;
+    border-radius: 0 !important;
+  }
+  .badge-stamp-avant, .badge-stamp-apres {
+    bottom: 10px;
+    padding: 3px 8px;
+    font-size: 9px;
+    border-radius: 0 !important;
+  }
+  .badge-stamp-avant { left: 10px; }
+  .badge-stamp-apres { right: 10px; }
+
+  /* BANNER: COMPACT BAR */
+  .banner-all-projects {
+    padding: 14px 14px;
+  }
+  .banner-title {
+    font-size: 1.05rem;
+  }
+  .banner-arrow {
+    font-size: 1.15rem;
+  }
+
+  /* SOFTWARE TOOLS: SMOOTH HORIZONTAL SLIDER STRIP */
+  section.tools-strip-sec {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  section.tools-strip-sec::-webkit-scrollbar {
+    display: none;
+  }
+  .tools-grid {
+    display: flex;
+    flex-wrap: nowrap;
+    width: max-content;
+    border-top: 2px solid var(--border);
+  }
+  .tool-header-cell {
+    padding: 10px 14px;
+    border-right: 2px solid var(--border);
+    flex-shrink: 0;
+  }
+  .tool-header-cell h3 {
+    font-size: 12px;
+  }
+  .tool-item-cell {
+    padding: 10px 14px;
+    flex-shrink: 0;
+    min-width: 74px;
+    gap: 4px;
+  }
+  .tool-icon-media {
+    width: 18px;
+    height: 18px;
+  }
+  .tool-label {
+    font-size: 8.5px;
+  }
+
+  /* 02 / SERVICES: SMALLER PHOTO + MAIN TITLES ONLY (NO EXPLANATIONS) */
+  section.services-sec {
+    padding: 20px 14px;
+  }
+  section.services-sec .section-kicker {
+    padding-left: 0 !important;
+    margin-bottom: 6px !important;
+  }
+  .services-container > div:first-child {
+    margin-bottom: 14px !important;
+  }
+  .services-container > div:first-child h2 {
+    font-size: 18px !important;
+    margin-bottom: 0 !important;
+  }
+  .services-container > div:first-child p {
+    display: none !important;
+  }
+  .services-split-layout {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .services-sticky-photo {
+    position: relative;
+    top: 0;
+    width: 100%;
+    height: 125px;
+    max-height: 125px;
+    aspect-ratio: auto;
+    border-radius: 0 !important;
+  }
+  .service-row-item {
+    grid-template-columns: 22px 1fr 30px;
+    gap: 10px;
+    padding: 10px 0;
+    align-items: center;
+  }
+  .service-num {
+    font-size: 11px;
+  }
+  .service-body h3 {
+    font-size: 13.5px;
+    margin-bottom: 0;
+  }
+  .service-body p,
+  .service-deliverables {
+    display: none !important;
+  }
+  body.is-editing .service-body p,
+  body.is-editing .service-deliverables {
+    display: block !important;
+  }
+  .service-icon-box {
+    width: 30px;
+    height: 30px;
+    padding: 5px;
+    border-width: 1.5px;
+    border-radius: 0 !important;
+  }
+
+  /* 03 / TRAVAUX PERSONNELS: ALL 3 KEPT, WAY SMALLER, ONE BELOW THE OTHER */
+  section.personal-sec > .section-kicker {
+    padding: 14px 14px 8px !important;
+  }
+  .personal-grid {
+    grid-template-columns: 1fr;
+  }
+  .personal-card {
+    padding: 12px 14px;
+    min-height: 46px;
+    height: 46px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    border-right: none;
+    border-bottom: 1.5px solid var(--border);
+  }
+  .personal-card:last-child {
+    border-bottom: none;
+  }
+  .personal-title {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+  }
+  .personal-card span {
+    font-size: 14px !important;
+    align-self: center !important;
+  }
+
+  /* 04 / DEMANDE DE PROJET FORM: COMPACT */
+  section.enquiry-sec {
+    padding: 22px 14px;
+  }
+  section.enquiry-sec .enquiry-container > div:nth-child(2) {
+    margin-bottom: 14px !important;
+  }
+  section.enquiry-sec h2 {
+    font-size: 18px;
+  }
+  section.enquiry-sec .enquiry-container > div:nth-child(2) p {
+    display: none;
+  }
+  .table-row-2 {
+    grid-template-columns: 1fr 1fr;
+  }
+  .table-cell {
+    padding: 8px 10px;
+  }
+  .cell-label {
+    font-size: 8.5px;
+    margin-bottom: 3px;
+  }
+  .table-input {
+    font-size: 12px;
+  }
+  textarea.table-input {
+    rows: 2;
+    max-height: 54px;
+  }
+  .enquiry-footer-bar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 12px;
+  }
+  #formFeedbackNote {
+    font-size: 10px !important;
+  }
+  .btn-submit-orange {
+    padding: 8px 14px;
+    font-size: 10.5px;
+    white-space: nowrap;
+  }
+
+  /* 05 / COMPACT CONTACT DOCK */
+  .contact-accordion-header {
+    padding: 10px 14px 6px;
+    font-size: 10px;
+  }
+  .contact-accordion-header span:last-child {
+    display: none;
+  }
+  .contact-accordion-row {
+    flex-direction: row;
+    height: 60px;
+    padding: 6px 8px;
+    justify-content: space-around;
+  }
+  .contact-col {
+    flex: 1;
+    padding: 6px;
+    border-right: none;
+  }
+  .contact-col:hover {
+    flex: 1;
+    background: transparent;
+  }
+  .contact-icon-circle {
+    width: 32px;
+    height: 32px;
+    font-size: 12px;
+  }
+  .contact-col-meta, .contact-arrow-indicator {
+    display: none !important;
+  }
+
+  /* SUBPAGES */
+  .team-grid-cards, .creative-gallery-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .specs-table-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .inproject-compare-wrapper {
+    height: 240px;
+  }
+  .archive-filter-bar {
+    gap: 6px;
+    margin: 12px 0 16px;
+  }
+  .filter-btn-pill,
+  .btn-add-cat-pill,
+  .btn-edit-contact-link,
+  .project-category-select {
+    padding: 4px 10px;
+    font-size: 9.5px;
+    border-radius: 0 !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- TOP EDIT ADMIN BAR -->
+<div id="edit-admin-bar">
+  <span>⚡ MODE ÉDITION ACTIF — TOUT est éditable en direct</span>
+  <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+    <div class="admin-color-controls">
+      <span style="font-size:10px; font-weight:800;">COULEUR :</span>
+      <div class="color-gradient-bar" id="colorGradientBar" title="Glisser ou cliquer pour choisir sur le dégradé"></div>
+      <input type="text" id="customHexInput" class="color-hex-input" value="#FF4D00" maxlength="7" placeholder="#FF4D00" oninput="handleHexInput(this.value)" title="Entrer n'importe quel code HEX">
+      <input type="color" id="customAccentPicker" class="custom-color-picker-input" value="#ff4d00" oninput="setAccentColor(this.value)" title="Ouvrir la palette complète">
+      <button type="button" class="btn-reset-color" onclick="setAccentColor('#ff4d00')" title="Réinitialiser l'Orange BOA par défaut">BOA</button>
+    </div>
+    <button class="btn-save-export" id="btnChangePassword" style="background:#333; color:#fff;" onclick="promptChangePassword()" title="Changer votre mot de passe d'administration">🔑 Mot de passe</button>
+    <button class="btn-save-export" id="btnDirectGithubPush" onclick="pushDirectlyToGitHub()" title="Publier directement sur votre site en ligne via GitHub sans télécharger de fichier">☁️ Publier en 1 clic (GitHub)</button>
+    <button class="btn-save-export" onclick="saveAndExportSite()">💾 Télécharger index.html</button>
+    <button class="btn-save-export" style="background:#fff; color:#000;" onclick="toggleEditMode()">Fermer</button>
+  </div>
+</div>
+
+<!-- PERMANENTLY FIXED HEADER -->
+<header class="site-header">
+  <div class="brand-group" onclick="handleBrandClick(event)">
+    <div class="logo-square" id="brandLogoContainer">
+      <button class="btn-replace-logo" title="Remplacer le logo" onclick="event.stopPropagation(); triggerBrandLogoUpload();">📷</button>
+      <input type="file" id="upload-brand-logo" class="hidden-file-input" accept="image/*,.svg" onchange="handleBrandLogoUpload(this)">
+      <div id="brandLogoMedia" style="width:100%; height:100%; display:flex; align-items:center; justify-content:center;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 21h18M6 21V9a6 6 0 0 1 12 0v12M12 9V3m0 0l-3 3m3-3l3 3"></path>
+        </svg>
+      </div>
+    </div>
+    <span class="brand-name mono" contenteditable="false" data-cms="header_brand">BOA/2026</span>
+  </div>
+
+  <nav class="main-nav" id="mainNavMenu"></nav>
+
+  <div class="header-controls">
+    <button class="theme-switch-btn" onclick="toggleTheme()" id="themeBtn">☼</button>
+    <button class="lang-btn" onclick="toggleLang()" id="langBtn"><strong style="font-weight:900;">FR</strong> / <span style="opacity:0.45; font-weight:400;">EN</span></button>
+    <button class="lock-edit-btn" onclick="handleLockBtnClick()" id="lockBtn" title="Mode Édition (Protégé par mot de passe)">🔒</button>
+    <button class="mobile-menu-toggle" id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<!-- ==================== HOMEPAGE ==================== -->
+<div id="mainHomePageView">
+
+  <!-- ==================== CINEMATIC HERO WITH MULTI-IMAGE DIAPORAMA + CONCENTRIC WAVE ==================== -->
+  <section class="hero-cinematic-sec image-upload-wrapper" id="heroSec" onclick="triggerHeroRipple(event)">
+    
+    <!-- Hero Diaporama Background Slides -->
+    <div class="hero-diaporama-container" id="heroDiaporamaContainer"></div>
+
+    <div class="hero-dark-veil"></div>
+    <canvas id="heroRippleCanvas"></canvas>
+
+    <!-- Diaporama CMS upload buttons (visible only in edit mode) -->
+    <div style="position:absolute; top:14px; right:14px; z-index:75; display:flex; gap:8px;">
+      <button class="btn-replace-img" onclick="event.stopPropagation(); triggerHeroDiapoUpload();">📷 Remplacer l'image active</button>
+      <button class="btn-replace-img" style="background:var(--safety-orange); color:#000;" onclick="event.stopPropagation(); addNewHeroSlide();">+ Ajouter une photo</button>
+    </div>
+    <input type="file" id="upload-hero-slide" class="hidden-file-input" accept="image/*" onchange="handleHeroSlideUpload(this)">
+
+    <div class="hero-screen-layer">
+      <div class="hero-top-bar-mono">
+        <div class="hero-kicker-mono" id="heroKickerLabel" contenteditable="false" data-cms="hero_kicker">
+          ISLAM BOUHASSOUN — ARCHITECTE DIPLÔMÉ D’ÉTAT — MARSEILLE
+        </div>
+        <div class="hero-diapo-nav">
+          <button class="hero-nav-arrow" onclick="event.stopPropagation(); prevHeroSlide();">←</button>
+          <button class="hero-nav-arrow" onclick="event.stopPropagation(); toggleHeroPlay();" id="heroPlayPauseBtn">⏸</button>
+          <button class="hero-nav-arrow" onclick="event.stopPropagation(); nextHeroSlide();">→</button>
+        </div>
+      </div>
+      
+      <div class="hero-cinematic-center">
+        <h1 class="hero-cinematic-title" id="heroTitleTxt" contenteditable="false" data-cms="hero_title">BOA ARCHITECTURE</h1>
+        <div class="hero-cinematic-buttons">
+          <a href="#work" class="btn-cinema-glass" id="btnHeroWork" onclick="event.preventDefault(); if(!isEditing) navigateToSection('#work');" contenteditable="false" data-cms="hero_btn1">VOIR LES PROJETS</a>
+          <a href="#project-enquiry" class="btn-cinema-glass" id="btnHeroDiscuss" onclick="event.preventDefault(); if(!isEditing) navigateToSection('#project-enquiry');" contenteditable="false" data-cms="hero_btn2">DISCUTER D’UN PROJET</a>
+        </div>
+      </div>
+
+      <div class="hero-cinematic-bottom">
+        <div class="hero-manifesto-unit">
+          <p id="heroManifestoTxt" contenteditable="false" data-cms="hero_manifesto">Architecte diplômé d’État, j’interviens de la conception au développement technique, à la modélisation 3D, au rendu et à la mise en page de documents de présentation.</p>
+          <div class="availability-cue-line">
+            <span class="dot-green-square"></span>
+            <span id="heroAvailTxt" contenteditable="false" data-cms="hero_availability">DISPONIBLE POUR UN CDD, UN CDI OU DES MISSIONS FREELANCE — FRANCE &amp; INTERNATIONAL</span>
+          </div>
+        </div>
+
+        <div class="hero-right-indicators">
+          <span class="scroll-cue-txt" id="heroScrollTxt" contenteditable="false" data-cms="hero_scroll">DÉFILER ↓</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 00 / PRESENTATION -->
+  <section class="presentation-sec" id="presentation">
+    <div class="section-kicker" contenteditable="false" data-cms="kicker_00">00 / PRÉSENTATION</div>
+    <div>
+      <p class="presentation-body" contenteditable="false" data-cms="body_presentation">Ma pratique couvre le projet neuf, la transformation de l’existant, les infrastructures et les programmes publics ou mixtes. Je travaille à différentes échelles, de l’esquisse au DCE, en associant recherche spatiale, logique constructive et qualité de représentation.</p>
+      <a class="btn-profile" onclick="if(!isEditing) openTeamView()" contenteditable="false" data-cms="btn_decouvrir_equipe">Découvrir l'équipe ↗</a>
+    </div>
+  </section>
+
+  <!-- 01 / PROJETS MATRIX -->
+  <section class="projects-sec" id="work">
+    <div class="projects-header-bar">
+      <div>
+        <div class="section-kicker" contenteditable="false" data-cms="kicker_01">01 / PROJETS</div>
+        <h2 contenteditable="false" data-cms="title_projets_selectionnes">Projets sélectionnés</h2>
+      </div>
+      <button class="btn-action-primary" onclick="addNewProject()">+ Ajouter un nouveau projet</button>
+    </div>
+
+    <div class="projects-grid" id="homepageProjectsGrid"></div>
+  </section>
+
+  <!-- ==================== 3-PROJECT AVANT / APRES CAROUSEL ==================== -->
+  <section class="slider-compare-sec">
+    <div style="padding: 0 32px 16px;">
+      <div class="section-kicker" contenteditable="false" data-cms="kicker_compare">ÉVOLUTION — AVANT / APRÈS INTERVENTION</div>
+    </div>
+
+    <div class="compare-carousel-stage" id="compareCarouselStage"></div>
+  </section>
+
+  <!-- BANNER: VOIR TOUS LES PROJETS -->
+  <div class="banner-all-projects" onclick="if(!isEditing) openArchiveView()">
+    <span class="banner-title" contenteditable="false" data-cms="banner_all_projects_title">VOIR TOUS LES PROJETS</span>
+    <span class="banner-arrow">→</span>
+  </div>
+
+  <!-- OUTILS STRIP -->
+  <section class="tools-strip-sec">
+    <div class="tools-grid" id="softwareToolsGrid"></div>
+  </section>
+
+  <!-- 02 / SERVICES -->
+  <section class="services-sec" id="services">
+    <div class="section-kicker" style="padding-left: 24px; margin-bottom: 12px;" contenteditable="false" data-cms="kicker_02">02 / SERVICES</div>
+    <div class="services-container">
+      <div style="margin-bottom:48px;">
+        <h2 contenteditable="false" style="font-size:32px; font-weight:800; margin-bottom:8px;" data-cms="title_services_intro">Comment je peux vous accompagner</h2>
+        <p style="color:var(--text-muted); max-width:640px;" contenteditable="false" data-cms="desc_services_intro">Une production architecturale claire, de l’idée aux documents : conception, dessin, modélisation et représentation, adaptée au cadre et aux besoins de chaque mission.</p>
+      </div>
+
+      <div class="services-split-layout">
+        <div class="services-sticky-photo image-upload-wrapper">
+          <button class="btn-replace-img" onclick="triggerImgUpload('service')">📷 Remplacer</button>
+          <input type="file" id="upload-service" class="hidden-file-input" accept="image/*" onchange="handleImageFile(this, 'service')">
+          <img id="img-service" src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&amp;w=1000" alt="Services Project">
+        </div>
+
+        <div class="services-list-stack" id="servicesListStack"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 / TRAVAUX PERSONNELS -->
+  <section class="personal-sec" id="ailleurs">
+    <div class="section-kicker" style="padding: 24px 24px 0;" contenteditable="false" data-cms="kicker_03">03 / TRAVAUX PERSONNELS</div>
+    <div class="personal-grid">
+      <div class="personal-card" onclick="if(!isEditing) openCreativeView('art')">
+        <h3 class="personal-title" contenteditable="false" data-cms="title_matiere">ÉTUDES DE MATIÈRE</h3>
+        <span style="font-size:20px; align-self:flex-end;">↗</span>
+      </div>
+      <div class="personal-card" onclick="if(!isEditing) openCreativeView('dessins')">
+        <h3 class="personal-title" contenteditable="false" data-cms="title_dessins">DESSINS</h3>
+        <span style="font-size:20px; align-self:flex-end;">↗</span>
+      </div>
+      <div class="personal-card" onclick="if(!isEditing) openCreativeView('livres')">
+        <h3 class="personal-title" contenteditable="false" data-cms="title_lectures">LECTURES RECOMMANDÉES</h3>
+        <span style="font-size:20px; align-self:flex-end;">↗</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 / DEMANDE DE PROJET -->
+  <section class="enquiry-sec" id="project-enquiry">
+    <div class="enquiry-container">
+      <div class="section-kicker" contenteditable="false" data-cms="kicker_04">04 / DEMANDE DE PROJET</div>
+      <div style="margin-bottom:36px;">
+        <h2 contenteditable="false" data-cms="title_form_intro">Parlons de votre projet</h2>
+        <p style="color:var(--text-muted);" contenteditable="false" data-cms="desc_form_intro">Décrivez brièvement le contexte, le service recherché et votre calendrier.</p>
+      </div>
+
+      <form class="enquiry-table" id="enquiryForm" onsubmit="handleRealFormSubmit(event)">
+        <div class="table-row-2">
+          <div class="table-cell">
+            <div class="cell-label" contenteditable="false" data-cms="label_nom">NOM</div>
+            <input type="text" id="eq-nom" class="table-input" placeholder="Votre nom" required="">
+          </div>
+          <div class="table-cell">
+            <div class="cell-label" contenteditable="false" data-cms="label_email">E-MAIL</div>
+            <input type="email" id="eq-email" class="table-input" placeholder="votre@email.com" required="">
+          </div>
+        </div>
+        <div class="table-row-2">
+          <div class="table-cell">
+            <div class="cell-label" contenteditable="false" data-cms="label_type">TYPE DE PROJET</div>
+            <input type="text" id="eq-type" class="table-input" placeholder="Ex: Rénovation, Rendu 3D...">
+          </div>
+          <div class="table-cell">
+            <div class="cell-label" contenteditable="false" data-cms="label_service">SERVICE RECHERCHÉ</div>
+            <input type="text" id="eq-service" class="table-input" placeholder="Ex: Modélisation, Esquisse...">
+          </div>
+        </div>
+        <div class="table-cell" style="border-right: none;">
+          <div class="cell-label" contenteditable="false" data-cms="label_msg">MESSAGE</div>
+          <textarea id="eq-msg" class="table-input" rows="4" placeholder="Précisez votre demande..." required=""></textarea>
+        </div>
+        <div class="enquiry-footer-bar">
+          <span style="font-size:12px; color:var(--text-muted);" id="formFeedbackNote" contenteditable="false" data-cms="form_notice">Réponse directe sous 24 à 48h.</span>
+          <button type="submit" class="btn-submit-orange" id="btnSubmitForm" onclick="if(isEditing){event.preventDefault();}" contenteditable="false" data-cms="btn_envoyer_form">ENVOYER LE MESSAGE ↗</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- 05 / CONTACT ACCORDION -->
+  <section class="contact-accordion-sec" id="contact">
+    <div class="contact-accordion-header">
+      <span contenteditable="false" data-cms="kicker_05">05 / CONTACT</span>
+      <span class="mono" style="font-size:11px; font-weight:600; opacity:0.8;">DISPONIBLE SUR TOUTES LES PLATEFORMES</span>
+    </div>
+    <div class="contact-accordion-row" id="contactAccordionRow"></div>
+  </section>
+
+</div>
+
+<!-- CONTACT EDIT MODAL -->
+<div id="contactLinkModal" onclick="closeContactModal(event)">
+  <div class="contact-modal-window" onclick="event.stopPropagation()">
+    <div class="contact-modal-header">
+      <span class="contact-modal-title" id="contactModalTargetTitle">ÉDITION DU LIEN</span>
+      <button class="contact-modal-close" onclick="closeContactModal()">&times;</button>
+    </div>
+    <div class="contact-modal-field">
+      <label class="contact-modal-label" for="contactModalLabelInput">Nom ou identifiant affiché</label>
+      <input type="text" id="contactModalLabelInput" class="contact-modal-input" placeholder="Ex: Islam Bouhassoun ou @handle">
+    </div>
+    <div class="contact-modal-field">
+      <label class="contact-modal-label" for="contactModalUrlInput">Lien de destination réel (URL, mailto:, tel:)</label>
+      <input type="text" id="contactModalUrlInput" class="contact-modal-input" placeholder="https://... ou mailto:... ou tel:...">
+    </div>
+    <div class="contact-modal-actions">
+      <button type="button" class="btn-modal-cancel" onclick="closeContactModal()">Annuler</button>
+      <button type="button" class="btn-modal-save" onclick="saveContactModalData()">Enregistrer le lien ✓</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SUBPAGE: MODULAR TEAM VIEW ==================== -->
+<div id="teamView" class="full-screen-view">
+  <div class="subpage-container">
+    <button class="btn-back-nav" onclick="showHomePage(true)">← RETOUR</button>
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; border-bottom:2px solid var(--border); padding-bottom:20px;">
+      <div>
+        <div class="section-kicker" contenteditable="false" data-cms="team_kicker">STUDIO &amp; COLLABORATEURS</div>
+        <h1 style="font-size:48px; font-weight:900; margin-top:8px;" contenteditable="false" data-cms="team_title">L'Équipe</h1>
+      </div>
+      <button class="btn-action-primary" onclick="addTeamMember()">+ Ajouter un membre</button>
+    </div>
+
+    <div class="team-grid-cards" id="teamCardsGrid"></div>
+  </div>
+</div>
+
+<!-- ==================== SUBPAGE: PROJECT DETAIL VIEW ==================== -->
+<div id="projectDetailView" class="full-screen-view">
+  <div class="subpage-container">
+    <button class="btn-back-nav" onclick="showHomePage(true)">← RETOUR AUX PROJETS</button>
+    
+    <div class="project-header-hero" style="border-bottom:2px solid var(--border); padding-bottom:30px; margin-bottom:40px;">
+      <div style="display:flex; gap:16px; margin-bottom:16px; font-family:'Geist Mono'; font-size:12px; color:var(--safety-orange); font-weight:700;">
+        <span id="projDetailNumber" contenteditable="false" onblur="updateActiveProjectField('number', this.innerText)">01</span>
+        <span>/</span>
+        <span id="projDetailCategory" contenteditable="false" onblur="updateActiveProjectField('categoryLabel', this.innerText)">Projet de fin d’études</span>
+        <span>·</span>
+        <span id="projDetailPlace" contenteditable="false" onblur="updateActiveProjectField('place', this.innerText)">Rennes · 2025</span>
+      </div>
+      <h1 style="font-size:clamp(2rem, 5vw, 4rem); font-weight:900; letter-spacing:-0.02em; margin-bottom:24px;" id="projDetailTitle" contenteditable="false" onblur="updateActiveProjectField('title', this.innerText)">Brutalisme revisité — As Found</h1>
+    </div>
+
+    <div class="specs-table-grid">
+      <div class="spec-box">
+        <div class="spec-label">RÔLE &amp; STATUT</div>
+        <div class="spec-val" id="projDetailRole" contenteditable="false" onblur="updateActiveProjectField('role', this.innerText)">Concepteur principal</div>
+      </div>
+      <div class="spec-box">
+        <div class="spec-label">PHASES TRAITÉES</div>
+        <div class="spec-val" id="projDetailPhases" contenteditable="false" onblur="updateActiveProjectField('phases', this.innerText)">Esquisse · APS · APD · DCE</div>
+      </div>
+      <div class="spec-box">
+        <div class="spec-label">LIVRABLES</div>
+        <div class="spec-val" id="projDetailDeliverables" contenteditable="false" onblur="updateActiveProjectField('deliverables', this.innerText)">Plans, Coupes, Détails, Rendu 3D</div>
+      </div>
+      <div class="spec-box">
+        <div class="spec-label">MATÉRIAUX CLÉS</div>
+        <div class="spec-val" id="projDetailMaterials" contenteditable="false" onblur="updateActiveProjectField('materials', this.innerText)">Béton brut, Bois réemployé, Métal</div>
+      </div>
+    </div>
+
+    <div style="font-size:18px; line-height:1.6; max-width:900px; margin-bottom:50px;">
+      <p id="projDetailBody" contenteditable="false" onblur="updateActiveProjectField('body', this.innerText)">
+        Projet de fin d’études portant sur la transformation et l'extension d'une structure industrielle désaffectée à La Prévalaye.
+      </p>
+    </div>
+
+    <div style="font-size:20px; font-weight:800; margin-bottom:24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+      <span>DOCUMENTS GRAPHIQUES, PLANS &amp; PERSPECTIVES</span>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn-action-primary" onclick="addSlideToCurrentProject('standard')">+ Ajouter Diapo Standard</button>
+        <button class="btn-action-primary" style="background:#000; color:#fff;" onclick="addSlideToCurrentProject('compare')">+ Ajouter Diapo Avant / Après</button>
+      </div>
+    </div>
+
+    <div class="slides-deck-list" id="projectSlidesDeck"></div>
+  </div>
+</div>
+
+<!-- ==================== SUBPAGE: ARCHIVE VIEW ==================== -->
+<div id="archiveView" class="full-screen-view">
+  <div class="subpage-container">
+    <button class="btn-back-nav" onclick="showHomePage(true)">← RETOUR À L'ACCUEIL</button>
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:12px;">
+      <div>
+        <div class="section-kicker" style="margin-bottom:8px;">ARCHIVE COMPLÈTE</div>
+        <h1 style="font-size:42px; font-weight:900; margin-bottom:12px;">Tous les projets</h1>
+      </div>
+      <button class="btn-action-primary" onclick="addNewProject()">+ Ajouter un nouveau projet</button>
+    </div>
+
+    <!-- MINIMALIST ARCHITECTURAL CATEGORY FILTER BAR -->
+    <div class="archive-filter-bar" id="archiveFilterBar"></div>
+
+    <div class="projects-grid" id="fullArchiveGrid"></div>
+  </div>
+</div>
+
+<!-- ==================== SUBPAGE: CREATIVE WORKS ==================== -->
+<div id="creativeView" class="full-screen-view">
+  <div class="subpage-container">
+    <button class="btn-back-nav" onclick="showHomePage(true)">← RETOUR</button>
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:30px; border-bottom:2px solid var(--border); padding-bottom:20px;">
+      <div>
+        <div class="section-kicker">TRAVAUX PERSONNELS</div>
+        <h1 style="font-size:42px; font-weight:900; margin-top:8px;" id="creativeTitleHeader">Études de matière</h1>
+      </div>
+      <button class="btn-action-primary" onclick="addCreativeItemToCurrentCategory()">+ Ajouter une pièce / planche</button>
+    </div>
+
+    <div class="creative-gallery-grid" id="creativeCardsGrid"></div>
+  </div>
+</div>
+
+<script>
+// ==================== MASTER APPLICATION STATE ====================
+
+let mainNavLinks = [
+  { label: "PROJETS", target: "#work" },
+  { label: "SERVICES", target: "#services" },
+  { label: "TRAVAUX PERSONNELS", target: "#ailleurs" },
+  { label: "CONTACT", target: "#contact" }
+];
+
+let heroSlides = [
+  "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=2200",
+  "https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=2200",
+  "https://images.unsplash.com/photo-1590381105924-c72589b9ef3f?q=80&w=2200",
+  "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2200"
+];
+let currentHeroSlideIndex = 0;
+let heroDiapoTimer = null;
+let isHeroPlaying = true;
+
+let contactItems = [
+  {
+    id: "linkedin",
+    type: "in",
+    label: "Islam Bouhassoun",
+    url: "https://www.linkedin.com/in/islam-bouhassoun-903442193/",
+    svg: null
+  },
+  {
+    id: "email",
+    type: "@",
+    label: "islam.bouhassoun.1999@gmail.com",
+    url: "mailto:islam.bouhassoun.1999@gmail.com",
+    svg: null
+  },
+  {
+    id: "phone",
+    type: "phone",
+    label: "+33 6 66 87 86 43",
+    url: "tel:+33666878643",
+    svg: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>'
+  },
+  {
+    id: "twitter",
+    type: "𝕏",
+    label: "@Bouhassoun_is",
+    url: "https://x.com/Bouhassoun_is",
+    svg: null
+  },
+  {
+    id: "instagram",
+    type: "◎",
+    label: "@the_islam_bouhassoun",
+    url: "https://www.instagram.com/the_islam_bouhassoun/",
+    svg: null
+  }
+];
+
+let cmsTextRegistry = {
+  header_brand: "BOA/2026",
+  hero_kicker: "ISLAM BOUHASSOUN — ARCHITECTE DIPLÔMÉ D’ÉTAT — MARSEILLE",
+  hero_title: "BOA ARCHITECTURE",
+  hero_btn1: "VOIR LES PROJETS",
+  hero_btn2: "DISCUTER D’UN PROJET",
+  hero_manifesto: "Architecte diplômé d’État, j’interviens de la conception au développement technique, à la modélisation 3D, au rendu et à la mise en page de documents de présentation.",
+  hero_availability: "DISPONIBLE POUR UN CDD, UN CDI OU DES MISSIONS FREELANCE — FRANCE & INTERNATIONAL",
+  hero_scroll: "DÉFILER ↓",
+  kicker_00: "00 / PRÉSENTATION",
+  body_presentation: "Ma pratique couvre le projet neuf, la transformation de l’existant, les infrastructures et les programmes publics ou mixtes. Je travaille à différentes échelles, de l’esquisse au DCE, en associant recherche spatiale, logique constructive et qualité de représentation.",
+  btn_decouvrir_equipe: "Découvrir l'équipe ↗",
+  kicker_01: "01 / PROJETS",
+  title_projets_selectionnes: "Projets sélectionnés",
+  kicker_compare: "ÉVOLUTION — AVANT / APRÈS INTERVENTION",
+  banner_all_projects_title: "VOIR TOUS LES PROJETS",
+  kicker_02: "02 / SERVICES",
+  title_services_intro: "Comment je peux vous accompagner",
+  desc_services_intro: "Une production architecturale claire, de l’idée aux documents : conception, dessin, modélisation et représentation, adaptée au cadre et aux besoins de chaque mission.",
+  kicker_03: "03 / TRAVAUX PERSONNELS",
+  title_matiere: "ÉTUDES DE MATIÈRE",
+  title_dessins: "DESSINS",
+  title_lectures: "LECTURES RECOMMANDÉES",
+  kicker_04: "04 / DEMANDE DE PROJET",
+  title_form_intro: "Parlons de votre projet",
+  desc_form_intro: "Décrivez brièvement le contexte, le service recherché et votre calendrier.",
+  label_nom: "NOM",
+  label_email: "E-MAIL",
+  label_type: "TYPE DE PROJET",
+  label_service: "SERVICE RECHERCHÉ",
+  label_msg: "MESSAGE",
+  form_notice: "Réponse directe sous 24 à 48h.",
+  btn_envoyer_form: "ENVOYER LE MESSAGE ↗",
+  kicker_05: "05 / CONTACT",
+  team_kicker: "STUDIO & COLLABORATEURS",
+  team_title: "L'Équipe"
+};
+
+let teamDatabase = [
+  {
+    name: "Islam Bouhassoun",
+    role: "Architecte Diplômé d’État",
+    bio: "Diplômé de l'ENSAB (Master en Architecture, 2025). Fondateur du studio. Spécialisé en conception contemporaine, valorisation du patrimoine existant et modélisation BIM.",
+    photoUrl: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=800"
+  },
+  {
+    name: "Collaborateur Associé",
+    role: "Ingénieur Structure / Concepteur",
+    bio: "Intervient sur les calculs de descentes de charges, les assemblages constructifs bois/acier et les détails techniques d'exécution.",
+    photoUrl: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=800"
+  }
+];
+
+let compareDeckProjects = [
+  {
+    id: "comp1",
+    title: "La Prévalaye — Réhabilitation",
+    beforeUrl: "https://images.unsplash.com/photo-1590381105924-c72589b9ef3f?q=80&w=1800",
+    afterUrl: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1800"
+  },
+  {
+    id: "comp2",
+    title: "Gare ferroviaire — Modernisation",
+    beforeUrl: "https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=1800",
+    afterUrl: "https://images.unsplash.com/photo-1541888946425-d0fbb1861593?q=80&w=1800"
+  },
+  {
+    id: "comp3",
+    title: "Ateliers urbains — Réemploi",
+    beforeUrl: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1800",
+    afterUrl: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=1800"
+  }
+];
+let activeCompareIndex = 0;
+let currentSliderPercent = 50;
+
+let archiveCategories = [
+  "TOUS",
+  "RÉHABILITATION",
+  "ÉQUIPEMENT PUBLIC",
+  "ACADÉMIQUE",
+  "INFRASTRUCTURE"
+];
+let activeCategoryFilter = "TOUS";
+
+let projectsDatabase = [
+  {
+    id: "brutalisme",
+    number: "01",
+    categoryLabel: "RÉHABILITATION",
+    title: "Brutalisme revisité — As Found",
+    place: "Rennes · 2025",
+    role: "Concepteur principal",
+    phases: "Esquisse · APS · APD · DCE",
+    deliverables: "Plans, Coupes, Détails constructifs, Rendu 3D",
+    materials: "Béton brut, Bois réemployé, Verre texturé",
+    body: "Projet de fin d’études portant sur la transformation et l'extension d'une structure industrielle désaffectée à La Prévalaye. L’intervention explore la notion de 'As Found', révélant la puissance constructive existante tout en injectant une nouvelle programmation.",
+    coverUrl: "https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=1000",
+    slides: [
+      {
+        type: "compare",
+        title: "Évolution constructive — Avant / Après réhabilitation",
+        scale: "",
+        beforeUrl: "https://images.unsplash.com/photo-1590381105924-c72589b9ef3f?q=80&w=1800",
+        afterUrl: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1800",
+        percent: 50
+      },
+      { type: "standard", title: "Perspective axonométrique générale — Insertion paysagère", scale: "", url: "https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=1400" },
+      { type: "standard", title: "Plan masse paysager — Lisière végétale et chênes remarquables", scale: "1:500", url: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1400" },
+      { type: "standard", title: "Coupe transversale constructive — Détail structure béton & réemploi", scale: "1:100", url: "https://images.unsplash.com/photo-1590381105924-c72589b9ef3f?q=80&w=1400" }
+    ]
+  },
+  {
+    id: "souppes",
+    number: "02",
+    categoryLabel: "INFRASTRUCTURE",
+    title: "Gare de Souppes–Château-Landon",
+    place: "AREP · 2024–2025",
+    role: "Architecte assistant / Modeleur",
+    phases: "DCE · Suivi d'études",
+    deliverables: "Maquette numérique BIM, Détails d'aménagement",
+    materials: "Acier thermolaqué, Granit, Verre de sécurité",
+    body: "Mission professionnelle chez AREP. Modernisation des flux voyageurs, accessibilité PMR et requalification des abris de quais de la gare ferroviaire régionale.",
+    coverUrl: "https://images.unsplash.com/photo-1541888946425-d0fbb1861593?q=80&w=1000",
+    slides: [
+      { type: "standard", title: "Vue perspective des quais et passerelle voyageur", scale: "", url: "https://images.unsplash.com/photo-1541888946425-d0fbb1861593?q=80&w=1400" },
+      { type: "standard", title: "Plan d'aménagement des circulations et abords", scale: "1:250", url: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1400" }
+    ]
+  },
+  {
+    id: "porta",
+    number: "03",
+    categoryLabel: "ACADÉMIQUE",
+    title: "Porta, Ponte, Pomarium",
+    place: "Rennes · 2022",
+    role: "Concepteur",
+    phases: "Esquisse & Maquette physique",
+    deliverables: "Plans 1/200, Maquette plâtre, Axonométrie éclatée",
+    materials: "Pierre calcaire, Chêne massif, Laiton",
+    body: "Recherche sur le franchissement et la porte urbaine liant la vieille ville et les vergers historiques. Expérimentation sur la massivité de la pierre et la légèreté de la charpente bois.",
+    coverUrl: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1000",
+    slides: [
+      { type: "standard", title: "Perspective de la galerie franchissante", scale: "", url: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1400" }
+    ]
+  }
+];
+
+let softwareTools = [
+  { name: "ARCHICAD", iconSvg: '<svg viewBox="0 0 24 24"><path d="M12 3L2 21h20L12 3zm0 4l6.5 12H5.5L12 7z"/></svg>', customImg: "" },
+  { name: "REVIT", iconSvg: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 8h4a2 2 0 0 1 2 2v0a2 2 0 0 1-2 2H9v4h6"/></svg>', customImg: "" },
+  { name: "AUTOCAD", iconSvg: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 17l4-10 4 10M10 13h4"/></svg>', customImg: "" },
+  { name: "SKETCHUP", iconSvg: '<svg viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7l9-5zm0 2.5L5 8.5v7l7 4 7-4v-7l-7-4z"/></svg>', customImg: "" },
+  { name: "LUMION", iconSvg: '<svg viewBox="0 0 24 24"><path d="M12 3c-4 0-8 4-8 9s4 9 8 9 8-4 8-9-4-9-8-9zm0 15c-3.3 0-6-2.7-6-6s2.7-6 6-6 6 2.7 6 6-2.7 6-6 6z"/></svg>', customImg: "" },
+  { name: "D5 RENDER", iconSvg: '<svg viewBox="0 0 24 24"><path d="M6 4h6a6 6 0 0 1 6 6v4a6 6 0 0 1-6 6H6V4zm4 4v8h2a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2h-2z"/></svg>', customImg: "" },
+  { name: "ILLUSTRATOR", iconSvg: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"/><text x="6" y="16" font-size="10" font-weight="bold" fill="currentColor">Ai</text></svg>', customImg: "" },
+  { name: "PHOTOSHOP", iconSvg: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"/><text x="6" y="16" font-size="10" font-weight="bold" fill="currentColor">Ps</text></svg>', customImg: "" },
+  { name: "INDESIGN", iconSvg: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"/><text x="6" y="16" font-size="10" font-weight="bold" fill="currentColor">Id</text></svg>', customImg: "" }
+];
+
+let architecturalServices = [
+  {
+    num: "01",
+    title: "Conception architecturale",
+    desc: "Esquisses, scénarios spatiaux et développement d’une intention architecturale cohérente.",
+    deliverables: "Esquisses · plans · coupes · axonométries",
+    svg: '<svg viewBox="0 0 24 24"><path d="M12 2L3 7v10l9 5 9-5V7l-9-5z"/><path d="M12 22V12"/><path d="M21 7l-9 5L3 7"/><path d="M12 12l4.5-2.5"/></svg>',
+    customImg: ""
+  },
+  {
+    num: "02",
+    title: "Plans et dossiers graphiques",
+    desc: "Production et mise au propre de documents lisibles pour l’étude, la coordination ou la présentation.",
+    deliverables: "Plans 2D · coupes · détails · dossiers PC / PRO / DCE",
+    svg: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18"/><path d="M3 11h18M11 3v18M3 7h4M17 7h4M7 11v10"/></svg>',
+    customImg: ""
+  },
+  {
+    num: "03",
+    title: "Modélisation 3D / BIM",
+    desc: "Modèles structurés pour comprendre, coordonner et développer le projet avec précision.",
+    deliverables: "Archicad · Revit · maquettes de coordination",
+    svg: '<svg viewBox="0 0 24 24"><path d="M4 8l8-4 8 4v8l-8 4-8-4V8z"/><path d="M12 4v16M4 8l16 8M4 16l16-8"/></svg>',
+    customImg: ""
+  },
+  {
+    num: "04",
+    title: "Rendus et insertions paysagères",
+    desc: "Images d’ambiance, perspectives et insertions pour communiquer clairement une proposition.",
+    deliverables: "Rendus · photomontages · perspectives · retouches",
+    svg: '<svg viewBox="0 0 24 24"><path d="M3 7V3h4M17 3h4v4M21 17v4h-4M7 21H3v-4"/><line x1="3" y1="12" x2="21" y2="12"/><circle cx="12" cy="12" r="3"/></svg>',
+    customImg: ""
+  },
+  {
+    num: "05",
+    title: "Présentations et mise en page",
+    desc: "Hiérarchie, narration et mise en page de planches, portfolios et dossiers professionnels.",
+    deliverables: "Planches · portfolios · dossiers · diagrammes",
+    svg: '<svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="11" x2="16" y2="11"/><line x1="8" y1="15" x2="12" y2="15"/></svg>',
+    customImg: ""
+  },
+  {
+    num: "06",
+    title: "Réhabilitation, patrimoine et réemploi",
+    desc: "Analyse de l’existant et développement de propositions attentives aux ressources, aux usages et à l’identité du lieu.",
+    deliverables: "Diagnostic · stratégie · détails · représentation",
+    svg: '<svg viewBox="0 0 24 24"><path d="M4 21V10a8 8 0 0 1 16 0v11M4 21h16M8 21v-8a4 4 0 0 1 8 0v8"/><line x1="4" y1="14" x2="8" y2="14"/><line x1="16" y1="14" x2="20" y2="14"/></svg>',
+    customImg: ""
+  }
+];
+
+let creativeDatabase = {
+  art: [
+    { title: "Étude de matière #01 — Minéral & Porosité", medium: "Encre et mortier sur papier 300g", year: "2024", url: "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?q=80&w=1200" },
+    { title: "Étude de matière #02 — Stratification du béton", medium: "Graphite et résine", year: "2025", url: "https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=1200" }
+  ],
+  dessins: [
+    { title: "Carnet de relevé — Façades minérales", medium: "Feutre pigmenté 0.1mm", year: "2023", url: "https://images.unsplash.com/photo-1541888946425-d0fbb1861593?q=80&w=1200" }
+  ],
+  livres: [
+    { title: "As Found: Experiments in Architecture", medium: "Lecture critique & Fiche", year: "2024", url: "https://images.unsplash.com/photo-1512820790803-83ca734da794?q=80&w=1200" }
+  ]
+};
+
+let activeProjectId = null;
+let activeCreativeCategory = null;
+let isEditing = false;
+let currentTheme = 'light';
+let currentLang = 'FR';
+let customBrandLogo = "";
+let customAccentColor = "#ff4d00";
+let masterPasswordHash = "boa2026";
+
+// ==================== INITIALIZATION & PERSISTENCE ====================
+window.addEventListener('DOMContentLoaded', () => {
+  checkAdminAccess();
+  loadSavedState();
+  applyAccentColor(customAccentColor);
+  initGradientColorBar();
+  renderMainNav();
+  initHeroDiaporama();
+  renderHomepageProjects();
+  renderCompareCarousel();
+  renderSoftwareTools();
+  renderServicesList();
+  renderTeamMembers();
+  renderContactAccordion();
+  initRippleCanvas();
+  bindCmsInlineListeners();
+
+  // Global guard: when in Edit Mode, clicking any editable text must not trigger links or parent navigation
+  document.addEventListener('click', (e) => {
+    if (!isEditing) return;
+    const editableTarget = e.target.closest('[contenteditable="true"], [data-cms]');
+    if (editableTarget) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  }, true);
+
+  // Secret keyboard shortcut to toggle admin mode: Ctrl + Shift + E
+  document.addEventListener('keydown', (e) => {
+    if (e.ctrlKey && e.shiftKey && (e.key === 'E' || e.key === 'e')) {
+      e.preventDefault();
+      requestAdminUnlock();
+    }
+  });
+});
+
+// Brand name click secret: 3 rapid clicks triggers unlock
+let brandClickCount = 0;
+let brandClickTimer = null;
+function handleBrandClick(e) {
+  if (isEditing) return;
+  brandClickCount++;
+  clearTimeout(brandClickTimer);
+  brandClickTimer = setTimeout(() => {
+    if (brandClickCount >= 3) {
+      requestAdminUnlock();
+    } else {
+      showHomePage(true);
+    }
+    brandClickCount = 0;
+  }, 380);
+}
+
+function checkAdminAccess() {
+  const params = new URLSearchParams(window.location.search);
+  const lockBtn = document.getElementById('lockBtn');
+  
+  if (params.get('admin') === '1') {
+    requestAdminUnlock();
+  } else if (params.get('admin') === '0') {
+    localStorage.removeItem('boa_admin_authorized');
+    if (isEditing) toggleEditMode();
+    if (lockBtn) lockBtn.classList.remove('admin-authorized');
+  }
+
+  const isAuthorized = localStorage.getItem('boa_admin_authorized') === 'true';
+  if (lockBtn) {
+    if (isAuthorized) {
+      lockBtn.classList.add('admin-authorized');
+    } else {
+      lockBtn.classList.remove('admin-authorized');
+    }
+  }
+}
+
+function requestAdminUnlock() {
+  const lockBtn = document.getElementById('lockBtn');
+  const storedPass = localStorage.getItem('boa_admin_password') || masterPasswordHash;
+  const input = prompt("🔒 Accès Administrateur BOA ARCHITECTURE\nVeuillez saisir votre mot de passe :");
+  
+  if (input === null) return;
+  
+  if (input === storedPass) {
+    localStorage.setItem('boa_admin_authorized', 'true');
+    if (lockBtn) lockBtn.classList.add('admin-authorized');
+    if (!isEditing) toggleEditMode();
+  } else {
+    alert("❌ Mot de passe incorrect. Accès refusé.");
+  }
+}
+
+function handleLockBtnClick() {
+  if (isEditing) {
+    toggleEditMode();
+  } else {
+    requestAdminUnlock();
+  }
+}
+
+function promptChangePassword() {
+  const storedPass = localStorage.getItem('boa_admin_password') || masterPasswordHash;
+  const current = prompt("Entrez votre mot de passe actuel :");
+  if (current === null) return;
+  if (current !== storedPass) {
+    alert("❌ Mot de passe actuel incorrect.");
+    return;
+  }
+  const next = prompt("Entrez votre nouveau mot de passe (gardez-le précieusement) :");
+  if (!next || !next.trim()) return;
+  const confirmNext = prompt("Confirmez votre nouveau mot de passe :");
+  if (next !== confirmNext) {
+    alert("❌ Les mots de passe ne correspondent pas.");
+    return;
+  }
+  masterPasswordHash = next.trim();
+  localStorage.setItem('boa_admin_password', masterPasswordHash);
+  alert("✅ Mot de passe mis à jour avec succès !");
+}
+
+function loadSavedState() {
+  try {
+    const savedPass = localStorage.getItem('boa_admin_password');
+    if (savedPass) masterPasswordHash = savedPass;
+
+    const savedCms = localStorage.getItem('boa_cms_text');
+    if (savedCms) {
+      Object.assign(cmsTextRegistry, JSON.parse(savedCms));
+      Object.keys(cmsTextRegistry).forEach(key => {
+        const el = document.querySelector('[data-cms="' + key + '"]');
+        if (el) el.innerHTML = cmsTextRegistry[key];
+      });
+    }
+    const savedNav = localStorage.getItem('boa_nav_links');
+    if (savedNav) mainNavLinks = JSON.parse(savedNav);
+
+    const savedContacts = localStorage.getItem('boa_contacts');
+    if (savedContacts) contactItems = JSON.parse(savedContacts);
+
+    const savedSlides = localStorage.getItem('boa_hero_slides');
+    if (savedSlides) heroSlides = JSON.parse(savedSlides);
+
+    const savedProjects = localStorage.getItem('boa_projects');
+    if (savedProjects) projectsDatabase = JSON.parse(savedProjects);
+
+    const savedCats = localStorage.getItem('boa_archive_cats');
+    if (savedCats) archiveCategories = JSON.parse(savedCats);
+
+    const savedLogo = localStorage.getItem('boa_brand_logo');
+    if (savedLogo) {
+      customBrandLogo = savedLogo;
+      renderBrandLogo();
+    }
+
+    const savedColor = localStorage.getItem('boa_accent_color');
+    if (savedColor) {
+      customAccentColor = savedColor;
+    }
+  } catch (err) {
+    console.warn("CMS state loaded with defaults.");
+  }
+}
+
+// ==================== DYNAMIC TOP NAVIGATION & SMOOTH SCROLLING ====================
+function renderMainNav() {
+  const nav = document.getElementById('mainNavMenu');
+  if (!nav) return;
+  nav.innerHTML = '';
+
+  mainNavLinks.forEach((item, idx) => {
+    const wrap = document.createElement('div');
+    wrap.className = 'nav-item-wrap';
+
+    const a = document.createElement('a');
+    a.href = item.target;
+    a.setAttribute('contenteditable', isEditing ? 'true' : 'false');
+    a.textContent = item.label;
+    a.onclick = (e) => {
+      e.preventDefault();
+      if (isEditing) return;
+      closeMobileMenu();
+      navigateToSection(item.target);
+    };
+    a.onblur = function() {
+      mainNavLinks[idx].label = this.innerText.trim();
+      saveNavLinks();
+    };
+
+    const btnTarget = document.createElement('button');
+    btnTarget.type = 'button';
+    btnTarget.className = 'btn-nav-target';
+    btnTarget.title = 'Changer la destination du lien';
+    btnTarget.textContent = '⚙';
+    btnTarget.onclick = (e) => {
+      e.stopPropagation();
+      editNavLinkTarget(idx);
+    };
+
+    const btnDel = document.createElement('button');
+    btnDel.type = 'button';
+    btnDel.className = 'btn-nav-del';
+    btnDel.title = 'Supprimer cet élément du menu';
+    btnDel.textContent = '×';
+    btnDel.onclick = (e) => {
+      e.stopPropagation();
+      deleteNavLink(idx);
+    };
+
+    wrap.appendChild(a);
+    wrap.appendChild(btnTarget);
+    wrap.appendChild(btnDel);
+    nav.appendChild(wrap);
+  });
+
+  if (isEditing) {
+    const addBtn = document.createElement('button');
+    addBtn.type = 'button';
+    addBtn.className = 'btn-add-nav';
+    addBtn.textContent = '+ Lien';
+    addBtn.onclick = (e) => {
+      e.stopPropagation();
+      addNewNavLink();
+    };
+    nav.appendChild(addBtn);
+  }
+}
+
+function saveNavLinks() {
+  localStorage.setItem('boa_nav_links', JSON.stringify(mainNavLinks));
+}
+
+function addNewNavLink() {
+  const label = prompt("Nom du nouveau lien dans le menu :", "NOUVEAU LIEN");
+  if (!label || !label.trim()) return;
+  const target = prompt("Destination (#work = Projets, #services = Services, #ailleurs = Travaux Personnels, #project-enquiry = Formulaire, #contact = Contact, #team = Équipe, #archive = Archive, ou https://...) :", "#work");
+  if (!target || !target.trim()) return;
+  mainNavLinks.push({ label: label.trim().toUpperCase(), target: target.trim() });
+  saveNavLinks();
+  renderMainNav();
+}
+
+function editNavLinkTarget(idx) {
+  if (!mainNavLinks[idx]) return;
+  const current = mainNavLinks[idx].target;
+  const next = prompt(
+    "Destination du lien (" + mainNavLinks[idx].label + ") :\n" +
+    "Sections disponibles :\n" +
+    "#work (Projets)\n" +
+    "#services (Services)\n" +
+    "#ailleurs (Travaux Personnels)\n" +
+    "#project-enquiry (Demande de projet)\n" +
+    "#contact (Contact)\n" +
+    "#presentation (Présentation)\n" +
+    "#team (Page Équipe)\n" +
+    "#archive (Tous les projets)\n" +
+    "Ou toute URL externe (https://...)",
+    current
+  );
+  if (next && next.trim()) {
+    mainNavLinks[idx].target = next.trim();
+    saveNavLinks();
+    renderMainNav();
+  }
+}
+
+function deleteNavLink(idx) {
+  mainNavLinks.splice(idx, 1);
+  saveNavLinks();
+  renderMainNav();
+}
+
+function navigateToSection(target) {
+  if (!target) return;
+  if (target === '#team') {
+    openTeamView();
+    return;
+  }
+  if (target === '#archive') {
+    openArchiveView();
+    return;
+  }
+  if (target.startsWith('http://') || target.startsWith('https://') || target.startsWith('mailto:') || target.startsWith('tel:')) {
+    window.open(target, '_blank', 'noopener,noreferrer');
+    return;
+  }
+
+  // Ensure homepage is visible WITHOUT jumping to top first
+  const homeView = document.getElementById('mainHomePageView');
+  const wasHidden = (homeView.style.display === 'none');
+  if (wasHidden) {
+    hideAllViews(false);
+    homeView.style.display = 'block';
+    setTimeout(initActiveSliderDrag, 100);
+  }
+
+  setTimeout(() => {
+    const id = target.replace(/^#/, '');
+    const sectionEl = document.getElementById(id);
+    if (sectionEl) {
+      const headerEl = document.querySelector('header.site-header');
+      const headerHeight = headerEl ? headerEl.offsetHeight : 64;
+      const topPos = sectionEl.getBoundingClientRect().top + window.pageYOffset - headerHeight;
+      window.scrollTo({ top: Math.max(0, topPos), behavior: 'smooth' });
+    }
+  }, wasHidden ? 60 : 10);
+}
+
+function setAccentColor(hexColor) {
+  if (!hexColor) return;
+  customAccentColor = hexColor;
+  localStorage.setItem('boa_accent_color', hexColor);
+  applyAccentColor(hexColor);
+}
+
+function applyAccentColor(hexColor) {
+  document.documentElement.style.setProperty('--safety-orange', hexColor);
+  const picker = document.getElementById('customAccentPicker');
+  if (picker && /^#[0-9A-Fa-f]{6}$/.test(hexColor)) picker.value = hexColor;
+  const hexField = document.getElementById('customHexInput');
+  if (hexField && document.activeElement !== hexField) {
+    hexField.value = hexColor.toUpperCase();
+  }
+}
+
+function handleHexInput(val) {
+  let clean = val.trim();
+  if (!clean.startsWith('#')) clean = '#' + clean;
+  if (/^#([0-9A-Fa-f]{3}|[0-9A-Fa-f]{6})$/.test(clean)) {
+    if (clean.length === 4) {
+      clean = '#' + clean[1] + clean[1] + clean[2] + clean[2] + clean[3] + clean[3];
+    }
+    setAccentColor(clean);
+  }
+}
+
+function hslToHex(h, s, l) {
+  l /= 100;
+  const a = s * Math.min(l, 1 - l) / 100;
+  const f = n => {
+    const k = (n + h / 30) % 12;
+    const color = l - a * Math.max(Math.min(k - 3, 9 - k, 1), -1);
+    return Math.round(255 * color).toString(16).padStart(2, '0');
+  };
+  return '#' + f(0) + f(8) + f(4);
+}
+
+function initGradientColorBar() {
+  const bar = document.getElementById('colorGradientBar');
+  if (!bar) return;
+  let dragging = false;
+  const pickFromBar = (clientX) => {
+    const rect = bar.getBoundingClientRect();
+    let ratio = (clientX - rect.left) / rect.width;
+    if (ratio < 0) ratio = 0;
+    if (ratio > 1) ratio = 1;
+    const hue = Math.round(ratio * 340);
+    const hex = hslToHex(hue, 100, 50);
+    setAccentColor(hex);
+  };
+  bar.addEventListener('mousedown', (e) => { dragging = true; pickFromBar(e.clientX); });
+  window.addEventListener('mouseup', () => { dragging = false; });
+  window.addEventListener('mousemove', (e) => { if (dragging) pickFromBar(e.clientX); });
+  bar.addEventListener('touchstart', (e) => { dragging = true; pickFromBar(e.touches[0].clientX); });
+  window.addEventListener('touchend', () => { dragging = false; });
+  window.addEventListener('touchmove', (e) => { if (dragging) pickFromBar(e.touches[0].clientX); });
+}
+
+function hexToRgba(hex, alpha) {
+  let c = hex.replace('#', '');
+  if (c.length === 3) c = c[0]+c[0]+c[1]+c[1]+c[2]+c[2];
+  const num = parseInt(c, 16);
+  const r = (num >> 16) & 255;
+  const g = (num >> 8) & 255;
+  const b = num & 255;
+  return 'rgba(' + r + ', ' + g + ', ' + b + ', ' + alpha + ')';
+}
+
+function triggerBrandLogoUpload() {
+  document.getElementById('upload-brand-logo').click();
+}
+
+function handleBrandLogoUpload(input) {
+  if (input.files && input.files[0]) {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      customBrandLogo = e.target.result;
+      localStorage.setItem('boa_brand_logo', customBrandLogo);
+      renderBrandLogo();
+    };
+    reader.readAsDataURL(input.files[0]);
+  }
+}
+
+function renderBrandLogo() {
+  const container = document.getElementById('brandLogoMedia');
+  if (!container) return;
+  if (customBrandLogo) {
+    container.innerHTML = '<img src="' + customBrandLogo + '" alt="Logo BOA">';
+  } else {
+    container.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M6 21V9a6 6 0 0 1 12 0v12M12 9V3m0 0l-3 3m3-3l3 3"></path></svg>';
+  }
+}
+
+function bindCmsInlineListeners() {
+  document.querySelectorAll('[data-cms]').forEach(node => {
+    node.addEventListener('input', () => {
+      const key = node.getAttribute('data-cms');
+      if (key) {
+        cmsTextRegistry[key] = node.innerHTML;
+        localStorage.setItem('boa_cms_text', JSON.stringify(cmsTextRegistry));
+      }
+    });
+  });
+}
+
+// ==================== HERO DIAPORAMA SLIDESHOW ENGINE ====================
+function initHeroDiaporama() {
+  const container = document.getElementById('heroDiaporamaContainer');
+  if (!container) return;
+  container.innerHTML = '';
+  heroSlides.forEach((url, i) => {
+    const slide = document.createElement('div');
+    slide.className = 'hero-slide ' + (i === currentHeroSlideIndex ? 'active' : '');
+    slide.style.backgroundImage = "url('" + url + "')";
+    slide.id = 'hero-slide-' + i;
+    container.appendChild(slide);
+  });
+  startHeroDiapoTimer();
+}
+
+function showHeroSlide(index) {
+  const slides = document.querySelectorAll('.hero-slide');
+  if (!slides.length) return;
+  slides.forEach(s => s.classList.remove('active'));
+  currentHeroSlideIndex = (index + heroSlides.length) % heroSlides.length;
+  const target = document.getElementById('hero-slide-' + currentHeroSlideIndex);
+  if (target) target.classList.add('active');
+}
+
+function nextHeroSlide() { showHeroSlide(currentHeroSlideIndex + 1); }
+function prevHeroSlide() { showHeroSlide(currentHeroSlideIndex - 1); }
+
+function startHeroDiapoTimer() {
+  clearInterval(heroDiapoTimer);
+  heroDiapoTimer = setInterval(() => {
+    if (isHeroPlaying) nextHeroSlide();
+  }, 5000);
+}
+
+function toggleHeroPlay() {
+  isHeroPlaying = !isHeroPlaying;
+  const btn = document.getElementById('heroPlayPauseBtn');
+  if (btn) btn.textContent = isHeroPlaying ? '⏸' : '▶';
+}
+
+function triggerHeroDiapoUpload() {
+  document.getElementById('upload-hero-slide').click();
+}
+
+function handleHeroSlideUpload(input) {
+  if (input.files && input.files[0]) {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      heroSlides[currentHeroSlideIndex] = e.target.result;
+      const target = document.getElementById('hero-slide-' + currentHeroSlideIndex);
+      if (target) target.style.backgroundImage = "url('" + e.target.result + "')";
+      localStorage.setItem('boa_hero_slides', JSON.stringify(heroSlides));
+    };
+    reader.readAsDataURL(input.files[0]);
+  }
+}
+
+function addNewHeroSlide() {
+  const newUrl = prompt("Entrez l'URL de la nouvelle photo ou validez pour charger un exemple:", "https://images.unsplash.com/photo-1541888946425-d0fbb1861593?q=80&w=2200");
+  if (newUrl) {
+    heroSlides.push(newUrl);
+    localStorage.setItem('boa_hero_slides', JSON.stringify(heroSlides));
+    initHeroDiaporama();
+    showHeroSlide(heroSlides.length - 1);
+  }
+}
+
+// ==================== CONCENTRIC WAVE RIPPLE ====================
+let ripples = [];
+function initRippleCanvas() {
+  const canvas = document.getElementById('heroRippleCanvas');
+  if (!canvas) return;
+  const resize = () => {
+    canvas.width = canvas.parentElement.clientWidth;
+    canvas.height = canvas.parentElement.clientHeight;
+  };
+  window.addEventListener('resize', resize);
+  resize();
+
+  function loop() {
+    const ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (let i = ripples.length - 1; i >= 0; i--) {
+      const r = ripples[i];
+      r.radius += r.speed;
+      r.alpha -= 0.008;
+      if (r.alpha <= 0) {
+        ripples.splice(i, 1);
+        continue;
+      }
+      ctx.beginPath();
+      ctx.arc(r.x, r.y, r.radius, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(255, 255, 255, ' + r.alpha + ')';
+      ctx.lineWidth = r.width;
+      ctx.stroke();
+
+      if (r.radius > 20) {
+        ctx.beginPath();
+        ctx.arc(r.x, r.y, r.radius * 0.72, 0, Math.PI * 2);
+        ctx.strokeStyle = hexToRgba(customAccentColor || '#ff4d00', r.alpha * 0.7);
+        ctx.lineWidth = r.width * 0.75;
+        ctx.stroke();
+      }
+    }
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+}
+
+function triggerHeroRipple(e) {
+  const rect = document.getElementById('heroSec').getBoundingClientRect();
+  const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+  const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+  const x = clientX - rect.left;
+  const y = clientY - rect.top;
+  ripples.push({ x: x, y: y, radius: 10, speed: 4.8, alpha: 0.85, width: 2.2 });
+}
+
+function toggleMobileMenu() {
+  const nav = document.getElementById('mainNavMenu');
+  const btn = document.getElementById('mobileMenuBtn');
+  const isOpen = nav.classList.toggle('is-open');
+  btn.textContent = isOpen ? '✕' : '☰';
+}
+
+function closeMobileMenu() {
+  const nav = document.getElementById('mainNavMenu');
+  const btn = document.getElementById('mobileMenuBtn');
+  if (nav) nav.classList.remove('is-open');
+  if (btn) btn.textContent = '☰';
+}
+
+// ==================== 05 / CONTACT ACCORDION + EDITABLE LINKS ====================
+let activeEditingContactIndex = null;
+
+function renderContactAccordion() {
+  const row = document.getElementById('contactAccordionRow');
+  if (!row) return;
+  row.innerHTML = '';
+  contactItems.forEach((c, idx) => {
+    const col = document.createElement('div');
+    col.className = 'contact-col';
+    
+    col.onclick = () => {
+      if (isEditing) return;
+      if (c.url.startsWith('mailto:') || c.url.startsWith('tel:')) {
+        window.location.href = c.url;
+      } else {
+        window.open(c.url, '_blank', 'noopener,noreferrer');
+      }
+    };
+
+    col.innerHTML =
+      '<div class="contact-icon-circle">' +
+        (c.svg ? c.svg : c.type) +
+      '</div>' +
+      '<div class="contact-col-meta">' +
+        '<strong class="' + (c.id === 'email' ? 'contact-email-txt' : '') + '" ' +
+                'contenteditable="' + isEditing + '" ' +
+                'onclick="event.stopPropagation()" ' +
+                'onblur="updateContactLabel(' + idx + ', this.innerText)">' + c.label + '</strong>' +
+      '</div>' +
+      '<span class="contact-arrow-indicator">↗</span>' +
+      '<button type="button" class="btn-edit-contact-link" onclick="openContactModal(' + idx + ', event)">🔗 Éditer le lien</button>';
+    row.appendChild(col);
+  });
+}
+
+function updateContactLabel(idx, val) {
+  if (contactItems[idx]) {
+    contactItems[idx].label = val.trim();
+    localStorage.setItem('boa_contacts', JSON.stringify(contactItems));
+  }
+}
+
+function openContactModal(idx, e) {
+  if (e) {
+    e.preventDefault();
+    e.stopPropagation();
+  }
+  activeEditingContactIndex = idx;
+  const item = contactItems[idx];
+  if (!item) return;
+
+  document.getElementById('contactModalTargetTitle').textContent = 'ÉDITION DU LIEN — ' + item.type.toUpperCase();
+  document.getElementById('contactModalLabelInput').value = item.label;
+  document.getElementById('contactModalUrlInput').value = item.url;
+  
+  const modal = document.getElementById('contactLinkModal');
+  modal.classList.add('is-open');
+
+  setTimeout(() => {
+    document.getElementById('contactModalUrlInput').focus();
+    document.getElementById('contactModalUrlInput').select();
+  }, 50);
+}
+
+function closeContactModal(e) {
+  if (e && e.target !== document.getElementById('contactLinkModal') && !e.target.classList.contains('contact-modal-close') && !e.target.classList.contains('btn-modal-cancel')) {
+    return;
+  }
+  const modal = document.getElementById('contactLinkModal');
+  modal.classList.remove('is-open');
+  activeEditingContactIndex = null;
+}
+
+function saveContactModalData() {
+  if (activeEditingContactIndex === null) return;
+  const idx = activeEditingContactIndex;
+  const newLabel = document.getElementById('contactModalLabelInput').value.trim();
+  const newUrl = document.getElementById('contactModalUrlInput').value.trim();
+
+  if (newLabel) contactItems[idx].label = newLabel;
+  if (newUrl) contactItems[idx].url = newUrl;
+
+  localStorage.setItem('boa_contacts', JSON.stringify(contactItems));
+  
+  const modal = document.getElementById('contactLinkModal');
+  modal.classList.remove('is-open');
+  activeEditingContactIndex = null;
+
+  renderContactAccordion();
+}
+
+document.addEventListener('keydown', (e) => {
+  const modal = document.getElementById('contactLinkModal');
+  if (modal && modal.classList.contains('is-open')) {
+    if (e.key === 'Escape') {
+      closeContactModal();
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      saveContactModalData();
+    }
+  }
+});
+
+// ==================== 3-PROJECT AVANT / APRES CAROUSEL ====================
+function renderCompareCarousel() {
+  const stage = document.getElementById('compareCarouselStage');
+  if (!stage) return;
+  stage.innerHTML = '';
+
+  const total = compareDeckProjects.length;
+  const prevIdx = (activeCompareIndex - 1 + total) % total;
+  const nextIdx = (activeCompareIndex + 1) % total;
+
+  stage.appendChild(createSideCard(compareDeckProjects[prevIdx], prevIdx));
+
+  const activeProj = compareDeckProjects[activeCompareIndex];
+  const activeCard = document.createElement('div');
+  activeCard.className = 'carousel-card is-active';
+  activeCard.id = 'activeCompareCard';
+  activeCard.innerHTML =
+    '<div class="active-slider-container" id="activeSliderBox">' +
+      '<img class="slider-img-after" src="' + activeProj.afterUrl + '" alt="Après">' +
+      '<button class="btn-replace-img" style="right:12px;" onclick="event.stopPropagation(); triggerCompareImgUpload(\'after\')">📷 Remplacer Après</button>' +
+      '<input type="file" id="upload-comp-after" class="hidden-file-input" accept="image/*" onchange="handleCompareFile(this, \'after\')">' +
+      '<div class="slider-clip-before" id="sliderClipBefore" style="width: ' + currentSliderPercent + '%;">' +
+        '<img src="' + activeProj.beforeUrl + '" alt="Avant">' +
+        '<button class="btn-replace-img" style="left:12px;" onclick="event.stopPropagation(); triggerCompareImgUpload(\'before\')">📷 Remplacer Avant</button>' +
+        '<input type="file" id="upload-comp-before" class="hidden-file-input" accept="image/*" onchange="handleCompareFile(this, \'before\')">' +
+      '</div>' +
+      '<div class="slider-handle-bar" id="sliderHandleBar" style="left: ' + currentSliderPercent + '%;">' +
+        '<div class="slider-handle-knob">↔</div>' +
+      '</div>' +
+      '<span class="badge-stamp-avant">AVANT</span>' +
+      '<span class="badge-stamp-apres">APRÈS</span>' +
+    '</div>';
+  stage.appendChild(activeCard);
+
+  stage.appendChild(createSideCard(compareDeckProjects[nextIdx], nextIdx));
+
+  initActiveSliderDrag();
+}
+
+function createSideCard(proj, index) {
+  const card = document.createElement('div');
+  card.className = 'carousel-card is-side';
+  card.onclick = () => {
+    activeCompareIndex = index;
+    renderCompareCarousel();
+  };
+  card.innerHTML = '<img class="side-preview-img" src="' + proj.afterUrl + '" alt="Aperçu">';
+  return card;
+}
+
+function initActiveSliderDrag() {
+  const box = document.getElementById('activeSliderBox');
+  const clip = document.getElementById('sliderClipBefore');
+  const handle = document.getElementById('sliderHandleBar');
+  if (!box || !clip || !handle) return;
+
+  let isDragging = false;
+  const setPos = (clientX) => {
+    const rect = box.getBoundingClientRect();
+    let pos = (clientX - rect.left) / rect.width;
+    if (pos < 0) pos = 0;
+    if (pos > 1) pos = 1;
+    currentSliderPercent = (pos * 100).toFixed(1);
+    clip.style.width = currentSliderPercent + '%';
+    handle.style.left = currentSliderPercent + '%';
+  };
+
+  box.addEventListener('mousedown', (e) => { isDragging = true; setPos(e.clientX); });
+  window.addEventListener('mouseup', () => { isDragging = false; });
+  window.addEventListener('mousemove', (e) => { if (isDragging) setPos(e.clientX); });
+
+  box.addEventListener('touchstart', (e) => { isDragging = true; setPos(e.touches[0].clientX); });
+  window.addEventListener('touchend', () => { isDragging = false; });
+  window.addEventListener('touchmove', (e) => { if (isDragging) setPos(e.touches[0].clientX); });
+}
+
+function triggerCompareImgUpload(side) {
+  document.getElementById('upload-comp-' + side).click();
+}
+function handleCompareFile(input, side) {
+  if (input.files && input.files[0]) {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      if (side === 'before') {
+        compareDeckProjects[activeCompareIndex].beforeUrl = e.target.result;
+      } else {
+        compareDeckProjects[activeCompareIndex].afterUrl = e.target.result;
+      }
+      renderCompareCarousel();
+    };
+    reader.readAsDataURL(input.files[0]);
+  }
+}
+
+// ==================== MODULAR TEAM ENGINE ====================
+function renderTeamMembers() {
+  const grid = document.getElementById('teamCardsGrid');
+  if (!grid) return;
+  grid.innerHTML = '';
+  teamDatabase.forEach((member, idx) => {
+    const card = document.createElement('div');
+    card.className = 'team-card-member';
+    card.innerHTML =
+      '<button class="btn-delete-item" onclick="deleteTeamMember(' + idx + ')">🗑 Retirer</button>' +
+      '<div class="team-portrait-box image-upload-wrapper">' +
+        '<button class="btn-replace-img" onclick="triggerTeamPortraitUpload(' + idx + ')">📷 Photo</button>' +
+        '<input type="file" id="upload-team-' + idx + '" class="hidden-file-input" accept="image/*" onchange="handleTeamPortrait(this, ' + idx + ')">' +
+        '<img id="img-team-' + idx + '" src="' + member.photoUrl + '" alt="' + member.name + '">' +
+      '</div>' +
+      '<div class="team-details-box">' +
+        '<h3 style="font-size:20px; font-weight:800;" contenteditable="' + isEditing + '" onblur="updateTeamField(' + idx + ', \'name\', this.innerText)">' + member.name + '</h3>' +
+        '<span class="mono" style="font-size:12px; color:var(--safety-orange); font-weight:700;" contenteditable="' + isEditing + '" onblur="updateTeamField(' + idx + ', \'role\', this.innerText)">' + member.role + '</span>' +
+        '<p style="font-size:13.5px; color:var(--text-muted); line-height:1.5; margin-top:8px;" contenteditable="' + isEditing + '" onblur="updateTeamField(' + idx + ', \'bio\', this.innerText)">' + member.bio + '</p>' +
+      '</div>';
+    grid.appendChild(card);
+  });
+}
+
+function openTeamView() {
+  hideAllViews(true);
+  renderTeamMembers();
+  document.getElementById('teamView').classList.add('is-visible');
+}
+
+function addTeamMember() {
+  teamDatabase.push({
+    name: "Nouveau Membre",
+    role: "Architecte / Collaborateur",
+    bio: "Spécialité, réalisations et compétences au sein de BOA Architecture.",
+    photoUrl: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=800"
+  });
+  renderTeamMembers();
+}
+
+function deleteTeamMember(idx) {
+  teamDatabase.splice(idx, 1);
+  renderTeamMembers();
+}
+
+function updateTeamField(idx, field, val) {
+  if (teamDatabase[idx]) teamDatabase[idx][field] = val;
+}
+
+function triggerTeamPortraitUpload(idx) {
+  document.getElementById('upload-team-' + idx).click();
+}
+function handleTeamPortrait(input, idx) {
+  if (input.files && input.files[0]) {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      teamDatabase[idx].photoUrl = e.target.result;
+      document.getElementById('img-team-' + idx).src = e.target.result;
+    };
+    reader.readAsDataURL(input.files[0]);
+  }
+}
+
+// ==================== SOFTWARE TOOLS ====================
+function renderSoftwareTools() {
+  const grid = document.getElementById('softwareToolsGrid');
+  if (!grid) return;
+  grid.innerHTML =
+    '<div class="tool-header-cell">' +
+      '<span class="section-kicker" style="margin-bottom:4px;" contenteditable="' + isEditing + '" data-cms="outils_kicker">OUTILS</span>' +
+      '<h3 contenteditable="' + isEditing + '" data-cms="outils_title">LOGICIELS</h3>' +
+    '</div>';
+  softwareTools.forEach((tool, idx) => {
+    const cell = document.createElement('div');
+    cell.className = 'tool-item-cell image-upload-wrapper';
+    cell.innerHTML =
+      '<button class="btn-replace-img" style="top:2px; right:2px; font-size:9px; padding:3px 6px;" onclick="triggerToolUpload(' + idx + ')">📷 Logo</button>' +
+      '<input type="file" id="upload-tool-' + idx + '" class="hidden-file-input" accept="image/*" onchange="handleToolIconFile(this, ' + idx + ')">' +
+      '<div class="tool-icon-media" id="media-tool-' + idx + '">' +
+        (tool.customImg ? '<img src="' + tool.customImg + '">' : tool.iconSvg) +
+      '</div>' +
+      '<span class="tool-label" contenteditable="' + isEditing + '" onblur="softwareTools[' + idx + '].name = this.innerText">' + tool.name + '</span>';
+    grid.appendChild(cell);
+  });
+}
+
+function triggerToolUpload(idx) {
+  document.getElementById('upload-tool-' + idx).click();
+}
+function handleToolIconFile(input, idx) {
+  if (input.files && input.files[0]) {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      softwareTools[idx].customImg = e.target.result;
+      renderSoftwareTools();
+    };
+    reader.readAsDataURL(input.files[0]);
+  }
+}
+
+// ==================== ARCHITECTURAL SERVICES ====================
+function renderServicesList() {
+  const stack = document.getElementById('servicesListStack');
+  if (!stack) return;
+  stack.innerHTML = '';
+  architecturalServices.forEach((svc, idx) => {
+    const row = document.createElement('div');
+    row.className = 'service-row-item';
+    row.innerHTML =
+      '<span class="service-num" contenteditable="' + isEditing + '" onblur="architecturalServices[' + idx + '].num = this.innerText">' + svc.num + '</span>' +
+      '<div class="service-body">' +
+        '<h3 contenteditable="' + isEditing + '" onblur="architecturalServices[' + idx + '].title = this.innerText">' + svc.title + '</h3>' +
+        '<p contenteditable="' + isEditing + '" onblur="architecturalServices[' + idx + '].desc = this.innerText">' + svc.desc + '</p>' +
+        '<dl class="service-deliverables">' +
+          '<dt>Livrables</dt>' +
+          '<dd contenteditable="' + isEditing + '" onblur="architecturalServices[' + idx + '].deliverables = this.innerText">' + svc.deliverables + '</dd>' +
+        '</dl>' +
+      '</div>' +
+      '<div class="service-icon-box image-upload-wrapper">' +
+        '<button class="btn-replace-img" style="top:-6px; right:-6px; font-size:9px; padding:2px 5px;" onclick="triggerServiceIconUpload(' + idx + ')">📷</button>' +
+        '<input type="file" id="upload-svc-' + idx + '" class="hidden-file-input" accept="image/*" onchange="handleServiceIconFile(this, ' + idx + ')">' +
+        (svc.customImg ? '<img src="' + svc.customImg + '">' : svc.svg) +
+      '</div>';
+    stack.appendChild(row);
+  });
+}
+
+function triggerServiceIconUpload(idx) {
+  document.getElementById('upload-svc-' + idx).click();
+}
+function handleServiceIconFile(input, idx) {
+  if (input.files && input.files[0]) {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      architecturalServices[idx].customImg = e.target.result;
+      renderServicesList();
+    };
+    reader.readAsDataURL(input.files[0]);
+  }
+}
+
+// ==================== HOMEPAGE PROJECTS GRID ====================
+function renderHomepageProjects() {
+  const grid = document.getElementById('homepageProjectsGrid');
+  if (!grid) return;
+  grid.innerHTML = '';
+  projectsDatabase.forEach((p, idx) => {
+    const card = document.createElement('article');
+    card.className = 'project-card';
+    card.onclick = () => {
+      if (isEditing) return;
+      openProjectView(p.id);
+    };
+
+    const catOptions = archiveCategories
+      .filter(c => c !== 'TOUS')
+      .map(c => '<option value="' + c + '" ' + (p.categoryLabel && p.categoryLabel.toUpperCase() === c.toUpperCase() ? 'selected' : '') + '>' + c + '</option>')
+      .join('');
+
+    card.innerHTML =
+      '<button class="btn-delete-item" onclick="event.stopPropagation(); deleteProject(\'' + p.id + '\')">🗑 Supprimer</button>' +
+      '<div class="project-square-media image-upload-wrapper">' +
+        '<span class="project-num-stamp" contenteditable="' + isEditing + '" onclick="event.stopPropagation();" onblur="projectsDatabase[' + idx + '].number = this.innerText; saveProjects();">' + p.number + '</span>' +
+        '<button class="btn-replace-img" onclick="event.stopPropagation(); triggerImgUpload(\'card-' + p.id + '\');">📷 Remplacer</button>' +
+        '<input type="file" id="upload-card-' + p.id + '" class="hidden-file-input" accept="image/*" onchange="handleProjectCoverFile(this, \'' + p.id + '\')">' +
+        '<img id="img-card-' + p.id + '" src="' + p.coverUrl + '" alt="' + p.title + '" onerror="this.src=\'https://placehold.co/1000x1000/1a1a1a/ffffff?text=Image+Projet\'">' +
+      '</div>' +
+      '<div class="project-meta-box">' +
+        '<span class="project-category project-category-label-display">' + p.categoryLabel + '</span>' +
+        '<select class="project-category-select" onclick="event.stopPropagation();" onchange="updateProjectCategory(\'' + p.id + '\', this.value)">' +
+          catOptions +
+        '</select>' +
+        '<h3 class="project-title" contenteditable="' + isEditing + '" onclick="event.stopPropagation();" onblur="projectsDatabase[' + idx + '].title = this.innerText; saveProjects();">' + p.title + '</h3>' +
+        '<span class="project-place" contenteditable="' + isEditing + '" onclick="event.stopPropagation();" onblur="projectsDatabase[' + idx + '].place = this.innerText; saveProjects();">' + p.place + '</span>' +
+      '</div>';
+    grid.appendChild(card);
+  });
+}
+
+function updateProjectCategory(projId, newCat) {
+  const p = projectsDatabase.find(x => x.id === projId);
+  if (p) {
+    p.categoryLabel = newCat;
+    saveProjects();
+    renderHomepageProjects();
+    if (document.getElementById('archiveView').classList.contains('is-visible')) {
+      renderArchiveView();
+    }
+  }
+}
+
+function saveProjects() {
+  localStorage.setItem('boa_projects', JSON.stringify(projectsDatabase));
+}
+
+function addNewProject() {
+  const newNum = String(projectsDatabase.length + 1).padStart(2, '0');
+  const newId = "proj-" + Date.now();
+  projectsDatabase.push({
+    id: newId,
+    number: newNum,
+    categoryLabel: activeCategoryFilter !== 'TOUS' ? activeCategoryFilter : "RÉHABILITATION",
+    title: "Nouveau Projet",
+    place: "France · 2026",
+    role: "Concepteur principal",
+    phases: "Esquisse · APS · APD",
+    deliverables: "Plans, Coupes, Rendu 3D",
+    materials: "Béton, Bois, Acier",
+    body: "Description du projet architectural...",
+    coverUrl: "https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=1000",
+    slides: [
+      { type: "standard", title: "Perspective d'ensemble", scale: "1:200", url: "https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=1400" }
+    ]
+  });
+  saveProjects();
+  renderHomepageProjects();
+  if (document.getElementById('archiveView').classList.contains('is-visible')) {
+    renderArchiveView();
+  }
+}
+
+function deleteProject(projId) {
+  const idx = projectsDatabase.findIndex(x => x.id === projId);
+  if (idx !== -1) {
+    projectsDatabase.splice(idx, 1);
+    projectsDatabase.forEach((p, i) => {
+      p.number = String(i + 1).padStart(2, '0');
+    });
+    saveProjects();
+    renderHomepageProjects();
+    if (document.getElementById('archiveView').classList.contains('is-visible')) {
+      renderArchiveView();
+    }
+  }
+}
+
+function handleProjectCoverFile(input, projId) {
+  if (input.files && input.files[0]) {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const p = projectsDatabase.find(x => x.id === projId);
+      if (p) {
+        p.coverUrl = e.target.result;
+        saveProjects();
+        const img1 = document.getElementById('img-card-' + projId);
+        if (img1) img1.src = e.target.result;
+        const img2 = document.getElementById('img-card-arch-' + projId);
+        if (img2) img2.src = e.target.result;
+      }
+    };
+    reader.readAsDataURL(input.files[0]);
+  }
+}
+
+// ==================== ROUTING ====================
+function hideAllViews(shouldScrollTop) {
+  document.getElementById('mainHomePageView').style.display = 'none';
+  document.getElementById('projectDetailView').classList.remove('is-visible');
+  document.getElementById('archiveView').classList.remove('is-visible');
+  document.getElementById('teamView').classList.remove('is-visible');
+  document.getElementById('creativeView').classList.remove('is-visible');
+  if (shouldScrollTop !== false) {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
+function showHomePage(scrollToTop) {
+  hideAllViews(scrollToTop);
+  document.getElementById('mainHomePageView').style.display = 'block';
+  setTimeout(initActiveSliderDrag, 100);
+}
+
+function openProjectView(projId) {
+  const p = projectsDatabase.find(x => x.id === projId);
+  if (!p) return;
+  activeProjectId = projId;
+  hideAllViews(true);
+
+  document.getElementById('projDetailNumber').textContent = p.number;
+  document.getElementById('projDetailCategory').textContent = p.categoryLabel;
+  document.getElementById('projDetailPlace').textContent = p.place;
+  document.getElementById('projDetailTitle').textContent = p.title;
+  document.getElementById('projDetailRole').textContent = p.role;
+  document.getElementById('projDetailPhases').textContent = p.phases;
+  document.getElementById('projDetailDeliverables').textContent = p.deliverables;
+  document.getElementById('projDetailMaterials').textContent = p.materials;
+  document.getElementById('projDetailBody').textContent = p.body;
+
+  renderProjectSlidesDeck(p);
+  document.getElementById('projectDetailView').classList.add('is-visible');
+}
+
+function updateActiveProjectField(field, val) {
+  const p = projectsDatabase.find(x => x.id === activeProjectId);
+  if (p) {
+    p[field] = val.trim();
+    saveProjects();
+  }
+}
+
+function renderProjectSlidesDeck(p) {
+  const deck = document.getElementById('projectSlidesDeck');
+  if (!deck) return;
+  deck.innerHTML = '';
+  p.slides.forEach((slide, idx) => {
+    const isCompare = slide.type === 'compare';
+    const hasTitle = Boolean(slide.title && slide.title.trim().length > 0);
+    const hasScale = Boolean(slide.scale && slide.scale.trim().length > 0);
+    const showBar = isEditing || hasTitle || hasScale;
+
+    const item = document.createElement('div');
+    item.className = 'slide-drawing-item';
+
+    if (isCompare) {
+      const pct = slide.percent || 50;
+      item.innerHTML =
+        '<button class="btn-delete-item" onclick="deleteSlide(' + idx + ')">🗑 Supprimer</button>' +
+        '<div class="slide-type-switcher-bar">' +
+          '<button class="btn-type-switch" onclick="switchSlideType(\'' + p.id + '\', ' + idx + ', \'standard\')">Standard</button>' +
+          '<button class="btn-type-switch active-type" onclick="switchSlideType(\'' + p.id + '\', ' + idx + ', \'compare\')">Avant/Après</button>' +
+        '</div>' +
+        '<div class="inproject-compare-wrapper" id="inproj-compare-' + idx + '">' +
+          '<img class="inproject-after-img" id="img-inproj-after-' + idx + '" src="' + slide.afterUrl + '" alt="Après">' +
+          '<button class="btn-replace-img" style="top:10px; right:10px;" onclick="triggerInProjUpload(\'' + p.id + '\', ' + idx + ', \'after\')">📷 Remplacer Après</button>' +
+          '<input type="file" id="upload-inproj-after-' + p.id + '-' + idx + '" class="hidden-file-input" accept="image/*" onchange="handleInProjFile(this, \'' + p.id + '\', ' + idx + ', \'after\')">' +
+          '<div class="inproject-clip-before" id="inproj-clip-' + idx + '" style="width: ' + pct + '%;">' +
+            '<img src="' + slide.beforeUrl + '" id="img-inproj-before-' + idx + '" alt="Avant">' +
+            '<button class="btn-replace-img" style="top:10px; left:10px;" onclick="triggerInProjUpload(\'' + p.id + '\', ' + idx + ', \'before\')">📷 Remplacer Avant</button>' +
+            '<input type="file" id="upload-inproj-before-' + p.id + '-' + idx + '" class="hidden-file-input" accept="image/*" onchange="handleInProjFile(this, \'' + p.id + '\', ' + idx + ', \'before\')">' +
+          '</div>' +
+          '<div class="inproject-slider-handle" id="inproj-handle-' + idx + '" style="left: ' + pct + '%;">' +
+            '<div class="inproject-handle-knob">↔</div>' +
+          '</div>' +
+          '<span class="badge-stamp-avant">AVANT</span>' +
+          '<span class="badge-stamp-apres">APRÈS</span>' +
+        '</div>' +
+        (showBar ?
+          '<div class="slide-caption-bar">' +
+            '<span contenteditable="' + isEditing + '" onblur="updateSlideTitle(\'' + p.id + '\', ' + idx + ', this.innerText)">' + (slide.title || (isEditing ? 'Titre optionnel' : '')) + '</span>' +
+          '</div>'
+        : '');
+    } else {
+      item.innerHTML =
+        '<button class="btn-delete-item" onclick="deleteSlide(' + idx + ')">🗑 Supprimer</button>' +
+        '<div class="slide-type-switcher-bar">' +
+          '<button class="btn-type-switch active-type" onclick="switchSlideType(\'' + p.id + '\', ' + idx + ', \'standard\')">Standard</button>' +
+          '<button class="btn-type-switch" onclick="switchSlideType(\'' + p.id + '\', ' + idx + ', \'compare\')">Avant/Après</button>' +
+        '</div>' +
+        '<div class="slide-drawing-media image-upload-wrapper">' +
+          '<button class="btn-replace-img" onclick="triggerSlideImgUpload(\'' + p.id + '\', ' + idx + ')">📷 Remplacer</button>' +
+          '<input type="file" id="upload-slide-' + p.id + '-' + idx + '" class="hidden-file-input" accept="image/*" onchange="handleSlideFile(this, \'' + p.id + '\', ' + idx + ')">' +
+          '<img id="img-slide-' + p.id + '-' + idx + '" src="' + slide.url + '" alt="' + (slide.title || '') + '">' +
+        '</div>' +
+        (showBar ?
+          '<div class="slide-caption-bar">' +
+            '<span contenteditable="' + isEditing + '" onblur="updateSlideTitle(\'' + p.id + '\', ' + idx + ', this.innerText)">' + (slide.title || (isEditing ? 'Titre optionnel' : '')) + '</span>' +
+            '<div>' +
+              ((isEditing || hasScale) ? '<span class="slide-scale-badge mono" contenteditable="' + isEditing + '" onblur="updateSlideScale(\'' + p.id + '\', ' + idx + ', this.innerText)">' + (slide.scale || (isEditing ? 'ÉCHELLE' : '')) + '</span>' : '') +
+            '</div>' +
+          '</div>'
+        : '');
+    }
+    deck.appendChild(item);
+
+    if (isCompare) {
+      initInProjectSliderDrag(idx, p.id);
+    }
+  });
+}
+
+function initInProjectSliderDrag(idx, projId) {
+  setTimeout(() => {
+    const box = document.getElementById('inproj-compare-' + idx);
+    const clip = document.getElementById('inproj-clip-' + idx);
+    const handle = document.getElementById('inproj-handle-' + idx);
+    if (!box || !clip || !handle) return;
+
+    let isDragging = false;
+    const setPos = (clientX) => {
+      const rect = box.getBoundingClientRect();
+      let pos = (clientX - rect.left) / rect.width;
+      if (pos < 0) pos = 0;
+      if (pos > 1) pos = 1;
+      const pct = (pos * 100).toFixed(1);
+      clip.style.width = pct + '%';
+      handle.style.left = pct + '%';
+      const p = projectsDatabase.find(x => x.id === projId);
+      if (p && p.slides[idx]) p.slides[idx].percent = pct;
+    };
+
+    box.addEventListener('mousedown', (e) => { isDragging = true; setPos(e.clientX); });
+    window.addEventListener('mouseup', () => { if (isDragging) { isDragging = false; saveProjects(); } });
+    window.addEventListener('mousemove', (e) => { if (isDragging) setPos(e.clientX); });
+
+    box.addEventListener('touchstart', (e) => { isDragging = true; setPos(e.touches[0].clientX); });
+    window.addEventListener('touchend', () => { if (isDragging) { isDragging = false; saveProjects(); } });
+    window.addEventListener('touchmove', (e) => { if (isDragging) setPos(e.touches[0].clientX); });
+  }, 40);
+}
+
+function triggerInProjUpload(projId, idx, side) {
+  document.getElementById('upload-inproj-' + side + '-' + projId + '-' + idx).click();
+}
+
+function handleInProjFile(input, projId, idx, side) {
+  if (input.files && input.files[0]) {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const p = projectsDatabase.find(x => x.id === projId);
+      if (p && p.slides[idx]) {
+        if (side === 'before') p.slides[idx].beforeUrl = e.target.result;
+        else p.slides[idx].afterUrl = e.target.result;
+        saveProjects();
+        const img = document.getElementById('img-inproj-' + side + '-' + idx);
+        if (img) img.src = e.target.result;
+      }
+    };
+    reader.readAsDataURL(input.files[0]);
+  }
+}
+
+function switchSlideType(projId, idx, newType) {
+  const p = projectsDatabase.find(x => x.id === projId);
+  if (!p || !p.slides[idx]) return;
+  if (newType === 'compare' && p.slides[idx].type !== 'compare') {
+    p.slides[idx] = {
+      type: "compare",
+      title: p.slides[idx].title || "Évolution — Avant / Après",
+      beforeUrl: p.slides[idx].url || "https://images.unsplash.com/photo-1590381105924-c72589b9ef3f?q=80&w=1800",
+      afterUrl: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1800",
+      percent: 50
+    };
+  } else if (newType === 'standard' && p.slides[idx].type === 'compare') {
+    p.slides[idx] = {
+      type: "standard",
+      title: p.slides[idx].title || "Document graphique",
+      scale: "",
+      url: p.slides[idx].afterUrl || "https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=1400"
+    };
+  }
+  saveProjects();
+  renderProjectSlidesDeck(p);
+}
+
+function updateSlideTitle(projId, idx, newText) {
+  const p = projectsDatabase.find(x => x.id === projId);
+  if (p && p.slides[idx]) {
+    p.slides[idx].title = (newText === 'Titre optionnel') ? '' : newText.trim();
+    saveProjects();
+  }
+}
+function updateSlideScale(projId, idx, newScale) {
+  const p = projectsDatabase.find(x => x.id === projId);
+  if (p && p.slides[idx]) {
+    p.slides[idx].scale = (newScale === 'ÉCHELLE') ? '' : newScale.trim();
+    saveProjects();
+  }
+}
+function deleteSlide(idx) {
+  const p = projectsDatabase.find(x => x.id === activeProjectId);
+  if (!p) return;
+  p.slides.splice(idx, 1);
+  saveProjects();
+  renderProjectSlidesDeck(p);
+}
+function addSlideToCurrentProject(type) {
+  const slideType = type || 'standard';
+  const p = projectsDatabase.find(x => x.id === activeProjectId);
+  if (!p) return;
+  if (slideType === 'compare') {
+    p.slides.push({
+      type: "compare",
+      title: "Évolution — Avant / Après intervention",
+      beforeUrl: "https://images.unsplash.com/photo-1590381105924-c72589b9ef3f?q=80&w=1800",
+      afterUrl: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1800",
+      percent: 50
+    });
+  } else {
+    p.slides.push({
+      type: "standard",
+      title: "Nouveau document graphique / Rendu",
+      scale: "1:200",
+      url: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1400"
+    });
+  }
+  saveProjects();
+  renderProjectSlidesDeck(p);
+}
+
+// ==================== ARCHIVE VIEW & CATEGORY FILTERING ====================
+function openArchiveView() {
+  hideAllViews(true);
+  renderArchiveView();
+  document.getElementById('archiveView').classList.add('is-visible');
+}
+
+function renderArchiveView() {
+  renderArchiveFilterBar();
+  renderArchiveGrid();
+}
+
+function renderArchiveFilterBar() {
+  const bar = document.getElementById('archiveFilterBar');
+  if (!bar) return;
+  bar.innerHTML = '';
+  archiveCategories.forEach((cat, idx) => {
+    const isTous = (cat === 'TOUS');
+    const isActive = (activeCategoryFilter === cat);
+    const btn = document.createElement('button');
+    btn.className = 'filter-btn-pill' + (isActive ? ' is-active' : '');
+    btn.onclick = () => {
+      activeCategoryFilter = cat;
+      renderArchiveView();
+    };
+
+    let innerContent = '<span contenteditable="' + (isEditing && !isTous) + '" ' +
+      ((isEditing && !isTous) ? 'onclick="event.stopPropagation()" ' : '') +
+      'onblur="updateCategoryName(' + idx + ', this.innerText)">' + cat + '</span>';
+
+    if (!isTous && isEditing) {
+      innerContent += '<span class="btn-del-cat" title="Supprimer la catégorie" onclick="event.stopPropagation(); deleteCategory(' + idx + ')">&times;</span>';
+    }
+
+    btn.innerHTML = innerContent;
+    bar.appendChild(btn);
+  });
+
+  if (isEditing) {
+    const addBtn = document.createElement('button');
+    addBtn.className = 'btn-add-cat-pill';
+    addBtn.textContent = '+ Ajouter Catégorie';
+    addBtn.onclick = (e) => {
+      e.stopPropagation();
+      addNewCategory();
+    };
+    bar.appendChild(addBtn);
+  }
+}
+
+function addNewCategory() {
+  const cat = prompt("Nom de la nouvelle catégorie d'architecture (Ex: LOGEMENT, URBANISME, SCÉNOGRAPHIE):", "");
+  if (cat && cat.trim()) {
+    const clean = cat.trim().toUpperCase();
+    if (!archiveCategories.includes(clean)) {
+      archiveCategories.push(clean);
+      localStorage.setItem('boa_archive_cats', JSON.stringify(archiveCategories));
+      activeCategoryFilter = clean;
+      renderArchiveView();
+      renderHomepageProjects();
+    }
+  }
+}
+
+function updateCategoryName(idx, newName) {
+  if (idx > 0 && archiveCategories[idx]) {
+    const oldName = archiveCategories[idx];
+    const clean = newName.trim().toUpperCase();
+    if (!clean) return;
+    archiveCategories[idx] = clean;
+    projectsDatabase.forEach(p => {
+      if (p.categoryLabel && p.categoryLabel.toUpperCase() === oldName.toUpperCase()) {
+        p.categoryLabel = clean;
+      }
+    });
+    localStorage.setItem('boa_archive_cats', JSON.stringify(archiveCategories));
+    saveProjects();
+    renderArchiveView();
+    renderHomepageProjects();
+  }
+}
+
+function deleteCategory(idx) {
+  if (idx > 0) {
+    const removed = archiveCategories.splice(idx, 1)[0];
+    if (activeCategoryFilter.toUpperCase() === removed.toUpperCase()) {
+      activeCategoryFilter = "TOUS";
+    }
+    localStorage.setItem('boa_archive_cats', JSON.stringify(archiveCategories));
+    renderArchiveView();
+    renderHomepageProjects();
+  }
+}
+
+function syncCategoriesFromProjects() {
+  projectsDatabase.forEach(p => {
+    if (p.categoryLabel) {
+      const up = p.categoryLabel.trim().toUpperCase();
+      if (!archiveCategories.includes(up)) {
+        archiveCategories.push(up);
+      }
+    }
+  });
+  localStorage.setItem('boa_archive_cats', JSON.stringify(archiveCategories));
+  if (document.getElementById('archiveView').classList.contains('is-visible')) {
+    renderArchiveFilterBar();
+  }
+}
+
+function renderArchiveGrid() {
+  const grid = document.getElementById('fullArchiveGrid');
+  if (!grid) return;
+  grid.innerHTML = '';
+  const filtered = activeCategoryFilter === 'TOUS' 
+    ? projectsDatabase 
+    : projectsDatabase.filter(p => p.categoryLabel && p.categoryLabel.trim().toUpperCase() === activeCategoryFilter.toUpperCase());
+
+  filtered.forEach((p) => {
+    const dbIdx = projectsDatabase.indexOf(p);
+    const card = document.createElement('article');
+    card.className = 'project-card';
+    card.onclick = () => {
+      if (isEditing) return;
+      openProjectView(p.id);
+    };
+
+    const catOptions = archiveCategories
+      .filter(c => c !== 'TOUS')
+      .map(c => '<option value="' + c + '" ' + (p.categoryLabel && p.categoryLabel.toUpperCase() === c.toUpperCase() ? 'selected' : '') + '>' + c + '</option>')
+      .join('');
+
+    card.innerHTML =
+      '<button class="btn-delete-item" onclick="event.stopPropagation(); deleteProject(\'' + p.id + '\')">🗑 Supprimer</button>' +
+      '<div class="project-square-media image-upload-wrapper">' +
+        '<span class="project-num-stamp" contenteditable="' + isEditing + '" onclick="event.stopPropagation();" onblur="projectsDatabase[' + dbIdx + '].number = this.innerText; saveProjects();">' + p.number + '</span>' +
+        '<button class="btn-replace-img" onclick="event.stopPropagation(); triggerImgUpload(\'card-arch-' + p.id + '\');">📷 Remplacer</button>' +
+        '<input type="file" id="upload-card-arch-' + p.id + '" class="hidden-file-input" accept="image/*" onchange="handleProjectCoverFile(this, \'' + p.id + '\')">' +
+        '<img id="img-card-arch-' + p.id + '" src="' + p.coverUrl + '" alt="' + p.title + '" onerror="this.src=\'https://placehold.co/1000x1000/1a1a1a/ffffff?text=Image+Projet\'">' +
+      '</div>' +
+      '<div class="project-meta-box">' +
+        '<span class="project-category project-category-label-display">' + p.categoryLabel + '</span>' +
+        '<select class="project-category-select" onclick="event.stopPropagation();" onchange="updateProjectCategory(\'' + p.id + '\', this.value)">' +
+          catOptions +
+        '</select>' +
+        '<h3 class="project-title" contenteditable="' + isEditing + '" onclick="event.stopPropagation();" onblur="projectsDatabase[' + dbIdx + '].title = this.innerText; saveProjects();">' + p.title + '</h3>' +
+        '<span class="project-place" contenteditable="' + isEditing + '" onclick="event.stopPropagation();" onblur="projectsDatabase[' + dbIdx + '].place = this.innerText; saveProjects();">' + p.place + '</span>' +
+      '</div>';
+    grid.appendChild(card);
+  });
+}
+
+// ==================== CREATIVE WORKS ====================
+function openCreativeView(kind) {
+  activeCreativeCategory = kind;
+  hideAllViews(true);
+  const titles = {
+    'art': 'Études de matière',
+    'dessins': 'Dessins & Esquisses',
+    'livres': 'Lectures recommandées'
+  };
+  document.getElementById('creativeTitleHeader').textContent = titles[kind] || 'Travaux';
+  renderCreativeCards();
+  document.getElementById('creativeView').classList.add('is-visible');
+}
+
+function renderCreativeCards() {
+  const grid = document.getElementById('creativeCardsGrid');
+  if (!grid) return;
+  grid.innerHTML = '';
+  const items = creativeDatabase[activeCreativeCategory] || [];
+  items.forEach((item, idx) => {
+    const card = document.createElement('div');
+    card.className = 'creative-card-item';
+    card.innerHTML =
+      '<button class="btn-delete-item" onclick="deleteCreativeItem(' + idx + ')">🗑 Supprimer</button>' +
+      '<div class="creative-media-box image-upload-wrapper">' +
+        '<button class="btn-replace-img" onclick="triggerCreativeImgUpload(' + idx + ')">📷 Remplacer</button>' +
+        '<input type="file" id="upload-creative-' + idx + '" class="hidden-file-input" accept="image/*" onchange="handleCreativeFile(this, ' + idx + ')">' +
+        '<img id="img-creative-' + idx + '" src="' + item.url + '" alt="' + item.title + '">' +
+      '</div>' +
+      '<div class="creative-info-box">' +
+        '<strong style="font-size:16px;" contenteditable="' + isEditing + '" onblur="updateCreativeField(' + idx + ', \'title\', this.innerText)">' + item.title + '</strong>' +
+        '<span class="mono" style="font-size:12px; color:var(--text-muted);" contenteditable="' + isEditing + '" onblur="updateCreativeField(' + idx + ', \'medium\', this.innerText)">' + item.medium + '</span>' +
+        '<span class="mono" style="font-size:11px; color:var(--safety-orange);" contenteditable="' + isEditing + '" onblur="updateCreativeField(' + idx + ', \'year\', this.innerText)">' + item.year + '</span>' +
+      '</div>';
+    grid.appendChild(card);
+  });
+}
+
+function updateCreativeField(idx, field, val) {
+  if (creativeDatabase[activeCreativeCategory] && creativeDatabase[activeCreativeCategory][idx]) {
+    creativeDatabase[activeCreativeCategory][idx][field] = val;
+  }
+}
+function deleteCreativeItem(idx) {
+  creativeDatabase[activeCreativeCategory].splice(idx, 1);
+  renderCreativeCards();
+}
+function addCreativeItemToCurrentCategory() {
+  creativeDatabase[activeCreativeCategory].push({
+    title: "Nouvelle référence",
+    medium: "Technique / Description",
+    year: "2026",
+    url: "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?q=80&w=1200"
+  });
+  renderCreativeCards();
+}
+function triggerCreativeImgUpload(idx) { document.getElementById('upload-creative-' + idx).click(); }
+function handleCreativeFile(input, idx) {
+  if (input.files && input.files[0]) {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      creativeDatabase[activeCreativeCategory][idx].url = e.target.result;
+      document.getElementById('img-creative-' + idx).src = e.target.result;
+    };
+    reader.readAsDataURL(input.files[0]);
+  }
+}
+
+// ==================== EDIT MODE TOGGLE ====================
+function toggleEditMode() {
+  isEditing = !isEditing;
+  document.body.classList.toggle('is-editing', isEditing);
+  const lockBtn = document.getElementById('lockBtn');
+  if (lockBtn) {
+    lockBtn.textContent = isEditing ? '🔓' : '🔒';
+    lockBtn.classList.toggle('unlocked', isEditing);
+  }
+
+  document.querySelectorAll('[data-cms], [contenteditable]').forEach(el => {
+    el.setAttribute('contenteditable', isEditing ? 'true' : 'false');
+  });
+
+  renderMainNav();
+  renderSoftwareTools();
+  renderServicesList();
+  renderTeamMembers();
+  renderContactAccordion();
+  renderHomepageProjects();
+  if (document.getElementById('archiveView').classList.contains('is-visible')) {
+    renderArchiveView();
+  }
+  if (activeProjectId && document.getElementById('projectDetailView').classList.contains('is-visible')) {
+    renderProjectSlidesDeck(projectsDatabase.find(x => x.id === activeProjectId));
+  }
+}
+
+// ==================== IMAGE REPLACERS ====================
+function triggerImgUpload(target) { document.getElementById('upload-' + target).click(); }
+function triggerSlideImgUpload(projId, idx) { document.getElementById('upload-slide-' + projId + '-' + idx).click(); }
+
+function handleImageFile(input, target) {
+  if (input.files && input.files[0]) {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const el = document.getElementById('img-' + target);
+      if (el) el.src = e.target.result;
+    };
+    reader.readAsDataURL(input.files[0]);
+  }
+}
+
+function handleSlideFile(input, projId, idx) {
+  if (input.files && input.files[0]) {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const p = projectsDatabase.find(x => x.id === projId);
+      if (p && p.slides[idx]) {
+        p.slides[idx].url = e.target.result;
+        saveProjects();
+        document.getElementById('img-slide-' + projId + '-' + idx).src = e.target.result;
+      }
+    };
+    reader.readAsDataURL(input.files[0]);
+  }
+}
+
+// ==================== REAL FORM SUBMISSION ====================
+async function handleRealFormSubmit(e) {
+  e.preventDefault();
+  if (isEditing) return;
+  const btn = document.getElementById('btnSubmitForm');
+  const note = document.getElementById('formFeedbackNote');
+  const nom = document.getElementById('eq-nom').value;
+  const email = document.getElementById('eq-email').value;
+  const type = document.getElementById('eq-type').value;
+  const service = document.getElementById('eq-service').value;
+  const msg = document.getElementById('eq-msg').value;
+
+  btn.textContent = "ENVOI EN COURS...";
+  btn.disabled = true;
+
+  try {
+    const res = await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({
+        access_key: "00000000-0000-0000-0000-000000000000",
+        name: nom,
+        email: email,
+        subject: "Nouveau Projet: " + (type || 'Architecture') + " - " + nom,
+        message: "Service: " + service + "\n\nMessage:\n" + msg
+      })
+    });
+
+    if (res.ok) {
+      note.textContent = "✅ Message envoyé avec succès ! Nous vous répondrons rapidement.";
+      note.style.color = "var(--safety-orange)";
+      document.getElementById('enquiryForm').reset();
+    } else {
+      throw new Error("Fallback required");
+    }
+  } catch (err) {
+    window.location.href = "mailto:islam.bouhassoun.1999@gmail.com?subject=Projet " + encodeURIComponent(type) + " - " + encodeURIComponent(nom) + "&body=" + encodeURIComponent("Nom: " + nom + "\nEmail: " + email + "\nService: " + service + "\n\n" + msg);
+    note.textContent = "Client e-mail ouvert. Message prêt à l'envoi.";
+  } finally {
+    btn.textContent = "ENVOYER LE MESSAGE ↗";
+    btn.disabled = false;
+  }
+}
+
+// ==================== BUILD CLEAN HTML FOR EXPORT OR GITHUB PUSH ====================
+function generateCleanSiteHtml() {
+  const wasEditing = isEditing;
+  if (isEditing) toggleEditMode();
+  showHomePage(false);
+
+  // Strip admin-authorized class before serializing so public visitors NEVER see the lock
+  const lockBtn = document.getElementById('lockBtn');
+  const hadAuthClass = lockBtn && lockBtn.classList.contains('admin-authorized');
+  if (lockBtn) lockBtn.classList.remove('admin-authorized');
+
+  let fullHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+  fullHtml = fullHtml.replace(/let mainNavLinks = \[[\s\S]*?\];/, 'let mainNavLinks = ' + JSON.stringify(mainNavLinks) + ';');
+  fullHtml = fullHtml.replace(/let cmsTextRegistry = \{[\s\S]*?\};/, 'let cmsTextRegistry = ' + JSON.stringify(cmsTextRegistry) + ';');
+  fullHtml = fullHtml.replace(/let contactItems = \[[\s\S]*?\];/, 'let contactItems = ' + JSON.stringify(contactItems) + ';');
+  fullHtml = fullHtml.replace(/let heroSlides = \[[\s\S]*?\];/, 'let heroSlides = ' + JSON.stringify(heroSlides) + ';');
+  fullHtml = fullHtml.replace(/let projectsDatabase = \[[\s\S]*?\];/, 'let projectsDatabase = ' + JSON.stringify(projectsDatabase) + ';');
+  fullHtml = fullHtml.replace(/let creativeDatabase = \{[\s\S]*?\};/, 'let creativeDatabase = ' + JSON.stringify(creativeDatabase) + ';');
+  fullHtml = fullHtml.replace(/let teamDatabase = \[[\s\S]*?\];/, 'let teamDatabase = ' + JSON.stringify(teamDatabase) + ';');
+  fullHtml = fullHtml.replace(/let compareDeckProjects = \[[\s\S]*?\];/, 'let compareDeckProjects = ' + JSON.stringify(compareDeckProjects) + ';');
+  fullHtml = fullHtml.replace(/let archiveCategories = \[[\s\S]*?\];/, 'let archiveCategories = ' + JSON.stringify(archiveCategories) + ';');
+  fullHtml = fullHtml.replace(/let softwareTools = \[[\s\S]*?\];/, 'let softwareTools = ' + JSON.stringify(softwareTools) + ';');
+  fullHtml = fullHtml.replace(/let architecturalServices = \[[\s\S]*?\];/, 'let architecturalServices = ' + JSON.stringify(architecturalServices) + ';');
+  fullHtml = fullHtml.replace(/let customBrandLogo = .*?;/, 'let customBrandLogo = ' + JSON.stringify(customBrandLogo) + ';');
+  fullHtml = fullHtml.replace(/let customAccentColor = .*?;/, 'let customAccentColor = ' + JSON.stringify(customAccentColor) + ';');
+  fullHtml = fullHtml.replace(/let masterPasswordHash = .*?;/, 'let masterPasswordHash = ' + JSON.stringify(masterPasswordHash) + ';');
+
+  if (lockBtn && hadAuthClass) lockBtn.classList.add('admin-authorized');
+  if (wasEditing) toggleEditMode();
+
+  return fullHtml;
+}
+
+// ==================== SAVE & DOWNLOAD FILE ====================
+function saveAndExportSite() {
+  const fullHtml = generateCleanSiteHtml();
+  const blob = new Blob([fullHtml], { type: 'text/html' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = "index.html";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+}
+
+// ==================== 1-CLICK DIRECT GITHUB CLOUD PUBLISH ====================
+async function pushDirectlyToGitHub() {
+  let repo = localStorage.getItem('boa_gh_repo') || '';
+  let token = localStorage.getItem('boa_gh_token') || '';
+
+  if (!repo || !token) {
+    repo = prompt("1/2 — Entrez votre identifiant GitHub et le nom du dépôt (exemple: islambouhassoun/boa-architecture) :", repo);
+    if (!repo || !repo.trim()) return;
+    token = prompt("2/2 — Entrez votre clé secrète GitHub (Personal Access Token commençant par ghp_ ou github_pat_) :\n(Elle sera mémorisée uniquement dans votre navigateur privé)", token);
+    if (!token || !token.trim()) return;
+    localStorage.setItem('boa_gh_repo', repo.trim());
+    localStorage.setItem('boa_gh_token', token.trim());
+  }
+
+  const btn = document.getElementById('btnDirectGithubPush');
+  const origLabel = btn.textContent;
+  btn.textContent = "⏳ PUBLICATION EN COURS...";
+  btn.disabled = true;
+
+  try {
+    const cleanHtml = generateCleanSiteHtml();
+    const apiUrl = "https://api.github.com/repos/" + repo.trim() + "/contents/index.html";
+
+    // Get existing file SHA if it exists
+    let sha = null;
+    const getRes = await fetch(apiUrl, {
+      headers: {
+        "Authorization": "Bearer " + token.trim(),
+        "Accept": "application/vnd.github+json"
+      }
+    });
+    if (getRes.ok) {
+      const data = await getRes.json();
+      sha = data.sha;
+    }
+
+    // Encode UTF-8 string to Base64 safely
+    const utf8Bytes = new TextEncoder().encode(cleanHtml);
+    let binaryStr = "";
+    const chunkSize = 8192;
+    for (let i = 0; i < utf8Bytes.length; i += chunkSize) {
+      binaryStr += String.fromCharCode.apply(null, utf8Bytes.subarray(i, i + chunkSize));
+    }
+    const base64Content = btoa(binaryStr);
+
+    const putBody = {
+      message: "Mise à jour directe depuis BOA CMS",
+      content: base64Content
+    };
+    if (sha) putBody.sha = sha;
+
+    const putRes = await fetch(apiUrl, {
+      method: "PUT",
+      headers: {
+        "Authorization": "Bearer " + token.trim(),
+        "Accept": "application/vnd.github+json",
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(putBody)
+    });
+
+    if (putRes.ok) {
+      btn.textContent = "✅ PUBLIÉ EN LIGNE !";
+      setTimeout(() => { btn.textContent = origLabel; btn.disabled = false; }, 3500);
+    } else {
+      const errData = await putRes.json();
+      const resetConfirm = confirm("Erreur GitHub (" + (errData.message || putRes.status) + ").\nVoulez-vous reconfigurer votre dépôt / clé GitHub ?");
+      if (resetConfirm) {
+        localStorage.removeItem('boa_gh_repo');
+        localStorage.removeItem('boa_gh_token');
+      }
+      btn.textContent = origLabel;
+      btn.disabled = false;
+    }
+  } catch (err) {
+    alert("Erreur réseau lors de la connexion à GitHub : " + err.message);
+    btn.textContent = origLabel;
+    btn.disabled = false;
+  }
+}
+
+// THEME & LANG TOGGLES
+function toggleTheme() {
+  currentTheme = currentTheme === 'light' ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', currentTheme);
+  document.getElementById('themeBtn').textContent = currentTheme === 'light' ? '☼' : '☾';
+}
+
+function toggleLang() {
+  currentLang = currentLang === 'FR' ? 'EN' : 'FR';
+  const isEn = (currentLang === 'EN');
+  
+  const langBtn = document.getElementById('langBtn');
+  if (langBtn) {
+    if (isEn) {
+      langBtn.innerHTML = '<span style="opacity:0.45; font-weight:400;">FR</span> / <strong style="font-weight:900;">EN</strong>';
+    } else {
+      langBtn.innerHTML = '<strong style="font-weight:900;">FR</strong> / <span style="opacity:0.45; font-weight:400;">EN</span>';
+    }
+  }
+
+  document.getElementById('heroKickerLabel').textContent = isEn ? 
+    "ISLAM BOUHASSOUN — STATE-QUALIFIED ARCHITECT — MARSEILLE" : 
+    "ISLAM BOUHASSOUN — ARCHITECTE DIPLÔMÉ D’ÉTAT — MARSEILLE";
+  document.getElementById('btnHeroWork').textContent = isEn ? "VIEW PROJECTS" : "VOIR LES PROJETS";
+  document.getElementById('btnHeroDiscuss').textContent = isEn ? "DISCUSS A PROJECT" : "DISCUTER D’UN PROJET";
+  document.getElementById('heroManifestoTxt').textContent = isEn ? 
+    "I contribute from concept design and technical development through 3D modelling, visualisation and presentation production." : 
+    "Architecte diplômé d’État, j’interviens de la conception au développement technique, à la modélisation 3D, au rendu et à la mise en page de documents de présentation.";
+  document.getElementById('heroAvailTxt').textContent = isEn ? 
+    "AVAILABLE FOR FIXED-TERM, PERMANENT OR FREELANCE WORK — FRANCE & INTERNATIONAL" : 
+    "DISPONIBLE POUR UN CDD, UN CDI OU DES MISSIONS FREELANCE — FRANCE & INTERNATIONAL";
+  document.getElementById('heroScrollTxt').textContent = isEn ? "SCROLL ↓" : "DÉFILER ↓";
+}
+</script>
+</body>
+</html>
