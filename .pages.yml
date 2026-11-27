@@ -12,7 +12,10 @@ content:
       - name: categories
         label: Catégories d'archive
         type: object
-        list: true
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{id} / {labelEn}"
         fields:
           - name: id
             label: Identifiant (FR)
@@ -23,7 +26,10 @@ content:
       - name: projects
         label: Liste des projets
         type: object
-        list: true
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{number} — {title} ({place})"
         fields:
           - name: id
             label: Slug URL (ex. brutalisme)
@@ -79,7 +85,10 @@ content:
           - name: slides
             label: Planches, Plans & Perspectives
             type: object
-            list: true
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{scale} — {title}"
             fields:
               - name: type
                 label: Type de planche
@@ -119,7 +128,10 @@ content:
       - name: articles
         label: Articles & Essais
         type: object
-        list: true
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{title} ({date})"
         fields:
           - name: id
             label: Identifiant
@@ -177,7 +189,10 @@ content:
       - name: artworks
         label: Dessins & Œuvres
         type: object
-        list: true
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{title} ({year})"
         fields:
           - name: id
             label: Identifiant
@@ -206,7 +221,10 @@ content:
       - name: readings
         label: Lectures Recommandées
         type: object
-        list: true
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{title} ({year})"
         fields:
           - name: title
             label: Titre de l'ouvrage (FR)
@@ -246,7 +264,10 @@ content:
       - name: compareDeck
         label: Carrousel Avant / Après (Accueil)
         type: object
-        list: true
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{title}"
         fields:
           - name: id
             label: Identifiant
@@ -266,7 +287,10 @@ content:
       - name: services
         label: Liste des Services
         type: object
-        list: true
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{num} — {title}"
         fields:
           - name: num
             label: Numéro (01–06)
@@ -292,7 +316,10 @@ content:
       - name: team
         label: Équipe & Collaborateurs
         type: object
-        list: true
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{name} — {role}"
         fields:
           - name: name
             label: Nom
@@ -315,7 +342,10 @@ content:
       - name: contacts
         label: Liens Contact (Accordéon)
         type: object
-        list: true
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{id} — {label}"
         fields:
           - name: id
             label: Identifiant
