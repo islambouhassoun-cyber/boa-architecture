@@ -1,0 +1,229 @@
+{
+"categories": [
+{ "id": "TOUS", "labelEn": "ALL" },
+{ "id": "RÉHABILITATION", "labelEn": "ADAPTIVE REUSE" },
+{ "id": "ÉQUIPEMENT PUBLIC", "labelEn": "PUBLIC FACILITY" },
+{ "id": "ACADÉMIQUE", "labelEn": "ACADEMIC" },
+{ "id": "INFRASTRUCTURE", "labelEn": "INFRASTRUCTURE" }
+],
+"projects": [
+{
+"id": "brutalisme",
+"number": "01",
+"categoryLabel": "RÉHABILITATION",
+"title": "La Prévalaye — Brutalisme revisité & As Found",
+"titleEn": "La Prévalaye — Brutalism Revisited & As Found",
+"place": "Rennes · 2025",
+"role": "Concepteur principal",
+"roleEn": "Lead Designer",
+"phases": "Esquisse · APS · APD · DCE",
+"phasesEn": "Concept · Schematic Design · Detailed Design · Tender (DCE)",
+"deliverables": "Plan guide territorial, Master plan, Axonométries, Plans 1:200, Coupes, Élévations, Détails, Perspectives",
+"deliverablesEn": "Territorial master plan, Site plan, Axonometrics, 1:200 Floor plans, Sections, Elevations, Details, Perspectives",
+"materials": "Béton brut, Structure métallique, Gabions de béton concassé réemployé, Verre",
+"materialsEn": "Raw concrete, Structural steel, Recycled crushed concrete gabions, Glass",
+"body": "Projet de fin d’études explorant la requalification et la mutation d'un complexe industriel désaffecté à La Prévalaye. Développé selon la posture du « As Found », le projet préserve et sublime les volumes existants (cuves, silos et charpente béton) en les reliant par une faille centrale traversante et une promenade haute bordée de rampes.",
+"bodyEn": "Graduation thesis exploring the regeneration and architectural mutation of an industrial facility in La Prévalaye. Anchored in the 'As Found' ethos, the proposal preserves and reveals inherited industrial structures (silos, tanks, and brutalist concrete frames) articulated around a central bridging breach and an elevated rooftop promenade.",
+"coverUrl": "/assets/images/p01-prevalaye/p01-cover.webp",
+"slides": [
+{
+"type": "standard",
+"title": "Perspective d'approche — La tour belvédère, le parvis minéral et l'ombre portée du grand chêne",
+"titleEn": "Approach perspective — Belvedere tower, mineral forecourt and tree canopy shadow",
+"scale": "POV",
+"url": "/assets/images/p01-prevalaye/p01-cover.webp"
+},
+{
+"type": "standard",
+"title": "Plan guide territorial — Trame hydrographique de la Vilaine et continuités écologiques",
+"titleEn": "Territorial master plan — Vilaine river network and ecological corridors",
+"scale": "1:10 000",
+"url": "/assets/images/p01-prevalaye/p01-plan-territorial.webp"
+},
+{
+"type": "standard",
+"title": "Schémas d'intention — Traversée du cours d'eau, clairière paysagère et circuit de réemploi",
+"titleEn": "Concept diagrams — River crossing, landscape clearing and material circularity",
+"scale": "Schéma",
+"url": "/assets/images/p01-prevalaye/p01-intentions.webp"
+},
+{
+"type": "compare",
+"title": "Axonométrie paysagère territoriale — Évolution avant / après requalification du site",
+"titleEn": "Territorial landscape axonometric — Before / after site evolution",
+"scale": "Axono",
+"beforeUrl": "/assets/images/p01-prevalaye/p01-axono-avant.webp",
+"afterUrl": "/assets/images/p01-prevalaye/p01-axono-apres.webp"
+},
+{
+"type": "standard",
+"title": "Plan masse d'implantation — Organisation de la clairière, alignements arborés et emprise bâtie",
+"titleEn": "Site master plan — Clearing layout, landscape tree alignments and built footprint",
+"scale": "1:500",
+"url": "/assets/images/p01-prevalaye/p01-plan-masse.webp"
+},
+{
+"type": "standard",
+"title": "Axonométrie analytique de l'existant — Diagnostic de la structure béton, des cuves et silos industriels",
+"titleEn": "Analytical survey axonometric — Structural concrete frame diagnosis, tanks and industrial silos",
+"scale": "Axono",
+"url": "/assets/images/p01-prevalaye/p01-axono-existant.webp"
+},
+{
+"type": "standard",
+"title": "Système de trame constructive modulée (trame régulière de 5 m)",
+"titleEn": "Modular constructive grid system (5 m regular grid module)",
+"scale": "Trame",
+"url": "/assets/images/p01-prevalaye/p01-trame-5m.webp"
+},
+{
+"type": "standard",
+"title": "Tectonique du réemploi — Gabions en concassé de béton issu de la déconstruction in situ (100 × 50 cm)",
+"titleEn": "Circular tectonics — Crushed concrete aggregate gabions from in-situ selective deconstruction (100 × 50 cm)",
+"scale": "Détail",
+"url": "/assets/images/p01-prevalaye/p01-gabion.webp"
+},
+{
+"type": "standard",
+"title": "Axonométrie filaire de masse — Démarche volumétrique et liaison végétale",
+"titleEn": "Wireframe massing axonometric — Volumetric strategy and landscape spine",
+"scale": "Axono",
+"url": "/assets/images/p01-prevalaye/p01-axono-masse.webp"
+},
+{
+"type": "standard",
+"title": "Axonométrie écorchée éclatée — Décomposition des plateaux, circulations verticales et émergences",
+"titleEn": "Exploded axonometric — Floor plate decomposition, vertical circulation and architectural tower",
+"scale": "Axono",
+"url": "/assets/images/p01-prevalaye/p01-axono-eclate.webp"
+},
+{
+"type": "standard",
+"title": "Plan du Rez-de-Chaussée (RDC) — Organisation spatiale, galeries et traversée",
+"titleEn": "Ground Floor Plan (GF) — Spatial layout, galleries and central threshold crossing",
+"scale": "1:200",
+"url": "/assets/images/p01-prevalaye/p01-plan-rdc.webp"
+},
+{
+"type": "standard",
+"title": "Coupe longitudinale générale — Franchissement et transition de la faille centrale",
+"titleEn": "General longitudinal section — Spatial crossing and central seam threshold",
+"scale": "1:200",
+"url": "/assets/images/p01-prevalaye/p01-coupe-ligne.webp"
+},
+{
+"type": "standard",
+"title": "Coupe longitudinale intérieure — Bâtiment A : Rampes, circulations et tour belvédère",
+"titleEn": "Interior longitudinal section — Building A: Circulation ramps and belvedere tower",
+"scale": "1:100",
+"url": "/assets/images/p01-prevalaye/p01-coupe-a.webp"
+},
+{
+"type": "standard",
+"title": "Coupe longitudinale intérieure — Bâtiment B : Ateliers, gradins et volumes séquentiels",
+"titleEn": "Interior longitudinal section — Building B: Workshops, auditorium seating and tiers",
+"scale": "1:100",
+"url": "/assets/images/p01-prevalaye/p01-coupe-b.webp"
+},
+{
+"type": "standard",
+"title": "Élévation intérieure — Façade Bâtiment A",
+"titleEn": "Interior elevation — Building A Façade",
+"scale": "1:100",
+"url": "/assets/images/p01-prevalaye/p01-facade-a.webp"
+},
+{
+"type": "standard",
+"title": "Élévation intérieure — Façade Bâtiment B",
+"titleEn": "Interior elevation — Building B Façade",
+"scale": "1:100",
+"url": "/assets/images/p01-prevalaye/p01-facade-b.webp"
+},
+{
+"type": "standard",
+"title": "Détail constructif axonométrique — Rencontre fondation, mur voile et plancher technique nervuré",
+"titleEn": "Axonometric technical detail — Interface of foundation footing, concrete shear wall and ribbed slab",
+"scale": "1:20",
+"url": "/assets/images/p01-prevalaye/p01-detail-technique.webp"
+},
+{
+"type": "standard",
+"title": "Perspective axiale — La faille centrale franchissante et le cadrage sur la clairière",
+"titleEn": "Axial perspective — Central breezeway threshold framing the clearing",
+"scale": "POV",
+"url": "/assets/images/p01-prevalaye/p01-pov-axial.webp"
+},
+{
+"type": "standard",
+"title": "Perspective haute — Rampe en toiture, émergence des voiles béton et promenade haute",
+"titleEn": "High-level perspective — Rooftop ramp promenade and concrete shear walls",
+"scale": "POV",
+"url": "/assets/images/p01-prevalaye/p01-pov-toiture.webp"
+}
+]
+},
+{
+"id": "souppes",
+"number": "02",
+"categoryLabel": "INFRASTRUCTURE",
+"title": "Gare de Souppes–Château-Landon",
+"titleEn": "Souppes–Château-Landon Railway Station",
+"place": "AREP · 2024–2025",
+"role": "Architecte assistant / Modeleur",
+"roleEn": "Assistant Architect / BIM Modeller",
+"phases": "DCE · Suivi d'études",
+"phasesEn": "Tender Design (DCE) · Technical Coordination",
+"deliverables": "Maquette numérique BIM, Détails d'aménagement",
+"deliverablesEn": "BIM model, Spatial layout details, Execution sheets",
+"materials": "Acier thermolaqué, Granit, Verre de sécurité",
+"materialsEn": "Powder-coated steel, Granite stone, Safety glass",
+"body": "Mission professionnelle chez AREP. Modernisation des flux voyageurs, accessibilité PMR et requalification des abris de quais de la gare ferroviaire régionale.",
+"bodyEn": "Professional assignment at AREP. Upgrading commuter passenger flows, PRM accessibility compliance, and structural canopy redesign for the regional railway station.",
+"coverUrl": "https://images.unsplash.com/photo-1541888946425-d0fbb1861593?q=80&w=1000",
+"slides": [
+{
+"type": "standard",
+"title": "Vue perspective des quais et passerelle voyageur",
+"titleEn": "Perspective view of platforms and passenger footbridge",
+"scale": "POV",
+"url": "https://images.unsplash.com/photo-1541888946425-d0fbb1861593?q=80&w=1400"
+},
+{
+"type": "standard",
+"title": "Plan d'aménagement des circulations et abords",
+"titleEn": "Circulation plan and station forecourt interface",
+"scale": "1:250",
+"url": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1400"
+}
+]
+},
+{
+"id": "porta",
+"number": "03",
+"categoryLabel": "ACADÉMIQUE",
+"title": "Porta, Ponte, Pomarium",
+"titleEn": "Porta, Ponte, Pomarium",
+"place": "Rennes · 2022",
+"role": "Concepteur",
+"roleEn": "Designer",
+"phases": "Esquisse & Maquette physique",
+"phasesEn": "Concept design & Physical model making",
+"deliverables": "Plans 1/200, Maquette plâtre, Axonométrie éclatée",
+"deliverablesEn": "1:200 Floor plans, Plaster casts, Exploded axonometry",
+"materials": "Pierre calcaire, Chêne massif, Laiton",
+"materialsEn": "Limestone, Solid oak, Brushed brass",
+"body": "Recherche sur le franchissement et la porte urbaine liant la vieille ville et les vergers historiques. Expérimentation sur la massivité de la pierre et la légèreté de la charpente bois.",
+"bodyEn": "Exploration of the urban gateway and threshold connecting the historic centre with adjacent heritage orchards. Tectonic dialogue between heavy mineral stereotomy and lightweight timber framing.",
+"coverUrl": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1000",
+"slides": [
+{
+"type": "standard",
+"title": "Perspective de la galerie franchissante",
+"titleEn": "Perspective view of the pedestrian bridge gallery",
+"scale": "POV",
+"url": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1400"
+}
+]
+}
+]
+}
