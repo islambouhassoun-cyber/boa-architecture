@@ -26,70 +26,58 @@
       "id": "brutalisme",
       "number": "01",
       "categoryLabel": "RÉHABILITATION",
-      "title": "La Prévalaye — Brutalisme revisité & As Found",
-      "titleEn": "La Prévalaye — Brutalism Revisited & As Found",
+      "title": "Brutalisme revisité",
+      "titleEn": "Brutalism Revisited",
       "place": "Rennes · 2025",
       "role": "Concepteur principal",
       "roleEn": "Lead Designer",
-      "phases": "Esquisse · APS · APD · DCE",
-      "phasesEn": "Concept · Schematic Design · Detailed Design · Tender (DCE)",
       "deliverables": "Plan guide territorial, Master plan, Axonométries, Plans 1:200, Coupes, Élévations, Détails, Perspectives",
       "deliverablesEn": "Territorial master plan, Site plan, Axonometrics, 1:200 Floor plans, Sections, Elevations, Details, Perspectives",
       "materials": "Béton brut, Structure métallique, Gabions de béton concassé réemployé, Verre",
       "materialsEn": "Raw concrete, Structural steel, Recycled crushed concrete gabions, Glass",
       "body": "Projet de fin d’études explorant la requalification et la mutation d'un complexe industriel désaffecté à La Prévalaye. Développé selon la posture du « As Found », le projet préserve et sublime les volumes existants (cuves, silos et charpente béton) en les reliant par une faille centrale traversante et une promenade haute bordée de rampes.",
       "bodyEn": "Graduation thesis exploring the regeneration and architectural mutation of an industrial facility in La Prévalaye. Anchored in the 'As Found' ethos, the proposal preserves and reveals inherited industrial structures (silos, tanks, and brutalist concrete frames) articulated around a central bridging breach and an elevated rooftop promenade.",
-      "coverUrl": "/assets/images/A0 axono eclate copi.webp",
       "slides": [
-        {
-          "type": "standard",
-          "title": "Perspective d'approche — La tour belvédère, le parvis minéral et l'ombre portée du grand chêne",
-          "titleEn": "Approach perspective — Belvedere tower, mineral forecourt and tree canopy shadow",
-          "scale": "POV",
-          "url": "/assets/images/p01-prevalaye/p01-cover.webp"
-        },
         {
           "type": "standard",
           "title": "Plan guide territorial — Trame hydrographique de la Vilaine et continuités écologiques",
           "titleEn": "Territorial master plan — Vilaine river network and ecological corridors",
           "scale": "1:10 000",
-          "url": "/assets/images/p01-prevalaye/p01-plan-territorial.webp"
+          "url": "/assets/images/1-01.jpg"
         },
         {
           "type": "standard",
           "title": "Schémas d'intention — Traversée du cours d'eau, clairière paysagère et circuit de réemploi",
           "titleEn": "Concept diagrams — River crossing, landscape clearing and material circularity",
           "scale": "Schéma",
-          "url": "/assets/images/p01-prevalaye/p01-intentions.webp"
+          "url": "/assets/images/intention3-03.jpg"
         },
         {
-          "type": "compare",
-          "title": "Axonométrie paysagère territoriale — Évolution avant / après requalification du site",
-          "titleEn": "Territorial landscape axonometric — Before / after site evolution",
+          "type": "standard",
+          "title": "Axonométrie paysagère territoriale",
+          "titleEn": "Territorial landscape axonometric ",
           "scale": "Axono",
-          "beforeUrl": "/assets/images/p01-prevalaye/p01-axono-avant.webp",
-          "afterUrl": "/assets/images/p01-prevalaye/p01-axono-apres.webp"
+          "url": "/assets/images/axono final état 1.jpg"
         },
         {
           "type": "standard",
           "title": "Plan masse d'implantation — Organisation de la clairière, alignements arborés et emprise bâtie",
           "titleEn": "Site master plan — Clearing layout, landscape tree alignments and built footprint",
           "scale": "1:500",
-          "url": "/assets/images/p01-prevalaye/p01-plan-masse.webp"
+          "url": "/assets/images/plan masse masse-01.jpg"
         },
         {
           "type": "standard",
           "title": "Axonométrie analytique de l'existant — Diagnostic de la structure béton, des cuves et silos industriels",
           "titleEn": "Analytical survey axonometric — Structural concrete frame diagnosis, tanks and industrial silos",
-          "scale": "Axono",
-          "url": "/assets/images/p01-prevalaye/p01-axono-existant.webp"
+          "scale": "Axono"
         },
         {
           "type": "standard",
           "title": "Système de trame constructive modulée (trame régulière de 5 m)",
           "titleEn": "Modular constructive grid system (5 m regular grid module)",
           "scale": "Trame",
-          "url": "/assets/images/p01-prevalaye/p01-trame-5m.webp"
+          "url": "/assets/images/trame 5m-01.png"
         },
         {
           "type": "standard",
@@ -172,8 +160,7 @@
           "type": "standard",
           "title": "Perspective haute — Rampe en toiture, émergence des voiles béton et promenade haute",
           "titleEn": "High-level perspective — Rooftop ramp promenade and concrete shear walls",
-          "scale": "POV",
-          "url": "/assets/images/p01-prevalaye/p01-pov-toiture.webp"
+          "scale": "POV"
         }
       ]
     },
