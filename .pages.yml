@@ -1,6 +1,6 @@
 media:
   input: assets/images
-  output: /assets/images
+  output: assets/images
 
 content:
   - name: projects
@@ -39,52 +39,54 @@ content:
             label: "Lieu & Année"
             type: string
           - name: role
-            label: "Rôle"
+            label: "Rôle & Statut"
             type: string
-          - name: surface
-            label: "Surface"
+          - name: phases
+            label: "Phases traitées"
             type: string
-          - name: status
-            label: "Statut"
+          - name: deliverables
+            label: "Livrables"
             type: string
-          - name: coverImage
-            label: "Image miniature"
+          - name: materials
+            label: "Matériaux clés"
+            type: string
+          - name: body
+            label: "Texte de présentation"
+            type: text
+          - name: coverUrl
+            label: "Image de couverture"
             type: image
-          - name: heroImage
-            label: "Image grand format"
-            type: image
-          - name: synopsis
-            label: "Synopsis court"
-            type: text
-          - name: context
-            label: "Contexte"
-            type: text
-          - name: programme
-            label: "Programme"
-            type: text
-          - name: documents
-            label: "Documents graphiques"
+          - name: slides
+            label: "Documents graphiques (Plans, Coupes, Perspectives)"
             type: object
             list: true
             fields:
-              - name: num
-                label: "N°"
-                type: string
+              - name: type
+                label: "Type d'affichage"
+                type: select
+                default: standard
+                options:
+                  values:
+                    - standard
+                    - compare
               - name: title
-                label: "Titre du document"
+                label: "Titre / Légende"
                 type: string
               - name: scale
-                label: "Échelle"
+                label: "Échelle (ex. 1:200, POV, Axono)"
                 type: string
-              - name: type
-                label: "Typologie"
-                type: string
-              - name: image
-                label: "Image du document"
+              - name: url
+                label: "Image (pour type standard)"
                 type: image
-              - name: caption
-                label: "Légende"
-                type: text
+              - name: beforeUrl
+                label: "Image AVANT (pour type compare)"
+                type: image
+              - name: afterUrl
+                label: "Image APRÈS (pour type compare)"
+                type: image
+              - name: pdfUrl
+                label: "Lien PDF optionnel"
+                type: string
 
   - name: personal
     label: Travaux Personnels
@@ -97,32 +99,39 @@ content:
         type: object
         list: true
         fields:
-          - name: slug
-            label: "Slug"
+          - name: id
+            label: "Identifiant"
+            type: string
+          - name: tag
+            label: "Catégorie (ex. ESSAI ARCHITECTURAL)"
             type: string
           - name: title
             label: "Titre"
             type: string
-          - name: theme
-            label: "Thème"
-            type: string
           - name: date
             label: "Date"
+            type: string
+          - name: author
+            label: "Auteur"
             type: string
           - name: readTime
             label: "Temps de lecture"
             type: string
-          - name: coverImage
-            label: "Image"
+          - name: coverUrl
+            label: "Image de couverture"
             type: image
-          - name: excerpt
-            label: "Extrait"
+          - name: caption
+            label: "Légende image"
+            type: string
+          - name: lead
+            label: "Chapô / Introduction"
             type: text
-          - name: body
-            label: "Contenu"
+          - name: paragraphs
+            label: "Paragraphes"
             type: text
+            list: true
 
-      - name: drawings
+      - name: artworks
         label: "Galerie Dessins"
         type: object
         list: true
@@ -133,39 +142,36 @@ content:
           - name: title
             label: "Titre"
             type: string
-          - name: medium
-            label: "Médium"
-            type: string
           - name: year
             label: "Année"
             type: string
-          - name: image
+          - name: medium
+            label: "Technique / Médium"
+            type: string
+          - name: dimensions
+            label: "Dimensions"
+            type: string
+          - name: url
             label: "Image"
             type: image
-          - name: description
-            label: "Description"
-            type: text
 
       - name: readings
-        label: "Lectures"
+        label: "Lectures recommandées"
         type: object
         list: true
         fields:
           - name: title
             label: "Titre"
             type: string
-          - name: author
-            label: "Auteur"
+          - name: medium
+            label: "Type / Note"
             type: string
           - name: year
             label: "Année"
             type: string
-          - name: note
-            label: "Note"
-            type: text
-          - name: quote
-            label: "Citation"
-            type: text
+          - name: url
+            label: "Image"
+            type: image
 
   - name: site
     label: Paramètres Généraux
@@ -173,27 +179,33 @@ content:
     path: data/site.json
     format: json
     fields:
-      - name: heroTagline
-        label: "Accroche d'accueil"
+      - name: accentColor
+        label: "Couleur d'accent (ex. #ff4d00)"
         type: string
-      - name: heroSub
-        label: "Sous-titre"
-        type: text
-      - name: email
-        label: "Email"
-        type: string
-      - name: phone
-        label: "Téléphone"
-        type: string
-      - name: instagram
-        label: "Instagram"
-        type: string
-      - name: linkedin
-        label: "LinkedIn"
-        type: string
-      - name: behance
-        label: "Behance"
-        type: string
+      - name: heroSlides
+        label: "Images du diaporama d'accueil"
+        type: image
+        list: true
+      - name: servicesPhotoUrl
+        label: "Photo section Services"
+        type: image
+      - name: compareDeck
+        label: "Carrousel Avant / Après"
+        type: object
+        list: true
+        fields:
+          - name: id
+            label: "Identifiant"
+            type: string
+          - name: title
+            label: "Titre"
+            type: string
+          - name: beforeUrl
+            label: "Image AVANT"
+            type: image
+          - name: afterUrl
+            label: "Image APRÈS"
+            type: image
       - name: services
         label: "Services"
         type: object
@@ -208,3 +220,40 @@ content:
           - name: desc
             label: "Description"
             type: text
+          - name: deliverables
+            label: "Livrables"
+            type: string
+      - name: team
+        label: "Équipe"
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: "Nom"
+            type: string
+          - name: role
+            label: "Rôle"
+            type: string
+          - name: bio
+            label: "Biographie"
+            type: text
+          - name: photoUrl
+            label: "Photo"
+            type: image
+      - name: contacts
+        label: "Liens de contact"
+        type: object
+        list: true
+        fields:
+          - name: id
+            label: "Identifiant (linkedin, email, phone...)"
+            type: string
+          - name: type
+            label: "Symbole (in, @, phone, 𝕏, ◎)"
+            type: string
+          - name: label
+            label: "Texte affiché"
+            type: string
+          - name: url
+            label: "Lien URL / mailto / tel"
+            type: string
