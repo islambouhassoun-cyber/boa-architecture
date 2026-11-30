@@ -10,114 +10,81 @@ content:
     format: json
     fields:
       - name: categories
-        label: Catégories d'archive
+        label: "Catégories"
         type: object
-        list:
-          collapsible:
-            collapsed: true
-            summary: "{id} / {labelEn}"
+        list: true
         fields:
           - name: id
-            label: Identifiant (FR)
+            label: "Intitulé (ex. RÉHABILITATION)"
             type: string
-          - name: labelEn
-            label: Traduction (EN)
-            type: string
+
       - name: projects
-        label: Liste des projets
+        label: "Liste des projets"
         type: object
-        list:
-          collapsible:
-            collapsed: true
-            summary: "{number} — {title} ({place})"
+        list: true
         fields:
           - name: id
-            label: Slug URL (ex. brutalisme)
+            label: "Identifiant (slug)"
             type: string
           - name: number
-            label: Numéro (ex. 01)
+            label: "Numéro (ex. 01)"
             type: string
           - name: categoryLabel
-            label: Catégorie (ex. RÉHABILITATION)
+            label: "Catégorie"
             type: string
           - name: title
-            label: Titre (FR)
-            type: string
-          - name: titleEn
-            label: Titre (EN)
+            label: "Titre du projet"
             type: string
           - name: place
-            label: Lieu & Année
+            label: "Lieu & Année"
             type: string
           - name: role
-            label: Rôle (FR)
+            label: "Rôle"
             type: string
-          - name: roleEn
-            label: Rôle (EN)
+          - name: surface
+            label: "Surface"
             type: string
-          - name: phases
-            label: Phases (FR)
+          - name: status
+            label: "Statut"
             type: string
-          - name: phasesEn
-            label: Phases (EN)
-            type: string
-          - name: deliverables
-            label: Livrables (FR)
-            type: string
-          - name: deliverablesEn
-            label: Livrables (EN)
-            type: string
-          - name: materials
-            label: Matériaux clés (FR)
-            type: string
-          - name: materialsEn
-            label: Matériaux clés (EN)
-            type: string
-          - name: body
-            label: Description (FR)
-            type: text
-          - name: bodyEn
-            label: Description (EN)
-            type: text
-          - name: coverUrl
-            label: Image de couverture (WebP recommandé)
+          - name: coverImage
+            label: "Image miniature"
             type: image
-          - name: slides
-            label: Planches, Plans & Perspectives
+          - name: heroImage
+            label: "Image grand format"
+            type: image
+          - name: synopsis
+            label: "Synopsis court"
+            type: text
+          - name: context
+            label: "Contexte"
+            type: text
+          - name: programme
+            label: "Programme"
+            type: text
+          - name: documents
+            label: "Documents graphiques"
             type: object
-            list:
-              collapsible:
-                collapsed: true
-                summary: "{scale} — {title}"
+            list: true
             fields:
-              - name: type
-                label: Type de planche
-                type: select
-                options:
-                  values:
-                    - standard
-                    - compare
-              - name: title
-                label: Légende (FR)
+              - name: num
+                label: "N°"
                 type: string
-              - name: titleEn
-                label: Légende (EN)
+              - name: title
+                label: "Titre du document"
                 type: string
               - name: scale
-                label: Échelle / Type (ex. 1:200, POV)
+                label: "Échelle"
                 type: string
-              - name: url
-                label: Image principale (Standard)
-                type: image
-              - name: pdfUrl
-                label: Lien PDF vectoriel optionnel
+              - name: type
+                label: "Typologie"
                 type: string
-              - name: beforeUrl
-                label: Image AVANT (si type = compare)
+              - name: image
+                label: "Image du document"
                 type: image
-              - name: afterUrl
-                label: Image APRÈS (si type = compare)
-                type: image
+              - name: caption
+                label: "Légende"
+                type: text
 
   - name: personal
     label: Travaux Personnels
@@ -126,124 +93,79 @@ content:
     format: json
     fields:
       - name: articles
-        label: Articles & Essais
+        label: "Articles"
         type: object
-        list:
-          collapsible:
-            collapsed: true
-            summary: "{title} ({date})"
+        list: true
         fields:
-          - name: id
-            label: Identifiant
-            type: string
-          - name: tag
-            label: Catégorie (FR)
-            type: string
-          - name: tagEn
-            label: Catégorie (EN)
+          - name: slug
+            label: "Slug"
             type: string
           - name: title
-            label: Titre (FR)
+            label: "Titre"
             type: string
-          - name: titleEn
-            label: Titre (EN)
+          - name: theme
+            label: "Thème"
             type: string
           - name: date
-            label: Date (FR)
-            type: string
-          - name: dateEn
-            label: Date (EN)
-            type: string
-          - name: author
-            label: Auteur
+            label: "Date"
             type: string
           - name: readTime
-            label: Temps de lecture (FR)
+            label: "Temps de lecture"
             type: string
-          - name: readTimeEn
-            label: Temps de lecture (EN)
-            type: string
-          - name: coverUrl
-            label: Image de couverture
+          - name: coverImage
+            label: "Image"
             type: image
-          - name: caption
-            label: Légende image (FR)
-            type: string
-          - name: captionEn
-            label: Légende image (EN)
-            type: string
-          - name: lead
-            label: Chapô introductif (FR)
+          - name: excerpt
+            label: "Extrait"
             type: text
-          - name: leadEn
-            label: Chapô introductif (EN)
+          - name: body
+            label: "Contenu"
             type: text
-          - name: paragraphs
-            label: Paragraphes (FR)
-            type: text
-            list: true
-          - name: paragraphsEn
-            label: Paragraphes (EN)
-            type: text
-            list: true
-      - name: artworks
-        label: Dessins & Œuvres
+
+      - name: drawings
+        label: "Galerie Dessins"
         type: object
-        list:
-          collapsible:
-            collapsed: true
-            summary: "{title} ({year})"
+        list: true
         fields:
           - name: id
-            label: Identifiant
+            label: "Identifiant"
             type: string
           - name: title
-            label: Titre (FR)
-            type: string
-          - name: titleEn
-            label: Titre (EN)
-            type: string
-          - name: year
-            label: Année
+            label: "Titre"
             type: string
           - name: medium
-            label: Technique (FR)
+            label: "Médium"
             type: string
-          - name: mediumEn
-            label: Technique (EN)
+          - name: year
+            label: "Année"
             type: string
-          - name: dimensions
-            label: Dimensions
-            type: string
-          - name: url
-            label: Image de l'œuvre
+          - name: image
+            label: "Image"
             type: image
+          - name: description
+            label: "Description"
+            type: text
+
       - name: readings
-        label: Lectures Recommandées
+        label: "Lectures"
         type: object
-        list:
-          collapsible:
-            collapsed: true
-            summary: "{title} ({year})"
+        list: true
         fields:
           - name: title
-            label: Titre de l'ouvrage (FR)
+            label: "Titre"
             type: string
-          - name: titleEn
-            label: Titre de l'ouvrage (EN)
-            type: string
-          - name: medium
-            label: Note / Type (FR)
-            type: string
-          - name: mediumEn
-            label: Note / Type (EN)
+          - name: author
+            label: "Auteur"
             type: string
           - name: year
-            label: Année
+            label: "Année"
             type: string
-          - name: url
-            label: Couverture
-            type: image
+          - name: note
+            label: "Note"
+            type: text
+          - name: quote
+            label: "Citation"
+            type: text
 
   - name: site
     label: Paramètres Généraux
@@ -251,111 +173,38 @@ content:
     path: data/site.json
     format: json
     fields:
-      - name: accentColor
-        label: Couleur d'accent (Hex)
+      - name: heroTagline
+        label: "Accroche d'accueil"
         type: string
-      - name: heroSlides
-        label: Diaporama Hero (Images)
-        type: image
-        list: true
-      - name: servicesPhotoUrl
-        label: Photo latérale Services
-        type: image
-      - name: compareDeck
-        label: Carrousel Avant / Après (Accueil)
-        type: object
-        list:
-          collapsible:
-            collapsed: true
-            summary: "{title}"
-        fields:
-          - name: id
-            label: Identifiant
-            type: string
-          - name: title
-            label: Titre (FR)
-            type: string
-          - name: titleEn
-            label: Titre (EN)
-            type: string
-          - name: beforeUrl
-            label: Image AVANT
-            type: image
-          - name: afterUrl
-            label: Image APRÈS
-            type: image
+      - name: heroSub
+        label: "Sous-titre"
+        type: text
+      - name: email
+        label: "Email"
+        type: string
+      - name: phone
+        label: "Téléphone"
+        type: string
+      - name: instagram
+        label: "Instagram"
+        type: string
+      - name: linkedin
+        label: "LinkedIn"
+        type: string
+      - name: behance
+        label: "Behance"
+        type: string
       - name: services
-        label: Liste des Services
+        label: "Services"
         type: object
-        list:
-          collapsible:
-            collapsed: true
-            summary: "{num} — {title}"
+        list: true
         fields:
           - name: num
-            label: Numéro (01–06)
+            label: "N°"
             type: string
           - name: title
-            label: Titre (FR)
-            type: string
-          - name: titleEn
-            label: Titre (EN)
+            label: "Titre"
             type: string
           - name: desc
-            label: Description (FR)
+            label: "Description"
             type: text
-          - name: descEn
-            label: Description (EN)
-            type: text
-          - name: deliverables
-            label: Livrables (FR)
-            type: string
-          - name: deliverablesEn
-            label: Livrables (EN)
-            type: string
-      - name: team
-        label: Équipe & Collaborateurs
-        type: object
-        list:
-          collapsible:
-            collapsed: true
-            summary: "{name} — {role}"
-        fields:
-          - name: name
-            label: Nom
-            type: string
-          - name: role
-            label: Rôle (FR)
-            type: string
-          - name: roleEn
-            label: Rôle (EN)
-            type: string
-          - name: bio
-            label: Biographie (FR)
-            type: text
-          - name: bioEn
-            label: Biographie (EN)
-            type: text
-          - name: photoUrl
-            label: Portrait
-            type: image
-      - name: contacts
-        label: Liens Contact (Accordéon)
-        type: object
-        list:
-          collapsible:
-            collapsed: true
-            summary: "{id} — {label}"
-        fields:
-          - name: id
-            label: Identifiant
-            type: string
-          - name: type
-            label: Symbole (in, @, phone, 𝕏, ◎)
-            type: string
-          - name: label
-            label: Texte affiché
-            type: string
-          - name: url
-            label: Lien de destination
-            type: string
