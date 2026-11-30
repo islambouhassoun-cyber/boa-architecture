@@ -23,28 +23,7 @@
       "categoryLabel": "RÉHABILITATION",
       "title": "Brutalisme revisité",
       "place": "Rennes · 2025",
-      "role": "Concepteur principal",
-      "coverImage": "/assets/images/POV3 final-01-01.webp",
-      "documents": [
-        {
-          "image": "/assets/images/1-01.jpg"
-        },
-        {
-          "image": "/assets/images/axono final état 1.jpg"
-        },
-        {
-          "image": "/assets/images/intention3-03.jpg"
-        },
-        {
-          "image": "/assets/images/axono 1-flou (1).webp"
-        },
-        {
-          "image": "/assets/images/gabion-01.jpg"
-        },
-        {
-          "image": "/assets/images/plan masse masse-01.jpg"
-        }
-      ]
+      "role": "Concepteur principal"
     },
     {
       "id": "souppes",
@@ -60,7 +39,8 @@
       "categoryLabel": "ACADÉMIQUE",
       "title": "Porta, Ponte, Pomarium",
       "place": "Rennes · 2022",
-      "role": "Concepteur"
+      "role": "Concepteur",
+      "coverUrl": "assets/images/Projet.jpg"
     }
   ]
 }
