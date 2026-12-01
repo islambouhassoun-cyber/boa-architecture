@@ -23,7 +23,8 @@
       "categoryLabel": "RÉHABILITATION",
       "title": "Brutalisme revisité",
       "place": "Rennes · 2025",
-      "role": "Concepteur principal"
+      "role": "Concepteur principal",
+      "coverUrl": "assets/images/POV3 final-01-01.webp"
     },
     {
       "id": "souppes",
@@ -31,7 +32,12 @@
       "categoryLabel": "INFRASTRUCTURE",
       "title": "Gare de Souppes–Château-Landon",
       "place": "AREP · 2024–2025",
-      "role": "Architecte assistant / Modeleur"
+      "role": "Architecte assistant / Modeleur",
+      "slides": [
+        {
+          "type": "standard"
+        }
+      ]
     },
     {
       "id": "porta",
