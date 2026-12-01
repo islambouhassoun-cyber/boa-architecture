@@ -82,6 +82,7 @@ header.site-header {
   flex-shrink: 0;
 }
 .logo-square svg { width: 100%; height: 100%; display: block; }
+.logo-square img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .brand-name { font-weight: 800; font-size: 14px; }
 
 nav.main-nav { display: flex; align-items: center; gap: 24px; }
@@ -1207,12 +1208,12 @@ section.contact-accordion-sec {
 <!-- ==================== FIXED HEADER ==================== -->
 <header class="site-header">
   <div class="brand-group" onclick="showHomePage(true)">
-    <div class="logo-square" aria-hidden="true">
+    <div class="logo-square" id="brandLogoSquare" aria-hidden="true">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <path d="M3 21h18M6 21V9a6 6 0 0 1 12 0v12M12 9V3m0 0l-3 3m3-3l3 3"></path>
       </svg>
     </div>
-    <span class="brand-name mono">BOA/2026</span>
+    <span class="brand-name mono" id="brandNameTxt">BOA/2026</span>
   </div>
 
   <nav class="main-nav" id="mainNavMenu" aria-label="Navigation principale"></nav>
@@ -1678,6 +1679,8 @@ const siteTranslations = {
 };
 
 // ==================== STATIC SVG ASSETS ====================
+const defaultBrandLogoSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M6 21V9a6 6 0 0 1 12 0v12M12 9V3m0 0l-3 3m3-3l3 3"></path></svg>';
+
 const mainNavLinks = [
   { label: "PROJETS", labelEn: "PROJECTS", target: "#work" },
   { label: "SERVICES", labelEn: "SERVICES", target: "#services" },
@@ -1713,7 +1716,31 @@ const serviceIcons = [
 
 const phoneSvgIcon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>';
 
-// ==================== FALLBACK DATA (FOR STANDALONE PREVIEW) ====================
+// ==================== FALLBACK DATA ====================
+const DEFAULT_TEXTS_DATA = {
+  brandName: "BOA/2026",
+  logoUrl: "",
+  pageTitle: "BOA ARCHITECTURE — Islam Bouhassoun, Architecte DE",
+  heroTitle: "BOA ARCHITECTURE",
+  heroKicker: "ISLAM BOUHASSOUN — ARCHITECTE DIPLÔMÉ D’ÉTAT — MARSEILLE",
+  heroManifesto: "Architecte diplômé d’État, j’interviens de la conception au développement technique, à la modélisation 3D, au rendu et à la mise en page de documents de présentation.",
+  heroAvailability: "DISPONIBLE POUR UN CDD, UN CDI OU DES MISSIONS FREELANCE — FRANCE & INTERNATIONAL",
+  heroBtn1: "VOIR LES PROJETS",
+  heroBtn2: "DISCUTER D’UN PROJET",
+  presentationKicker: "00 / PRÉSENTATION",
+  presentationBody: "Ma pratique couvre le projet neuf, la transformation de l’existant, les infrastructures et les programmes publics ou mixtes. Je travaille à différentes échelles, de l’esquisse au DCE, en associant recherche spatiale, logique constructive et qualité de représentation.",
+  teamBtnLabel: "Découvrir l'équipe ↗",
+  projectsTitle: "Projets sélectionnés",
+  compareKicker: "ÉVOLUTION — AVANT / APRÈS INTERVENTION",
+  allProjectsBanner: "VOIR TOUS LES PROJETS",
+  servicesTitle: "Comment je peux vous accompagner",
+  servicesDesc: "Une production architecturale claire, de l’idée aux documents : conception, dessin, modélisation et représentation, adaptée au cadre et aux besoins de chaque mission.",
+  formTitle: "Parlons de votre projet",
+  formDesc: "Décrivez brièvement le contexte, le service recherché et votre calendrier.",
+  formNotice: "Réponse directe sous 24 à 48h.",
+  contactSubhead: "DISPONIBLE SUR TOUTES LES PLATEFORMES"
+};
+
 const DEFAULT_PROJECTS_DATA = {
   categories: [
     { id: "TOUS", labelEn: "ALL" },
@@ -1875,6 +1902,7 @@ const DEFAULT_PERSONAL_DATA = {
 };
 
 // ==================== RUNTIME STATE ====================
+let textsData = DEFAULT_TEXTS_DATA;
 let projectsData = DEFAULT_PROJECTS_DATA;
 let siteData = DEFAULT_SITE_DATA;
 let personalData = DEFAULT_PERSONAL_DATA;
@@ -1904,13 +1932,15 @@ async function fetchJsonWithFallback(url, fallback) {
 }
 
 async function initApp() {
-  const [loadedProjects, loadedSite, loadedPersonal, loadedTools] = await Promise.all([
+  const [loadedTexts, loadedProjects, loadedSite, loadedPersonal, loadedTools] = await Promise.all([
+    fetchJsonWithFallback('./data/texts.json', DEFAULT_TEXTS_DATA),
     fetchJsonWithFallback('./data/projects.json', DEFAULT_PROJECTS_DATA),
     fetchJsonWithFallback('./data/site.json', DEFAULT_SITE_DATA),
     fetchJsonWithFallback('./data/personal.json', DEFAULT_PERSONAL_DATA),
     fetchJsonWithFallback('./data/tools.json', DEFAULT_TOOLS_DATA)
   ]);
 
+  textsData = { ...DEFAULT_TEXTS_DATA, ...(loadedTexts || {}) };
   projectsData = loadedProjects;
   siteData = loadedSite;
   personalData = loadedPersonal;
@@ -1924,6 +1954,7 @@ async function initApp() {
     srvImg.src = normalizeMediaUrl(siteData.servicesPhotoUrl);
   }
 
+  renderBrandIdentity();
   initHeroDiaporama();
   initRippleCanvas();
   applyLanguage(currentLang);
@@ -1959,6 +1990,23 @@ function imgFallbackAttr(label) {
   return `onerror="this.onerror=null; this.src='https://placehold.co/1200x900/141518/ffffff?text=${safe}';"`;
 }
 
+function renderBrandIdentity() {
+  const nameEl = document.getElementById('brandNameTxt');
+  if (nameEl && textsData.brandName) {
+    nameEl.textContent = textsData.brandName;
+  }
+  const logoEl = document.getElementById('brandLogoSquare');
+  if (logoEl) {
+    const logoSrc = normalizeMediaUrl(textsData.logoUrl);
+    logoEl.innerHTML = logoSrc
+      ? `<img src="${logoSrc}" alt="${textsData.brandName || 'Logo'}" decoding="async">`
+      : defaultBrandLogoSvg;
+  }
+  if (textsData.pageTitle) {
+    document.title = textsData.pageTitle;
+  }
+}
+
 // ==================== THEME & LANGUAGE ====================
 function toggleTheme() {
   currentTheme = currentTheme === 'light' ? 'dark' : 'light';
@@ -1983,44 +2031,50 @@ function applyLanguage(lang) {
   }
 
   const dict = siteTranslations[lang] || siteTranslations.FR;
-  const setTxt = (id, key) => {
+  const setTxt = (id, key, customField, alwaysCustom = false) => {
     const el = document.getElementById(id);
-    if (el && dict[key]) el.textContent = dict[key];
+    if (!el) return;
+    const customVal = customField && textsData[customField] ? textsData[customField] : '';
+    if (customVal && (!isEn || alwaysCustom)) {
+      el.textContent = customVal;
+    } else if (dict[key]) {
+      el.textContent = dict[key];
+    }
   };
 
-  setTxt('heroKickerLabel', 'hero_kicker');
-  setTxt('heroTitleTxt', 'hero_title');
-  setTxt('btnHeroWork', 'hero_btn1');
-  setTxt('btnHeroDiscuss', 'hero_btn2');
-  setTxt('heroManifestoTxt', 'hero_manifesto');
-  setTxt('heroAvailTxt', 'hero_availability');
+  setTxt('heroKickerLabel', 'hero_kicker', 'heroKicker');
+  setTxt('heroTitleTxt', 'hero_title', 'heroTitle', true);
+  setTxt('btnHeroWork', 'hero_btn1', 'heroBtn1');
+  setTxt('btnHeroDiscuss', 'hero_btn2', 'heroBtn2');
+  setTxt('heroManifestoTxt', 'hero_manifesto', 'heroManifesto');
+  setTxt('heroAvailTxt', 'hero_availability', 'heroAvailability');
   setTxt('heroScrollTxt', 'hero_scroll');
-  setTxt('kickerPresentation', 'kicker_00');
-  setTxt('bodyPresentation', 'body_presentation');
-  setTxt('btnDecouvrirEquipe', 'btn_decouvrir_equipe');
+  setTxt('kickerPresentation', 'kicker_00', 'presentationKicker');
+  setTxt('bodyPresentation', 'body_presentation', 'presentationBody');
+  setTxt('btnDecouvrirEquipe', 'btn_decouvrir_equipe', 'teamBtnLabel');
   setTxt('kickerProjects', 'kicker_01');
-  setTxt('titleProjectsSelection', 'title_projets_selectionnes');
-  setTxt('kickerCompare', 'kicker_compare');
-  setTxt('bannerAllProjectsTitle', 'banner_all_projects_title');
+  setTxt('titleProjectsSelection', 'title_projets_selectionnes', 'projectsTitle');
+  setTxt('kickerCompare', 'kicker_compare', 'compareKicker');
+  setTxt('bannerAllProjectsTitle', 'banner_all_projects_title', 'allProjectsBanner');
   setTxt('kickerServices', 'kicker_02');
-  setTxt('titleServicesIntro', 'title_services_intro');
-  setTxt('descServicesIntro', 'desc_services_intro');
+  setTxt('titleServicesIntro', 'title_services_intro', 'servicesTitle');
+  setTxt('descServicesIntro', 'desc_services_intro', 'servicesDesc');
   setTxt('kickerPersonal', 'kicker_03');
   setTxt('titlePersonalArt', 'title_articles');
   setTxt('titlePersonalDrawings', 'title_dessins');
   setTxt('titlePersonalBooks', 'title_lectures');
   setTxt('kickerEnquiry', 'kicker_04');
-  setTxt('titleFormIntro', 'title_form_intro');
-  setTxt('descFormIntro', 'desc_form_intro');
+  setTxt('titleFormIntro', 'title_form_intro', 'formTitle');
+  setTxt('descFormIntro', 'desc_form_intro', 'formDesc');
   setTxt('labelFormNom', 'label_nom');
   setTxt('labelFormEmail', 'label_email');
   setTxt('labelFormType', 'label_type');
   setTxt('labelFormService', 'label_service');
   setTxt('labelFormMsg', 'label_msg');
-  setTxt('formFeedbackNote', 'form_notice');
+  setTxt('formFeedbackNote', 'form_notice', 'formNotice');
   setTxt('btnSubmitForm', 'btn_envoyer_form');
   setTxt('kickerContact', 'kicker_05');
-  setTxt('contactSubhead', 'contact_subhead');
+  setTxt('contactSubhead', 'contact_subhead', 'contactSubhead');
 
   document.getElementById('eq-nom').placeholder = dict.placeholder_nom;
   document.getElementById('eq-email').placeholder = dict.placeholder_email;
@@ -2051,6 +2105,7 @@ function applyLanguage(lang) {
   setTxt('specLabelMaterials', 'spec_materials');
   setTxt('projDetailDocsHeading', 'proj_deck_heading');
 
+  renderBrandIdentity();
   renderMainNav();
   renderHomepageProjects();
   renderCompareCarousel();
@@ -2646,13 +2701,15 @@ async function handleNetlifyFormSubmit(e) {
     note.style.color = 'var(--safety-orange)';
     form.reset();
   } catch (err) {
+    const emailEntry = (siteData.contacts || []).find(c => c.id === 'email' || (c.url || '').startsWith('mailto:'));
+    const targetEmail = emailEntry ? (emailEntry.url || '').replace(/^mailto:/i, '') : 'islam.bouhassoun.1999@gmail.com';
     const subject = encodeURIComponent(`Demande de projet: ${formData.get('project_type') || 'Architecture'} — ${formData.get('name')}`);
     const body = encodeURIComponent(`Nom: ${formData.get('name')}\nEmail: ${formData.get('email')}\nService: ${formData.get('service')}\n\n${formData.get('message')}`);
     note.textContent = isEn
       ? '✓ Opening your email client to send the message...'
       : '✓ Ouverture de votre messagerie pour envoyer le message...';
     note.style.color = 'var(--safety-orange)';
-    window.location.href = `mailto:islam.bouhassoun.1999@gmail.com?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:${targetEmail}?subject=${subject}&body=${body}`;
   } finally {
     btn.textContent = isEn ? 'SEND MESSAGE ↗' : 'ENVOYER LE MESSAGE ↗';
     btn.disabled = false;
