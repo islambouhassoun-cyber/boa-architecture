@@ -18,11 +18,15 @@
     },
     {
       "id": "comp2",
-      "title": "Gare ferroviaire — Modernisation"
+      "title": "Gare ferroviaire — Modernisation",
+      "beforeUrl": "assets/images/Existant.jpg",
+      "afterUrl": "assets/images/Projet.jpg"
     },
     {
       "id": "comp3",
-      "title": "Ateliers urbains — Réemploi"
+      "title": "Ateliers urbains — Réemploi",
+      "beforeUrl": "assets/images/20250507-20250507-DSC_0437.jpg",
+      "afterUrl": "assets/images/597843871_1207421481302040_3392035189673375412_n.png"
     }
   ],
   "services": [
