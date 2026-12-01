@@ -1,139 +1,110 @@
 {
-"accentColor": "#ff4d00",
-"heroSlides": [
-"https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=2200",
-"https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=2200",
-"https://images.unsplash.com/photo-1590381105924-c72589b9ef3f?q=80&w=2200",
-"https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2200"
-],
-"servicesPhotoUrl": "https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=1000",
-"compareDeck": [
-{
-"id": "comp1",
-"title": "La Prévalaye — Réhabilitation",
-"titleEn": "La Prévalaye — Adaptive Reuse",
-"beforeUrl": "https://images.unsplash.com/photo-1590381105924-c72589b9ef3f?q=80&w=1800",
-"afterUrl": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1800"
-},
-{
-"id": "comp2",
-"title": "Gare ferroviaire — Modernisation",
-"titleEn": "Railway Station — Modernization",
-"beforeUrl": "https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=1800",
-"afterUrl": "https://images.unsplash.com/photo-1541888946425-d0fbb1861593?q=80&w=1800"
-},
-{
-"id": "comp3",
-"title": "Ateliers urbains — Réemploi",
-"titleEn": "Urban Workshops — Material Reuse",
-"beforeUrl": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1800",
-"afterUrl": "https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=1800"
-}
-],
-"services": [
-{
-"num": "01",
-"title": "Conception architecturale",
-"titleEn": "Architectural Concept Design",
-"desc": "Esquisses, scénarios spatiaux et développement d’une intention architecturale cohérente.",
-"descEn": "Early sketches, spatial testing and crafting a clear, coherent architectural narrative.",
-"deliverables": "Esquisses · plans · coupes · axonométries",
-"deliverablesEn": "Sketches · floor plans · sections · axonometrics"
-},
-{
-"num": "02",
-"title": "Plans et dossiers graphiques",
-"titleEn": "Drawings & Technical Packages",
-"desc": "Production et mise au propre de documents lisibles pour l’étude, la coordination ou la présentation.",
-"descEn": "Production and drafting of legible drawings for approvals, interdisciplinary coordination, or stakeholder reviews.",
-"deliverables": "Plans 2D · coupes · détails · dossiers PC / PRO / DCE",
-"deliverablesEn": "2D Drawings · sections · details · planning & tender packages"
-},
-{
-"num": "03",
-"title": "Modélisation 3D / BIM",
-"titleEn": "3D Modelling / BIM",
-"desc": "Modèles structurés pour comprendre, coordonner et développer le projet avec précision.",
-"descEn": "Structured parametric digital models built to communicate, resolve, and detail architectural intent with accuracy.",
-"deliverables": "Archicad · Revit · maquettes de coordination",
-"deliverablesEn": "Archicad · Revit · coordination models"
-},
-{
-"num": "04",
-"title": "Rendus et insertions paysagères",
-"titleEn": "Visualisation & Contextual Insertions",
-"desc": "Images d’ambiance, perspectives et insertions pour communiquer clairement une proposition.",
-"descEn": "Atmospheric imagery, interior/exterior perspectives, and photomontages communicating design vision convincingly.",
-"deliverables": "Rendus · photomontages · perspectives · retouches",
-"deliverablesEn": "3D Renders · photomontages · perspectives · post-production"
-},
-{
-"num": "05",
-"title": "Présentations et mise en page",
-"titleEn": "Editorial Presentation & Layout",
-"desc": "Hiérarchie, narration et mise en page de planches, portfolios et dossiers professionnels.",
-"descEn": "Editorial structure, hierarchy, and graphic presentation for competition panels, publications, and portfolios.",
-"deliverables": "Planches · portfolios · dossiers · diagrammes",
-"deliverablesEn": "Competition boards · portfolios · reports · analytical diagrams"
-},
-{
-"num": "06",
-"title": "Réhabilitation, patrimoine et réemploi",
-"titleEn": "Heritage, Adaptive Reuse & Circularity",
-"desc": "Analyse de l’existant et développement de propositions attentives aux ressources, aux usages et à l’identité du lieu.",
-"descEn": "Diagnostic analysis of built fabric formulating interventions sensitive to site heritage, material reuse, and lived memory.",
-"deliverables": "Diagnostic · stratégie · détails · représentation",
-"deliverablesEn": "Site diagnosis · reuse strategies · details · drawings"
-}
-],
-"team": [
-{
-"name": "Islam Bouhassoun",
-"role": "Architecte Diplômé d’État",
-"roleEn": "State-Qualified Architect",
-"bio": "Diplômé de l'ENSAB (Master en Architecture, 2025). Fondateur du studio. Spécialisé en conception contemporaine, valorisation du patrimoine existant et modélisation BIM.",
-"bioEn": "ENSAB Graduate (Master of Architecture, 2025). Studio founder. Specializing in contemporary design, adaptive heritage reuse, and advanced BIM modelling.",
-"photoUrl": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=800"
-},
-{
-"name": "Collaborateur Associé",
-"role": "Ingénieur Structure / Concepteur",
-"roleEn": "Structural Engineer / Designer",
-"bio": "Intervient sur les calculs de descentes de charges, les assemblages constructifs bois/acier et les détails techniques d'exécution.",
-"bioEn": "Specializes in structural load-bearing calculations, mass timber and steel joinery, and technical construction detailing.",
-"photoUrl": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=800"
-}
-],
-"contacts": [
-{
-"id": "linkedin",
-"type": "in",
-"label": "Islam Bouhassoun",
-"url": "https://www.linkedin.com/in/islam-bouhassoun-903442193/"
-},
-{
-"id": "email",
-"type": "@",
-"label": "islam.bouhassoun.1999@gmail.com",
-"url": "mailto:islam.bouhassoun.1999@gmail.com"
-},
-{
-"id": "phone",
-"type": "phone",
-"label": "+33 6 66 87 86 43",
-"url": "tel:+33666878643"
-},
-{
-"id": "twitter",
-"type": "𝕏",
-"label": "@Bouhassoun_is",
-"url": "https://x.com/Bouhassoun_is"
-},
-{
-"id": "instagram",
-"type": "◎",
-"label": "@the_islam_bouhassoun",
-"url": "https://www.instagram.com/the_islam_bouhassoun/"
-}
-]
+  "accentColor": "#ff4d00",
+  "heroSlides": [
+    "assets/images/POVtree final-01-01.webp",
+    "assets/images/Gemini_Generated_Image_4j18fe4j18fe4j18.png",
+    "assets/images/Projet.jpg",
+    "assets/images/Gemini_Generated_Image_r55dgyr55dgyr55d.png",
+    "assets/images/Gemini_Generated_Image_jyk7zqjyk7zqjyk7.png",
+    "assets/images/PDV 6 V1.png",
+    "assets/images/Gemini_Generated_Image_5gisl45gisl45gis.png"
+  ],
+  "compareDeck": [
+    {
+      "id": "comp1",
+      "title": "La Prévalaye — Réhabilitation",
+      "beforeUrl": "assets/images/avant.png",
+      "afterUrl": "assets/images/apres.png"
+    },
+    {
+      "id": "comp2",
+      "title": "Gare ferroviaire — Modernisation"
+    },
+    {
+      "id": "comp3",
+      "title": "Ateliers urbains — Réemploi"
+    }
+  ],
+  "services": [
+    {
+      "num": "01",
+      "title": "Conception architecturale",
+      "desc": "Esquisses, scénarios spatiaux et développement d’une intention architecturale cohérente.",
+      "deliverables": "Esquisses · plans · coupes · axonométries"
+    },
+    {
+      "num": "02",
+      "title": "Plans et dossiers graphiques",
+      "desc": "Production et mise au propre de documents lisibles pour l’étude, la coordination ou la présentation.",
+      "deliverables": "Plans 2D · coupes · détails · dossiers PC / PRO / DCE"
+    },
+    {
+      "num": "03",
+      "title": "Modélisation 3D / BIM",
+      "desc": "Modèles structurés pour comprendre, coordonner et développer le projet avec précision.",
+      "deliverables": "Archicad · Revit · maquettes de coordination"
+    },
+    {
+      "num": "04",
+      "title": "Rendus et insertions paysagères",
+      "desc": "Images d’ambiance, perspectives et insertions pour communiquer clairement une proposition.",
+      "deliverables": "Rendus · photomontages · perspectives · retouches"
+    },
+    {
+      "num": "05",
+      "title": "Présentations et mise en page",
+      "desc": "Hiérarchie, narration et mise en page de planches, portfolios et dossiers professionnels.",
+      "deliverables": "Planches · portfolios · dossiers · diagrammes"
+    },
+    {
+      "num": "06",
+      "title": "Réhabilitation, patrimoine et réemploi",
+      "desc": "Analyse de l’existant et développement de propositions attentives aux ressources, aux usages et à l’identité du lieu.",
+      "deliverables": "Diagnostic · stratégie · détails · représentation"
+    }
+  ],
+  "team": [
+    {
+      "name": "Islam Bouhassoun",
+      "role": "Architecte Diplômé d’État",
+      "bio": "Diplômé de l'ENSAB (Master en Architecture, 2025). Fondateur du studio. Spécialisé en conception contemporaine, valorisation du patrimoine existant et modélisation BIM."
+    },
+    {
+      "name": "Collaborateur Associé",
+      "role": "Ingénieur Structure / Concepteur",
+      "bio": "Intervient sur les calculs de descentes de charges, les assemblages constructifs bois/acier et les détails techniques d'exécution."
+    }
+  ],
+  "contacts": [
+    {
+      "id": "linkedin",
+      "type": "in",
+      "label": "Islam Bouhassoun",
+      "url": "https://www.linkedin.com/in/islam-bouhassoun-903442193/"
+    },
+    {
+      "id": "email",
+      "type": "@",
+      "label": "islam.bouhassoun.1999@gmail.com",
+      "url": "mailto:islam.bouhassoun.1999@gmail.com"
+    },
+    {
+      "id": "phone",
+      "type": "phone",
+      "label": "+33 6 66 87 86 43",
+      "url": "tel:+33666878643"
+    },
+    {
+      "id": "twitter",
+      "type": "𝕏",
+      "label": "@Bouhassoun_is",
+      "url": "https://x.com/Bouhassoun_is"
+    },
+    {
+      "id": "instagram",
+      "type": "◎",
+      "label": "@the_islam_bouhassoun",
+      "url": "https://www.instagram.com/the_islam_bouhassoun/"
+    }
+  ]
 }
