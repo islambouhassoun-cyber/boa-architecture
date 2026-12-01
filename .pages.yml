@@ -3,6 +3,76 @@ media:
   output: assets/images
 
 content:
+  - name: texts
+    label: Textes & Identité
+    type: file
+    path: data/texts.json
+    format: json
+    fields:
+      - name: brandName
+        label: "Nom à côté du logo (ex. BOA/2026)"
+        type: string
+      - name: logoUrl
+        label: "Logo principal (laisser vide pour garder le logo vectoriel actuel)"
+        type: image
+      - name: pageTitle
+        label: "Titre de l'onglet du navigateur"
+        type: string
+      - name: heroTitle
+        label: "Grand titre principal (Bannière d'accueil)"
+        type: string
+      - name: heroKicker
+        label: "Ligne du haut (Bannière d'accueil)"
+        type: string
+      - name: heroManifesto
+        label: "Paragraphe d'introduction (Bannière)"
+        type: text
+      - name: heroAvailability
+        label: "Ligne de disponibilité (point vert)"
+        type: string
+      - name: heroBtn1
+        label: "Bouton 1 (Bannière)"
+        type: string
+      - name: heroBtn2
+        label: "Bouton 2 (Bannière)"
+        type: string
+      - name: presentationKicker
+        label: "Sur-titre Présentation (ex. 00 / PRÉSENTATION)"
+        type: string
+      - name: presentationBody
+        label: "Texte de présentation (Section 00)"
+        type: text
+      - name: teamBtnLabel
+        label: "Bouton Équipe (ex. Découvrir l'équipe ↗)"
+        type: string
+      - name: projectsTitle
+        label: "Titre section Projets"
+        type: string
+      - name: compareKicker
+        label: "Titre carrousel Avant / Après"
+        type: string
+      - name: allProjectsBanner
+        label: "Bandeau Archive (ex. VOIR TOUS LES PROJETS)"
+        type: string
+      - name: servicesTitle
+        label: "Titre section Services"
+        type: string
+      - name: servicesDesc
+        label: "Description section Services"
+        type: text
+      - name: formTitle
+        label: "Titre section Formulaire"
+        type: string
+      - name: formDesc
+        label: "Description section Formulaire"
+        type: text
+      - name: formNotice
+        label: "Note sous le formulaire (ex. Réponse directe sous 24 à 48h.)"
+        type: string
+      - name: contactSubhead
+        label: "Sous-titre bande Contact"
+        type: string
+
   - name: projects
     label: Projets & Archive
     type: file
