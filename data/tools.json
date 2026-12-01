@@ -2,14 +2,41 @@
   "kicker": "OUTILS",
   "title": "LOGICIELS",
   "tools": [
-    { "name": "ARCHICAD", "iconUrl": "" },
-    { "name": "REVIT", "iconUrl": "" },
-    { "name": "AUTOCAD", "iconUrl": "" },
-    { "name": "SKETCHUP", "iconUrl": "" },
-    { "name": "LUMION", "iconUrl": "" },
-    { "name": "D5 RENDER", "iconUrl": "" },
-    { "name": "ILLUSTRATOR", "iconUrl": "" },
-    { "name": "PHOTOSHOP", "iconUrl": "" },
-    { "name": "INDESIGN", "iconUrl": "" }
+    {
+      "name": "ARCHICAD",
+      "iconUrl": "assets/images/archicad-svgrepo-com.svg"
+    },
+    {
+      "name": "REVIT",
+      "iconUrl": "assets/images/revit.svg"
+    },
+    {
+      "name": "AUTOCAD",
+      "iconUrl": "assets/images/Autocad--Streamline-Simple-Icons.svg"
+    },
+    {
+      "name": "SKETCHUP",
+      "iconUrl": "assets/images/Sketchup--Streamline-Simple-Icons.svg"
+    },
+    {
+      "name": "LUMION",
+      "iconUrl": "assets/images/lumion.webp"
+    },
+    {
+      "name": "D5 RENDER",
+      "iconUrl": "assets/images/images.jpg"
+    },
+    {
+      "name": "ILLUSTRATOR",
+      "iconUrl": "assets/images/adobeillustrator_black_logo_icon_147170.png"
+    },
+    {
+      "name": "PHOTOSHOP",
+      "iconUrl": "assets/images/adobephotoshop_black_logo_icon_147169.png"
+    },
+    {
+      "name": "INDESIGN",
+      "iconUrl": "assets/images/indesign_brands_icon_256591.png"
+    }
   ]
 }
