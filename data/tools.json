@@ -1,0 +1,15 @@
+{
+  "kicker": "OUTILS",
+  "title": "LOGICIELS",
+  "tools": [
+    { "name": "ARCHICAD", "iconUrl": "" },
+    { "name": "REVIT", "iconUrl": "" },
+    { "name": "AUTOCAD", "iconUrl": "" },
+    { "name": "SKETCHUP", "iconUrl": "" },
+    { "name": "LUMION", "iconUrl": "" },
+    { "name": "D5 RENDER", "iconUrl": "" },
+    { "name": "ILLUSTRATOR", "iconUrl": "" },
+    { "name": "PHOTOSHOP", "iconUrl": "" },
+    { "name": "INDESIGN", "iconUrl": "" }
+  ]
+}
