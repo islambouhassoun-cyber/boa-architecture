@@ -257,3 +257,14 @@ content:
           - name: url
             label: "Lien URL / mailto / tel"
             type: string
+      - name: tools
+        label: "Outils / Logiciels"
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: "Nom du logiciel (ex. ARCHICAD)"
+            type: string
+          - name: iconUrl
+            label: "Logo (PNG, SVG ou WebP)"
+            type: image
