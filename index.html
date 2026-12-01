@@ -519,12 +519,12 @@ section.slider-compare-sec {
 .banner-all-projects:hover .banner-arrow { transform: translateX(10px); }
 
 /* ==================== OUTILS STRIP ==================== */
-section.tools-strip-sec { border-bottom: 2px solid var(--border); }
+section.tools-strip-sec { border-bottom: 2px solid var(--border); overflow-x: auto; }
 .tools-grid {
   display: grid;
   grid-template-columns: 180px;
   grid-auto-flow: column;
-  grid-auto-columns: 1fr;
+  grid-auto-columns: minmax(90px, 1fr);
 }
 .tool-header-cell {
   padding: 20px;
@@ -546,10 +546,10 @@ section.tools-strip-sec { border-bottom: 2px solid var(--border); }
 }
 .tool-item-cell:last-child { border-right: none; }
 .tool-item-cell:hover { background: rgba(255, 77, 0, 0.08); }
-.tool-icon-media { width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; }
+.tool-icon-media { width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; }
 .tool-icon-media svg { width: 100%; height: 100%; fill: currentColor; }
 .tool-icon-media img { width: 100%; height: 100%; object-fit: contain; display: block; }
-.tool-label { font-family: 'Geist Mono', monospace; font-size: 10px; font-weight: 600; text-align: center; }
+.tool-label { font-family: 'Geist Mono', monospace; font-size: 10px; font-weight: 600; text-align: center; text-transform: uppercase; }
 
 /* ==================== 02 / SERVICES ==================== */
 section.services-sec { padding: 60px 24px; border-bottom: 2px solid var(--border); }
@@ -1697,6 +1697,11 @@ const softwareTools = [
   { name: "INDESIGN", iconSvg: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"/><text x="6" y="16" font-size="10" font-weight="bold" fill="currentColor">Id</text></svg>' }
 ];
 
+const defaultToolIconMap = softwareTools.reduce((acc, t) => {
+  acc[t.name.toUpperCase()] = t.iconSvg;
+  return acc;
+}, {});
+
 const serviceIcons = [
   '<svg viewBox="0 0 24 24"><path d="M12 2L3 7v10l9 5 9-5V7l-9-5z"/><path d="M12 22V12"/><path d="M21 7l-9 5L3 7"/></svg>',
   '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18"/><path d="M3 11h18M11 3v18M3 7h4M17 7h4M7 11v10"/></svg>',
@@ -1822,8 +1827,13 @@ const DEFAULT_SITE_DATA = {
     { id: "phone", type: "phone", label: "+33 6 66 87 86 43", url: "tel:+33666878643" },
     { id: "twitter", type: "𝕏", label: "@Bouhassoun_is", url: "https://x.com/Bouhassoun_is" },
     { id: "instagram", type: "◎", label: "@the_islam_bouhassoun", url: "https://www.instagram.com/the_islam_bouhassoun/" }
-  ],
-  tools: []
+  ]
+};
+
+const DEFAULT_TOOLS_DATA = {
+  kicker: "OUTILS",
+  title: "LOGICIELS",
+  tools: softwareTools.map(t => ({ name: t.name, iconUrl: "" }))
 };
 
 const DEFAULT_PERSONAL_DATA = {
@@ -1868,6 +1878,7 @@ const DEFAULT_PERSONAL_DATA = {
 let projectsData = DEFAULT_PROJECTS_DATA;
 let siteData = DEFAULT_SITE_DATA;
 let personalData = DEFAULT_PERSONAL_DATA;
+let toolsData = DEFAULT_TOOLS_DATA;
 
 let currentLang = 'FR';
 let currentTheme = 'light';
@@ -1883,7 +1894,8 @@ let activeArticleId = null;
 // ==================== STATIC JSON DATA LOADER ====================
 async function fetchJsonWithFallback(url, fallback) {
   try {
-    const res = await fetch(url);
+    const sep = url.includes('?') ? '&' : '?';
+    const res = await fetch(`${url}${sep}t=${Date.now()}`, { cache: 'no-store' });
     if (!res.ok) throw new Error('HTTP ' + res.status);
     return await res.json();
   } catch (err) {
@@ -1892,15 +1904,17 @@ async function fetchJsonWithFallback(url, fallback) {
 }
 
 async function initApp() {
-  const [loadedProjects, loadedSite, loadedPersonal] = await Promise.all([
+  const [loadedProjects, loadedSite, loadedPersonal, loadedTools] = await Promise.all([
     fetchJsonWithFallback('./data/projects.json', DEFAULT_PROJECTS_DATA),
     fetchJsonWithFallback('./data/site.json', DEFAULT_SITE_DATA),
-    fetchJsonWithFallback('./data/personal.json', DEFAULT_PERSONAL_DATA)
+    fetchJsonWithFallback('./data/personal.json', DEFAULT_PERSONAL_DATA),
+    fetchJsonWithFallback('./data/tools.json', DEFAULT_TOOLS_DATA)
   ]);
 
   projectsData = loadedProjects;
   siteData = loadedSite;
   personalData = loadedPersonal;
+  toolsData = loadedTools;
 
   if (siteData.accentColor) {
     document.documentElement.style.setProperty('--safety-orange', siteData.accentColor);
@@ -1921,8 +1935,17 @@ window.addEventListener('DOMContentLoaded', initApp);
 // ==================== HELPERS ====================
 function normalizeMediaUrl(url) {
   if (!url || typeof url !== 'string') return '';
-  if (/^(https?:|data:|mailto:|tel:|blob:)/i.test(url)) return url;
-  return url.replace(/^\/+/, '');
+  const trimmed = url.trim();
+  if (/^(https?:|data:|mailto:|tel:|blob:)/i.test(trimmed)) return trimmed;
+  const clean = trimmed.replace(/^\/+/, '');
+  try { return encodeURI(decodeURI(clean)); } catch (e) { return encodeURI(clean); }
+}
+
+function getToolFallbackSvg(name) {
+  const key = (name || '').trim().toUpperCase();
+  if (defaultToolIconMap[key]) return defaultToolIconMap[key];
+  const letters = key.replace(/[^A-Z0-9]/g, '').slice(0, 2) || 'SW';
+  return `<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"/><text x="12" y="15.5" text-anchor="middle" font-size="8.5" font-weight="bold" fill="currentColor">${letters}</text></svg>`;
 }
 
 function getCategoryLabel(catId) {
@@ -2104,7 +2127,7 @@ function initHeroDiaporama() {
   const container = document.getElementById('heroDiaporamaContainer');
   const slides = siteData.heroSlides || [];
   container.innerHTML = slides.map((url, i) =>
-    `<div class="hero-slide ${i === currentHeroSlideIndex ? 'active' : ''}" id="hero-slide-${i}" style="background-image:url('${encodeURI(normalizeMediaUrl(url))}')"></div>`
+    `<div class="hero-slide ${i === currentHeroSlideIndex ? 'active' : ''}" id="hero-slide-${i}" style="background-image:url('${normalizeMediaUrl(url)}')"></div>`
   ).join('');
   clearInterval(heroDiapoTimer);
   heroDiapoTimer = setInterval(() => { if (isHeroPlaying) nextHeroSlide(); }, 5000);
@@ -2359,17 +2382,24 @@ function initActiveSliderDrag() {
 function renderSoftwareTools() {
   const grid = document.getElementById('softwareToolsGrid');
   if (!grid) return;
+  const isEn = currentLang === 'EN';
   const dict = siteTranslations[currentLang] || siteTranslations.FR;
-  const toolsList = (siteData.tools && siteData.tools.length) ? siteData.tools : softwareTools;
+  const kicker = isEn ? dict.outils_kicker : (toolsData.kicker || dict.outils_kicker);
+  const title = isEn ? dict.outils_title : (toolsData.title || dict.outils_title);
+  const toolsList = (toolsData && Array.isArray(toolsData.tools) && toolsData.tools.length)
+    ? toolsData.tools
+    : ((siteData && Array.isArray(siteData.tools) && siteData.tools.length) ? siteData.tools : softwareTools);
+
   grid.innerHTML = `
     <div class="tool-header-cell">
-      <span class="mono" style="font-size:10px; color:var(--text-muted); font-weight:700;">${dict.outils_kicker}</span>
-      <h3 style="font-size:15px; font-weight:800; text-transform:uppercase;">${dict.outils_title}</h3>
+      <span class="mono" style="font-size:10px; color:var(--text-muted); font-weight:700;">${kicker}</span>
+      <h3 style="font-size:15px; font-weight:800; text-transform:uppercase;">${title}</h3>
     </div>` +
     toolsList.map(tool => {
-      const iconHtml = tool.iconUrl
-        ? `<img src="${normalizeMediaUrl(tool.iconUrl)}" alt="${tool.name || ''}" loading="lazy" decoding="async">`
-        : (tool.iconSvg || '');
+      const iconSrc = normalizeMediaUrl(tool.iconUrl);
+      const iconHtml = iconSrc
+        ? `<img src="${iconSrc}" alt="${tool.name || ''}" loading="lazy" decoding="async">`
+        : (tool.iconSvg || getToolFallbackSvg(tool.name));
       return `
         <div class="tool-item-cell">
           <div class="tool-icon-media">${iconHtml}</div>
