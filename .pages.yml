@@ -179,40 +179,13 @@ content:
     path: data/site.json
     format: json
     fields:
-      - name: siteLogoUrl
-        label: "Logo principal du site (en-tête)"
-        type: image
-      - name: brandName
-        label: "Texte à côté du logo (ex. BOA/2026)"
-        type: string
       - name: accentColor
         label: "Couleur d'accent (ex. #ff4d00)"
-        type: string
-      - name: heroKicker
-        label: "Bannière : ligne supérieure"
-        type: string
-      - name: heroTitle
-        label: "Bannière : grand titre"
-        type: string
-      - name: heroManifesto
-        label: "Bannière : texte de présentation"
-        type: text
-      - name: heroAvailability
-        label: "Bannière : statut de disponibilité"
         type: string
       - name: heroSlides
         label: "Images du diaporama d'accueil"
         type: image
         list: true
-      - name: presentationBody
-        label: "Section 00 : Texte de présentation"
-        type: text
-      - name: servicesTitle
-        label: "Section 02 : Titre Services"
-        type: string
-      - name: servicesDesc
-        label: "Section 02 : Introduction Services"
-        type: text
       - name: servicesPhotoUrl
         label: "Photo section Services"
         type: image
@@ -284,8 +257,21 @@ content:
           - name: url
             label: "Lien URL / mailto / tel"
             type: string
+
+  - name: tools
+    label: Outils & Logiciels
+    type: file
+    path: data/tools.json
+    format: json
+    fields:
+      - name: kicker
+        label: "Sous-titre (ex. OUTILS)"
+        type: string
+      - name: title
+        label: "Titre de la barre (ex. LOGICIELS)"
+        type: string
       - name: tools
-        label: "Outils / Logiciels"
+        label: "Liste des logiciels"
         type: object
         list: true
         fields:
@@ -293,5 +279,5 @@ content:
             label: "Nom du logiciel (ex. ARCHICAD)"
             type: string
           - name: iconUrl
-            label: "Logo (PNG, SVG ou WebP — optionnel pour les 9 logiciels par défaut)"
+            label: "Logo (PNG, SVG ou WebP)"
             type: image
