@@ -313,8 +313,14 @@ section.projects-sec { border-bottom: 2px solid var(--border); }
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   border-top: 2px solid var(--border);
-  background-color: var(--border);
-  gap: 2px;
+  background-color: var(--bg);
+  gap: 0;
+}
+#homepageProjectsGrid {
+  margin-bottom: -2px;
+}
+#fullArchiveGrid {
+  border-left: 2px solid var(--border);
 }
 .project-card {
   position: relative;
@@ -322,6 +328,11 @@ section.projects-sec { border-bottom: 2px solid var(--border); }
   flex-direction: column;
   background: var(--bg);
   cursor: pointer;
+  border-right: 2px solid var(--border);
+  border-bottom: 2px solid var(--border);
+}
+#homepageProjectsGrid .project-card:nth-child(3n) {
+  border-right: none;
 }
 .project-square-media {
   width: 100%;
@@ -1158,6 +1169,7 @@ section.contact-accordion-sec {
 
   .projects-header-bar { padding: 20px 14px 12px; }
   .projects-grid { grid-template-columns: 1fr; }
+  #homepageProjectsGrid .project-card { border-right: none; }
   .project-square-media { aspect-ratio: 16 / 10; }
 
   section.slider-compare-sec { padding: 24px 0; }
@@ -1964,6 +1976,15 @@ async function initApp() {
 window.addEventListener('DOMContentLoaded', initApp);
 
 // ==================== HELPERS ====================
+function escapeAttr(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
 function normalizeMediaUrl(url) {
   if (!url || typeof url !== 'string') return '';
   const trimmed = url.trim();
@@ -1986,7 +2007,7 @@ function getCategoryLabel(catId) {
 }
 
 function imgFallbackAttr(label) {
-  const safe = encodeURIComponent((label || 'Image').split('/').pop());
+  const safe = encodeURIComponent((label || 'Image').split('/').pop()).replace(/'/g, '%27');
   return `onerror="this.onerror=null; this.src='https://placehold.co/1200x900/141518/ffffff?text=${safe}';"`;
 }
 
@@ -1999,7 +2020,7 @@ function renderBrandIdentity() {
   if (logoEl) {
     const logoSrc = normalizeMediaUrl(textsData.logoUrl);
     logoEl.innerHTML = logoSrc
-      ? `<img src="${logoSrc}" alt="${textsData.brandName || 'Logo'}" decoding="async">`
+      ? `<img src="${logoSrc}" alt="${escapeAttr(textsData.brandName || 'Logo')}" decoding="async">`
       : defaultBrandLogoSvg;
   }
   if (textsData.pageTitle) {
@@ -2120,8 +2141,8 @@ function applyLanguage(lang) {
   if (document.getElementById('artworksGalleryView').classList.contains('is-visible')) renderArtworksGallery();
   if (document.getElementById('articlesIndexView').classList.contains('is-visible')) renderArticlesIndex();
   if (document.getElementById('creativeView').classList.contains('is-visible')) renderReadingsGrid();
-  if (activeArticleId && document.getElementById('singleArticleView').classList.contains('is-visible')) renderSingleArticle(activeArticleId);
-  if (activeProjectId && document.getElementById('projectDetailView').classList.contains('is-visible')) openProjectView(activeProjectId);
+  if (activeArticleId !== null && document.getElementById('singleArticleView').classList.contains('is-visible')) renderSingleArticle(activeArticleId);
+  if (activeProjectId !== null && document.getElementById('projectDetailView').classList.contains('is-visible')) openProjectView(activeProjectId);
 }
 
 // ==================== NAVIGATION ====================
@@ -2182,7 +2203,7 @@ function initHeroDiaporama() {
   const container = document.getElementById('heroDiaporamaContainer');
   const slides = siteData.heroSlides || [];
   container.innerHTML = slides.map((url, i) =>
-    `<div class="hero-slide ${i === currentHeroSlideIndex ? 'active' : ''}" id="hero-slide-${i}" style="background-image:url('${normalizeMediaUrl(url)}')"></div>`
+    `<div class="hero-slide ${i === currentHeroSlideIndex ? 'active' : ''}" id="hero-slide-${i}" style="background-image:url('${normalizeMediaUrl(url).replace(/'/g, '%27')}')"></div>`
   ).join('');
   clearInterval(heroDiapoTimer);
   heroDiapoTimer = setInterval(() => { if (isHeroPlaying) nextHeroSlide(); }, 5000);
@@ -2251,11 +2272,14 @@ function renderProjectCardHtml(proj, idx) {
   const title = isEn ? (proj.titleEn || proj.title || '') : (proj.title || '');
   const cat = getCategoryLabel(proj.categoryLabel);
   const cover = normalizeMediaUrl(proj.coverUrl);
+  const allProjects = projectsData.projects || [];
+  const realIdx = allProjects.indexOf(proj);
+  const clickIdx = realIdx >= 0 ? realIdx : idx;
   return `
-    <article class="project-card" onclick="openProjectView('${proj.id}')">
-      <div class="project-num-stamp mono">${proj.number || String(idx + 1).padStart(2, '0')}</div>
+    <article class="project-card" onclick="openProjectView(${clickIdx})">
+      <div class="project-num-stamp mono">${proj.number || String(clickIdx + 1).padStart(2, '0')}</div>
       <div class="project-square-media">
-        <img src="${cover}" alt="${title}" loading="lazy" decoding="async" ${imgFallbackAttr(cover)}>
+        <img src="${cover}" alt="${escapeAttr(title)}" loading="lazy" decoding="async" ${imgFallbackAttr(cover)}>
       </div>
       <div class="project-meta-box">
         <span class="project-category">${cat}</span>
@@ -2272,14 +2296,16 @@ function renderHomepageProjects() {
   grid.innerHTML = featured.map((p, i) => renderProjectCardHtml(p, i)).join('');
 }
 
-function openProjectView(projId) {
-  activeProjectId = projId;
-  const p = (projectsData.projects || []).find(x => x.id === projId);
+function openProjectView(projKey) {
+  activeProjectId = projKey;
+  const list = projectsData.projects || [];
+  const p = (typeof projKey === 'number') ? list[projKey] : list.find(x => x.id === projKey);
   if (!p) return;
   hideAllViews(true);
 
   const isEn = currentLang === 'EN';
-  document.getElementById('projDetailNumber').textContent = p.number || '01';
+  const fallbackNum = String((typeof projKey === 'number' ? projKey : Math.max(0, list.indexOf(p))) + 1).padStart(2, '0');
+  document.getElementById('projDetailNumber').textContent = p.number || fallbackNum;
   document.getElementById('projDetailCategory').textContent = getCategoryLabel(p.categoryLabel);
   document.getElementById('projDetailPlace').textContent = p.place || '';
   document.getElementById('projDetailTitle').textContent = isEn ? (p.titleEn || p.title || '') : (p.title || '');
@@ -2299,7 +2325,7 @@ function renderProjectSlidesDeck(p) {
   const isEn = currentLang === 'EN';
   const dict = siteTranslations[currentLang] || siteTranslations.FR;
 
-  deck.innerHTML = (p.slides || []).map((slide, idx) => {
+  deck.innerHTML = (p.slides || []).filter(Boolean).map((slide, idx) => {
     const title = isEn ? (slide.titleEn || slide.title || '') : (slide.title || '');
     if (slide.type === 'compare') {
       const beforeSrc = normalizeMediaUrl(slide.beforeUrl);
@@ -2307,9 +2333,9 @@ function renderProjectSlidesDeck(p) {
       return `
         <div class="slide-drawing-item">
           <div class="inproject-compare-wrapper" id="inproj-compare-${idx}">
-            <img class="inproject-after-img" src="${afterSrc}" alt="${title}" loading="lazy" decoding="async" ${imgFallbackAttr(afterSrc)}>
+            <img class="inproject-after-img" src="${afterSrc}" alt="${escapeAttr(title)}" loading="lazy" decoding="async" ${imgFallbackAttr(afterSrc)}>
             <div class="inproject-clip-before" id="inproj-clip-${idx}" style="width:50%;">
-              <img src="${beforeSrc}" alt="${title}" loading="lazy" decoding="async" ${imgFallbackAttr(beforeSrc)}>
+              <img src="${beforeSrc}" alt="${escapeAttr(title)}" loading="lazy" decoding="async" ${imgFallbackAttr(beforeSrc)}>
             </div>
             <div class="inproject-slider-handle" id="inproj-handle-${idx}" style="left:50%;">
               <div class="inproject-handle-knob">↔</div>
@@ -2330,7 +2356,7 @@ function renderProjectSlidesDeck(p) {
     return `
       <div class="slide-drawing-item">
         <div class="slide-drawing-media">
-          <img src="${imgSrc}" alt="${title}" loading="lazy" decoding="async" ${imgFallbackAttr(imgSrc)}>
+          <img src="${imgSrc}" alt="${escapeAttr(title)}" loading="lazy" decoding="async" ${imgFallbackAttr(imgSrc)}>
         </div>
         <div class="slide-caption-bar">
           <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
@@ -2346,7 +2372,7 @@ function renderProjectSlidesDeck(p) {
 }
 
 function initInProjectSliders(p) {
-  (p.slides || []).forEach((slide, idx) => {
+  (p.slides || []).filter(Boolean).forEach((slide, idx) => {
     if (slide.type !== 'compare') return;
     const wrap = document.getElementById('inproj-compare-' + idx);
     const clip = document.getElementById('inproj-clip-' + idx);
@@ -2453,7 +2479,7 @@ function renderSoftwareTools() {
     toolsList.map(tool => {
       const iconSrc = normalizeMediaUrl(tool.iconUrl);
       const iconHtml = iconSrc
-        ? `<img src="${iconSrc}" alt="${tool.name || ''}" loading="lazy" decoding="async">`
+        ? `<img src="${iconSrc}" alt="${escapeAttr(tool.name || '')}" loading="lazy" decoding="async">`
         : (tool.iconSvg || getToolFallbackSvg(tool.name));
       return `
         <div class="tool-item-cell">
@@ -2497,7 +2523,7 @@ function renderTeamMembers() {
   grid.innerHTML = (siteData.team || []).map(m => `
     <div class="team-card-member">
       <div class="team-portrait-box">
-        <img src="${normalizeMediaUrl(m.photoUrl)}" alt="${m.name || ''}" loading="lazy" decoding="async">
+        <img src="${normalizeMediaUrl(m.photoUrl)}" alt="${escapeAttr(m.name || '')}" loading="lazy" decoding="async">
       </div>
       <div class="team-details-box">
         <h3 style="font-size:20px; font-weight:800;">${m.name || ''}</h3>
@@ -2536,14 +2562,15 @@ function openArchiveView() {
 function renderArchiveFilters() {
   const bar = document.getElementById('archiveFilterBar');
   if (!bar) return;
-  bar.innerHTML = (projectsData.categories || []).map(cat => `
-    <button type="button" class="filter-btn-pill ${activeCategoryFilter === cat.id ? 'is-active' : ''}" onclick="setArchiveFilter('${cat.id}')">
+  bar.innerHTML = (projectsData.categories || []).map((cat, idx) => `
+    <button type="button" class="filter-btn-pill ${activeCategoryFilter === cat.id ? 'is-active' : ''}" onclick="setArchiveFilterByIndex(${idx})">
       ${currentLang === 'EN' ? (cat.labelEn || cat.id) : cat.id}
     </button>`).join('');
 }
 
-function setArchiveFilter(catId) {
-  activeCategoryFilter = catId;
+function setArchiveFilterByIndex(idx) {
+  const cat = (projectsData.categories || [])[idx];
+  activeCategoryFilter = cat ? cat.id : 'TOUS';
   renderArchiveFilters();
   renderArchiveView();
 }
@@ -2567,10 +2594,10 @@ function openArticlesIndexView() {
 function renderArticlesIndex() {
   const grid = document.getElementById('articlesSubpageGrid');
   const isEn = currentLang === 'EN';
-  grid.innerHTML = (personalData.articles || []).map(a => `
-    <article class="article-thumb-card" onclick="openSingleArticle('${a.id}')">
+  grid.innerHTML = (personalData.articles || []).map((a, idx) => `
+    <article class="article-thumb-card" onclick="openSingleArticle(${idx})">
       <div class="article-thumb-media">
-        <img src="${normalizeMediaUrl(a.coverUrl)}" alt="${isEn ? (a.titleEn || a.title || '') : (a.title || '')}" loading="lazy" decoding="async">
+        <img src="${normalizeMediaUrl(a.coverUrl)}" alt="${escapeAttr(isEn ? (a.titleEn || a.title || '') : (a.title || ''))}" loading="lazy" decoding="async">
       </div>
       <div class="article-thumb-meta">
         <span class="article-thumb-tagline">${isEn ? (a.tagEn || a.tag || '') : (a.tag || '')}</span>
@@ -2580,16 +2607,17 @@ function renderArticlesIndex() {
     </article>`).join('');
 }
 
-function openSingleArticle(articleId) {
-  activeArticleId = articleId;
+function openSingleArticle(articleKey) {
+  activeArticleId = articleKey;
   hideAllViews(true);
-  renderSingleArticle(articleId);
+  renderSingleArticle(articleKey);
   document.getElementById('singleArticleView').classList.add('is-visible');
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-function renderSingleArticle(articleId) {
-  const a = (personalData.articles || []).find(x => x.id === articleId);
+function renderSingleArticle(articleKey) {
+  const list = personalData.articles || [];
+  const a = (typeof articleKey === 'number') ? list[articleKey] : list.find(x => x.id === articleKey);
   if (!a) return;
   const isEn = currentLang === 'EN';
   document.getElementById('singleArticleAsideImg').src = normalizeMediaUrl(a.coverUrl);
@@ -2621,7 +2649,7 @@ function renderArtworksGallery() {
       <article class="artwork-card" onclick="openArtworkLightbox(${idx})">
         <div class="artwork-frame-mat">
           <div class="artwork-sheet-inner">
-            <img src="${normalizeMediaUrl(art.url)}" alt="${title}" loading="lazy" decoding="async">
+            <img src="${normalizeMediaUrl(art.url)}" alt="${escapeAttr(title)}" loading="lazy" decoding="async">
           </div>
           <div class="artwork-hover-overlay">
             <div class="artwork-overlay-title">${title}</div>
@@ -2666,7 +2694,7 @@ function renderReadingsGrid() {
   grid.innerHTML = (personalData.readings || []).map(item => `
     <div class="creative-card-item">
       <div class="creative-media-box">
-        <img src="${normalizeMediaUrl(item.url)}" alt="${isEn ? (item.titleEn || item.title || '') : (item.title || '')}" loading="lazy" decoding="async">
+        <img src="${normalizeMediaUrl(item.url)}" alt="${escapeAttr(isEn ? (item.titleEn || item.title || '') : (item.title || ''))}" loading="lazy" decoding="async">
       </div>
       <div class="creative-info-box">
         <h3 style="font-size:18px; font-weight:800;">${isEn ? (item.titleEn || item.title || '') : (item.title || '')}</h3>
