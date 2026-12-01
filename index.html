@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="BOA ARCHITECTURE — Islam Bouhassoun, Architecte DE">
 <meta property="og:description" content="Conception architecturale, réhabilitation, infrastructures, modélisation 3D / BIM et rendu architectural.">
-<meta property="og:image" content="/assets/images/og-cover.webp">
+<meta property="og:image" content="assets/images/og-cover.webp">
 <meta name="twitter:card" content="summary_large_image">
 
 <!-- Inline Vector Favicon -->
@@ -522,7 +522,9 @@ section.slider-compare-sec {
 section.tools-strip-sec { border-bottom: 2px solid var(--border); }
 .tools-grid {
   display: grid;
-  grid-template-columns: 180px repeat(9, 1fr);
+  grid-template-columns: 180px;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
 }
 .tool-header-cell {
   padding: 20px;
@@ -546,6 +548,7 @@ section.tools-strip-sec { border-bottom: 2px solid var(--border); }
 .tool-item-cell:hover { background: rgba(255, 77, 0, 0.08); }
 .tool-icon-media { width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; }
 .tool-icon-media svg { width: 100%; height: 100%; fill: currentColor; }
+.tool-icon-media img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .tool-label { font-family: 'Geist Mono', monospace; font-size: 10px; font-weight: 600; text-align: center; }
 
 /* ==================== 02 / SERVICES ==================== */
@@ -622,7 +625,7 @@ section.personal-sec { border-bottom: 2px solid var(--border); }
 .personal-card:hover { background: var(--safety-orange); color: #000; }
 .personal-title { font-size: 19px; font-weight: 800; letter-spacing: -0.01em; }
 
-/* ==================== 04 / DEMANDE DE PROJET (NETLIFY FORMS) ==================== */
+/* ==================== 04 / DEMANDE DE PROJET ==================== */
 section.enquiry-sec { padding: 60px 24px; border-bottom: 2px solid var(--border); }
 .enquiry-container { max-width: 1000px; margin: 0 auto; }
 .enquiry-table {
@@ -1336,7 +1339,7 @@ section.contact-accordion-sec {
     </div>
   </section>
 
-  <!-- 04 / DEMANDE DE PROJET (NATIVE NETLIFY FORMS) -->
+  <!-- 04 / DEMANDE DE PROJET -->
   <section class="enquiry-sec" id="project-enquiry">
     <div class="enquiry-container">
       <div class="section-kicker" id="kickerEnquiry">04 / DEMANDE DE PROJET</div>
@@ -1706,7 +1709,6 @@ const serviceIcons = [
 const phoneSvgIcon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>';
 
 // ==================== FALLBACK DATA (FOR STANDALONE PREVIEW) ====================
-// In production on GitHub + Netlify, these are automatically overridden by /data/*.json
 const DEFAULT_PROJECTS_DATA = {
   categories: [
     { id: "TOUS", labelEn: "ALL" },
@@ -1733,12 +1735,12 @@ const DEFAULT_PROJECTS_DATA = {
       materialsEn: "Raw concrete, Structural steel, Recycled crushed concrete gabions, Glass",
       body: "Projet de fin d’études explorant la requalification et la mutation d'un complexe industriel désaffecté à La Prévalaye. Développé selon la posture du « As Found », le projet préserve et sublime les volumes existants (cuves, silos et charpente béton) en les reliant par une faille centrale traversante et une promenade haute bordée de rampes.",
       bodyEn: "Graduation thesis exploring the regeneration and architectural mutation of an industrial facility in La Prévalaye. Anchored in the 'As Found' ethos, the proposal preserves and reveals inherited industrial structures (silos, tanks, and brutalist concrete frames) articulated around a central bridging breach and an elevated rooftop promenade.",
-      coverUrl: "/assets/images/p01-prevalaye/p01-cover.webp",
+      coverUrl: "assets/images/p01-prevalaye/p01-cover.webp",
       slides: [
-        { type: "standard", title: "Perspective d'approche — La tour belvédère, le parvis minéral et l'ombre portée du grand chêne", titleEn: "Approach perspective — Belvedere tower, mineral forecourt and tree canopy shadow", scale: "POV", url: "/assets/images/p01-prevalaye/p01-cover.webp" },
-        { type: "standard", title: "Plan guide territorial — Trame hydrographique de la Vilaine et continuités écologiques", titleEn: "Territorial master plan — Vilaine river network and ecological corridors", scale: "1:10 000", url: "/assets/images/p01-prevalaye/p01-plan-territorial.webp" },
-        { type: "compare", title: "Axonométrie paysagère territoriale — Évolution avant / après requalification du site", titleEn: "Territorial landscape axonometric — Before / after site evolution", scale: "Axono", beforeUrl: "/assets/images/p01-prevalaye/p01-axono-avant.webp", afterUrl: "/assets/images/p01-prevalaye/p01-axono-apres.webp" },
-        { type: "standard", title: "Plan du Rez-de-Chaussée (RDC) — Organisation spatiale, galeries et traversée", titleEn: "Ground Floor Plan (GF) — Spatial layout, galleries and central threshold crossing", scale: "1:200", url: "/assets/images/p01-prevalaye/p01-plan-rdc.webp" }
+        { type: "standard", title: "Perspective d'approche — La tour belvédère, le parvis minéral et l'ombre portée du grand chêne", titleEn: "Approach perspective — Belvedere tower, mineral forecourt and tree canopy shadow", scale: "POV", url: "assets/images/p01-prevalaye/p01-cover.webp" },
+        { type: "standard", title: "Plan guide territorial — Trame hydrographique de la Vilaine et continuités écologiques", titleEn: "Territorial master plan — Vilaine river network and ecological corridors", scale: "1:10 000", url: "assets/images/p01-prevalaye/p01-plan-territorial.webp" },
+        { type: "compare", title: "Axonométrie paysagère territoriale — Évolution avant / après requalification du site", titleEn: "Territorial landscape axonometric — Before / after site evolution", scale: "Axono", beforeUrl: "assets/images/p01-prevalaye/p01-axono-avant.webp", afterUrl: "assets/images/p01-prevalaye/p01-axono-apres.webp" },
+        { type: "standard", title: "Plan du Rez-de-Chaussée (RDC) — Organisation spatiale, galeries et traversée", titleEn: "Ground Floor Plan (GF) — Spatial layout, galleries and central threshold crossing", scale: "1:200", url: "assets/images/p01-prevalaye/p01-plan-rdc.webp" }
       ]
     },
     {
@@ -1820,7 +1822,8 @@ const DEFAULT_SITE_DATA = {
     { id: "phone", type: "phone", label: "+33 6 66 87 86 43", url: "tel:+33666878643" },
     { id: "twitter", type: "𝕏", label: "@Bouhassoun_is", url: "https://x.com/Bouhassoun_is" },
     { id: "instagram", type: "◎", label: "@the_islam_bouhassoun", url: "https://www.instagram.com/the_islam_bouhassoun/" }
-  ]
+  ],
+  tools: []
 };
 
 const DEFAULT_PERSONAL_DATA = {
@@ -1904,7 +1907,7 @@ async function initApp() {
   }
   const srvImg = document.getElementById('img-service');
   if (srvImg && siteData.servicesPhotoUrl) {
-    srvImg.src = siteData.servicesPhotoUrl;
+    srvImg.src = normalizeMediaUrl(siteData.servicesPhotoUrl);
   }
 
   initHeroDiaporama();
@@ -1916,10 +1919,16 @@ async function initApp() {
 window.addEventListener('DOMContentLoaded', initApp);
 
 // ==================== HELPERS ====================
+function normalizeMediaUrl(url) {
+  if (!url || typeof url !== 'string') return '';
+  if (/^(https?:|data:|mailto:|tel:|blob:)/i.test(url)) return url;
+  return url.replace(/^\/+/, '');
+}
+
 function getCategoryLabel(catId) {
-  if (currentLang !== 'EN') return catId;
+  if (currentLang !== 'EN') return catId || '';
   const found = (projectsData.categories || []).find(c => c.id === catId);
-  return found ? found.labelEn : catId;
+  return (found && found.labelEn) ? found.labelEn : (catId || '');
 }
 
 function imgFallbackAttr(label) {
@@ -2095,7 +2104,7 @@ function initHeroDiaporama() {
   const container = document.getElementById('heroDiaporamaContainer');
   const slides = siteData.heroSlides || [];
   container.innerHTML = slides.map((url, i) =>
-    `<div class="hero-slide ${i === currentHeroSlideIndex ? 'active' : ''}" id="hero-slide-${i}" style="background-image:url('${url}')"></div>`
+    `<div class="hero-slide ${i === currentHeroSlideIndex ? 'active' : ''}" id="hero-slide-${i}" style="background-image:url('${encodeURI(normalizeMediaUrl(url))}')"></div>`
   ).join('');
   clearInterval(heroDiapoTimer);
   heroDiapoTimer = setInterval(() => { if (isHeroPlaying) nextHeroSlide(); }, 5000);
@@ -2161,18 +2170,19 @@ function triggerHeroRipple(e) {
 // ==================== PROJECTS GRID & DETAIL ====================
 function renderProjectCardHtml(proj, idx) {
   const isEn = currentLang === 'EN';
-  const title = isEn ? (proj.titleEn || proj.title) : proj.title;
+  const title = isEn ? (proj.titleEn || proj.title || '') : (proj.title || '');
   const cat = getCategoryLabel(proj.categoryLabel);
+  const cover = normalizeMediaUrl(proj.coverUrl);
   return `
     <article class="project-card" onclick="openProjectView('${proj.id}')">
       <div class="project-num-stamp mono">${proj.number || String(idx + 1).padStart(2, '0')}</div>
       <div class="project-square-media">
-        <img src="${proj.coverUrl}" alt="${title}" loading="lazy" decoding="async" ${imgFallbackAttr(proj.coverUrl)}>
+        <img src="${cover}" alt="${title}" loading="lazy" decoding="async" ${imgFallbackAttr(cover)}>
       </div>
       <div class="project-meta-box">
         <span class="project-category">${cat}</span>
         <h3 class="project-title">${title}</h3>
-        <span class="project-place">${proj.place}</span>
+        <span class="project-place">${proj.place || ''}</span>
       </div>
     </article>`;
 }
@@ -2194,12 +2204,12 @@ function openProjectView(projId) {
   document.getElementById('projDetailNumber').textContent = p.number || '01';
   document.getElementById('projDetailCategory').textContent = getCategoryLabel(p.categoryLabel);
   document.getElementById('projDetailPlace').textContent = p.place || '';
-  document.getElementById('projDetailTitle').textContent = isEn ? (p.titleEn || p.title) : p.title;
-  document.getElementById('projDetailRole').textContent = isEn ? (p.roleEn || p.role) : p.role;
-  document.getElementById('projDetailPhases').textContent = isEn ? (p.phasesEn || p.phases) : p.phases;
-  document.getElementById('projDetailDeliverables').textContent = isEn ? (p.deliverablesEn || p.deliverables) : p.deliverables;
-  document.getElementById('projDetailMaterials').textContent = isEn ? (p.materialsEn || p.materials) : p.materials;
-  document.getElementById('projDetailBody').textContent = isEn ? (p.bodyEn || p.body) : p.body;
+  document.getElementById('projDetailTitle').textContent = isEn ? (p.titleEn || p.title || '') : (p.title || '');
+  document.getElementById('projDetailRole').textContent = isEn ? (p.roleEn || p.role || '') : (p.role || '');
+  document.getElementById('projDetailPhases').textContent = isEn ? (p.phasesEn || p.phases || '') : (p.phases || '');
+  document.getElementById('projDetailDeliverables').textContent = isEn ? (p.deliverablesEn || p.deliverables || '') : (p.deliverables || '');
+  document.getElementById('projDetailMaterials').textContent = isEn ? (p.materialsEn || p.materials || '') : (p.materials || '');
+  document.getElementById('projDetailBody').textContent = isEn ? (p.bodyEn || p.body || '') : (p.body || '');
 
   renderProjectSlidesDeck(p);
   document.getElementById('projectDetailView').classList.add('is-visible');
@@ -2212,14 +2222,16 @@ function renderProjectSlidesDeck(p) {
   const dict = siteTranslations[currentLang] || siteTranslations.FR;
 
   deck.innerHTML = (p.slides || []).map((slide, idx) => {
-    const title = isEn ? (slide.titleEn || slide.title) : slide.title;
+    const title = isEn ? (slide.titleEn || slide.title || '') : (slide.title || '');
     if (slide.type === 'compare') {
+      const beforeSrc = normalizeMediaUrl(slide.beforeUrl);
+      const afterSrc = normalizeMediaUrl(slide.afterUrl);
       return `
         <div class="slide-drawing-item">
           <div class="inproject-compare-wrapper" id="inproj-compare-${idx}">
-            <img class="inproject-after-img" src="${slide.afterUrl}" alt="${title}" loading="lazy" decoding="async" ${imgFallbackAttr(slide.afterUrl)}>
+            <img class="inproject-after-img" src="${afterSrc}" alt="${title}" loading="lazy" decoding="async" ${imgFallbackAttr(afterSrc)}>
             <div class="inproject-clip-before" id="inproj-clip-${idx}" style="width:50%;">
-              <img src="${slide.beforeUrl}" alt="${title}" loading="lazy" decoding="async" ${imgFallbackAttr(slide.beforeUrl)}>
+              <img src="${beforeSrc}" alt="${title}" loading="lazy" decoding="async" ${imgFallbackAttr(beforeSrc)}>
             </div>
             <div class="inproject-slider-handle" id="inproj-handle-${idx}" style="left:50%;">
               <div class="inproject-handle-knob">↔</div>
@@ -2233,13 +2245,14 @@ function renderProjectSlidesDeck(p) {
           </div>
         </div>`;
     }
+    const imgSrc = normalizeMediaUrl(slide.url);
     const pdfBtn = slide.pdfUrl
-      ? `<a href="${slide.pdfUrl}" target="_blank" rel="noopener noreferrer" class="btn-view-orig-pdf">📄 ${isEn ? 'Vector PDF ↗' : 'PDF Vectoriel ↗'}</a>`
+      ? `<a href="${normalizeMediaUrl(slide.pdfUrl)}" target="_blank" rel="noopener noreferrer" class="btn-view-orig-pdf">📄 ${isEn ? 'Vector PDF ↗' : 'PDF Vectoriel ↗'}</a>`
       : '';
     return `
       <div class="slide-drawing-item">
         <div class="slide-drawing-media">
-          <img src="${slide.url}" alt="${title}" loading="lazy" decoding="async" ${imgFallbackAttr(slide.url)}>
+          <img src="${imgSrc}" alt="${title}" loading="lazy" decoding="async" ${imgFallbackAttr(imgSrc)}>
         </div>
         <div class="slide-caption-bar">
           <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
@@ -2293,13 +2306,13 @@ function renderCompareCarousel() {
 
   stage.innerHTML = `
     <div class="carousel-card is-side" onclick="selectCompareSlide(${prevIdx})">
-      <img class="side-preview-img" src="${deck[prevIdx].afterUrl}" alt="Preview" loading="lazy" decoding="async">
+      <img class="side-preview-img" src="${normalizeMediaUrl(deck[prevIdx].afterUrl)}" alt="Preview" loading="lazy" decoding="async">
     </div>
     <div class="carousel-card is-active">
       <div class="active-slider-container" id="activeSliderBox">
-        <img class="slider-img-after" src="${activeProj.afterUrl}" alt="After" loading="lazy" decoding="async">
+        <img class="slider-img-after" src="${normalizeMediaUrl(activeProj.afterUrl)}" alt="After" loading="lazy" decoding="async">
         <div class="slider-clip-before" id="sliderClipBefore" style="width:${currentSliderPercent}%;">
-          <img src="${activeProj.beforeUrl}" alt="Before" loading="lazy" decoding="async">
+          <img src="${normalizeMediaUrl(activeProj.beforeUrl)}" alt="Before" loading="lazy" decoding="async">
         </div>
         <div class="slider-handle-bar" id="sliderHandleBar" style="left:${currentSliderPercent}%;">
           <div class="slider-handle-knob">↔</div>
@@ -2309,7 +2322,7 @@ function renderCompareCarousel() {
       </div>
     </div>
     <div class="carousel-card is-side" onclick="selectCompareSlide(${nextIdx})">
-      <img class="side-preview-img" src="${deck[nextIdx].afterUrl}" alt="Preview" loading="lazy" decoding="async">
+      <img class="side-preview-img" src="${normalizeMediaUrl(deck[nextIdx].afterUrl)}" alt="Preview" loading="lazy" decoding="async">
     </div>`;
 
   initActiveSliderDrag();
@@ -2347,16 +2360,22 @@ function renderSoftwareTools() {
   const grid = document.getElementById('softwareToolsGrid');
   if (!grid) return;
   const dict = siteTranslations[currentLang] || siteTranslations.FR;
+  const toolsList = (siteData.tools && siteData.tools.length) ? siteData.tools : softwareTools;
   grid.innerHTML = `
     <div class="tool-header-cell">
       <span class="mono" style="font-size:10px; color:var(--text-muted); font-weight:700;">${dict.outils_kicker}</span>
       <h3 style="font-size:15px; font-weight:800; text-transform:uppercase;">${dict.outils_title}</h3>
     </div>` +
-    softwareTools.map(tool => `
-      <div class="tool-item-cell">
-        <div class="tool-icon-media">${tool.iconSvg}</div>
-        <span class="tool-label">${tool.name}</span>
-      </div>`).join('');
+    toolsList.map(tool => {
+      const iconHtml = tool.iconUrl
+        ? `<img src="${normalizeMediaUrl(tool.iconUrl)}" alt="${tool.name || ''}" loading="lazy" decoding="async">`
+        : (tool.iconSvg || '');
+      return `
+        <div class="tool-item-cell">
+          <div class="tool-icon-media">${iconHtml}</div>
+          <span class="tool-label">${tool.name || ''}</span>
+        </div>`;
+    }).join('');
 }
 
 function renderServicesList() {
@@ -2366,13 +2385,13 @@ function renderServicesList() {
   const dict = siteTranslations[currentLang] || siteTranslations.FR;
   container.innerHTML = (siteData.services || []).map((srv, i) => `
     <div class="service-row-item">
-      <span class="service-num">${srv.num}</span>
+      <span class="service-num">${srv.num || ''}</span>
       <div class="service-body">
-        <h3>${isEn ? (srv.titleEn || srv.title) : srv.title}</h3>
-        <p>${isEn ? (srv.descEn || srv.desc) : srv.desc}</p>
+        <h3>${isEn ? (srv.titleEn || srv.title || '') : (srv.title || '')}</h3>
+        <p>${isEn ? (srv.descEn || srv.desc || '') : (srv.desc || '')}</p>
         <div class="service-deliverables">
           <dt>${dict.deliverables_label} :</dt>
-          <dd>${isEn ? (srv.deliverablesEn || srv.deliverables) : srv.deliverables}</dd>
+          <dd>${isEn ? (srv.deliverablesEn || srv.deliverables || '') : (srv.deliverables || '')}</dd>
         </div>
       </div>
       <div class="service-icon-box">${serviceIcons[i % serviceIcons.length]}</div>
@@ -2393,12 +2412,12 @@ function renderTeamMembers() {
   grid.innerHTML = (siteData.team || []).map(m => `
     <div class="team-card-member">
       <div class="team-portrait-box">
-        <img src="${m.photoUrl}" alt="${m.name}" loading="lazy" decoding="async">
+        <img src="${normalizeMediaUrl(m.photoUrl)}" alt="${m.name || ''}" loading="lazy" decoding="async">
       </div>
       <div class="team-details-box">
-        <h3 style="font-size:20px; font-weight:800;">${m.name}</h3>
-        <span class="mono" style="font-size:12px; color:var(--safety-orange); font-weight:700;">${isEn ? (m.roleEn || m.role) : m.role}</span>
-        <p style="font-size:13.5px; color:var(--text-muted); line-height:1.5; margin-top:8px;">${isEn ? (m.bioEn || m.bio) : m.bio}</p>
+        <h3 style="font-size:20px; font-weight:800;">${m.name || ''}</h3>
+        <span class="mono" style="font-size:12px; color:var(--safety-orange); font-weight:700;">${isEn ? (m.roleEn || m.role || '') : (m.role || '')}</span>
+        <p style="font-size:13.5px; color:var(--text-muted); line-height:1.5; margin-top:8px;">${isEn ? (m.bioEn || m.bio || '') : (m.bio || '')}</p>
       </div>
     </div>`).join('');
 }
@@ -2407,12 +2426,13 @@ function renderContactAccordion() {
   const row = document.getElementById('contactAccordionRow');
   if (!row) return;
   row.innerHTML = (siteData.contacts || []).map(c => {
-    const isExt = !c.url.startsWith('mailto:') && !c.url.startsWith('tel:');
+    const url = c.url || '#';
+    const isExt = !url.startsWith('mailto:') && !url.startsWith('tel:');
     return `
-      <a class="contact-col" href="${c.url}" ${isExt ? 'target="_blank" rel="noopener noreferrer"' : ''}>
-        <div class="contact-icon-circle">${c.type === 'phone' ? phoneSvgIcon : c.type}</div>
+      <a class="contact-col" href="${url}" ${isExt ? 'target="_blank" rel="noopener noreferrer"' : ''}>
+        <div class="contact-icon-circle">${c.type === 'phone' ? phoneSvgIcon : (c.type || '')}</div>
         <div class="contact-col-meta">
-          <strong class="${c.id === 'email' ? 'contact-email-txt' : ''}">${c.label}</strong>
+          <strong class="${c.id === 'email' ? 'contact-email-txt' : ''}">${c.label || ''}</strong>
         </div>
         <span class="contact-arrow-indicator">↗</span>
       </a>`;
@@ -2433,7 +2453,7 @@ function renderArchiveFilters() {
   if (!bar) return;
   bar.innerHTML = (projectsData.categories || []).map(cat => `
     <button type="button" class="filter-btn-pill ${activeCategoryFilter === cat.id ? 'is-active' : ''}" onclick="setArchiveFilter('${cat.id}')">
-      ${currentLang === 'EN' ? cat.labelEn : cat.id}
+      ${currentLang === 'EN' ? (cat.labelEn || cat.id) : cat.id}
     </button>`).join('');
 }
 
@@ -2465,12 +2485,12 @@ function renderArticlesIndex() {
   grid.innerHTML = (personalData.articles || []).map(a => `
     <article class="article-thumb-card" onclick="openSingleArticle('${a.id}')">
       <div class="article-thumb-media">
-        <img src="${a.coverUrl}" alt="${isEn ? (a.titleEn || a.title) : a.title}" loading="lazy" decoding="async">
+        <img src="${normalizeMediaUrl(a.coverUrl)}" alt="${isEn ? (a.titleEn || a.title || '') : (a.title || '')}" loading="lazy" decoding="async">
       </div>
       <div class="article-thumb-meta">
-        <span class="article-thumb-tagline">${isEn ? (a.tagEn || a.tag) : a.tag}</span>
-        <h3 class="article-thumb-title">${isEn ? (a.titleEn || a.title) : a.title}</h3>
-        <span class="article-thumb-date">${isEn ? (a.dateEn || a.date) : a.date}</span>
+        <span class="article-thumb-tagline">${isEn ? (a.tagEn || a.tag || '') : (a.tag || '')}</span>
+        <h3 class="article-thumb-title">${isEn ? (a.titleEn || a.title || '') : (a.title || '')}</h3>
+        <span class="article-thumb-date">${isEn ? (a.dateEn || a.date || '') : (a.date || '')}</span>
       </div>
     </article>`).join('');
 }
@@ -2487,14 +2507,14 @@ function renderSingleArticle(articleId) {
   const a = (personalData.articles || []).find(x => x.id === articleId);
   if (!a) return;
   const isEn = currentLang === 'EN';
-  document.getElementById('singleArticleAsideImg').src = a.coverUrl;
-  document.getElementById('singleArticleCaption').textContent = isEn ? (a.captionEn || a.caption) : a.caption;
-  document.getElementById('singleArticleTag').textContent = isEn ? (a.tagEn || a.tag) : a.tag;
-  document.getElementById('singleArticleHeadline').textContent = isEn ? (a.titleEn || a.title) : a.title;
-  document.getElementById('singleArticleDate').textContent = isEn ? (a.dateEn || a.date) : a.date;
+  document.getElementById('singleArticleAsideImg').src = normalizeMediaUrl(a.coverUrl);
+  document.getElementById('singleArticleCaption').textContent = isEn ? (a.captionEn || a.caption || '') : (a.caption || '');
+  document.getElementById('singleArticleTag').textContent = isEn ? (a.tagEn || a.tag || '') : (a.tag || '');
+  document.getElementById('singleArticleHeadline').textContent = isEn ? (a.titleEn || a.title || '') : (a.title || '');
+  document.getElementById('singleArticleDate').textContent = isEn ? (a.dateEn || a.date || '') : (a.date || '');
   document.getElementById('singleArticleAuthor').textContent = (isEn ? 'By ' : 'Par ') + (a.author || 'Islam Bouhassoun');
-  document.getElementById('singleArticleReadTime').textContent = isEn ? (a.readTimeEn || a.readTime) : a.readTime;
-  document.getElementById('singleArticleLead').textContent = isEn ? (a.leadEn || a.lead) : a.lead;
+  document.getElementById('singleArticleReadTime').textContent = isEn ? (a.readTimeEn || a.readTime || '') : (a.readTime || '');
+  document.getElementById('singleArticleLead').textContent = isEn ? (a.leadEn || a.lead || '') : (a.lead || '');
   const paras = isEn ? (a.paragraphsEn || a.paragraphs) : a.paragraphs;
   document.getElementById('singleArticleBody').innerHTML = (paras || []).map(p => `<p>${p}</p>`).join('');
 }
@@ -2510,24 +2530,24 @@ function renderArtworksGallery() {
   const grid = document.getElementById('artworksGalleryGrid');
   const isEn = currentLang === 'EN';
   grid.innerHTML = (personalData.artworks || []).map((art, idx) => {
-    const title = isEn ? (art.titleEn || art.title) : art.title;
-    const medium = isEn ? (art.mediumEn || art.medium) : art.medium;
+    const title = isEn ? (art.titleEn || art.title || '') : (art.title || '');
+    const medium = isEn ? (art.mediumEn || art.medium || '') : (art.medium || '');
     return `
       <article class="artwork-card" onclick="openArtworkLightbox(${idx})">
         <div class="artwork-frame-mat">
           <div class="artwork-sheet-inner">
-            <img src="${art.url}" alt="${title}" loading="lazy" decoding="async">
+            <img src="${normalizeMediaUrl(art.url)}" alt="${title}" loading="lazy" decoding="async">
           </div>
           <div class="artwork-hover-overlay">
             <div class="artwork-overlay-title">${title}</div>
             <div class="artwork-overlay-meta">
-              <span>${art.year}</span><span>·</span><span>${art.dimensions || medium}</span>
+              <span>${art.year || ''}</span><span>·</span><span>${art.dimensions || medium}</span>
             </div>
           </div>
         </div>
         <div class="artwork-caption-bottom">
           <h3 class="artwork-caption-title">${title}</h3>
-          <div class="artwork-caption-meta">${art.year} · ${medium}${art.dimensions ? ' · ' + art.dimensions : ''}</div>
+          <div class="artwork-caption-meta">${art.year || ''} · ${medium}${art.dimensions ? ' · ' + art.dimensions : ''}</div>
         </div>
       </article>`;
   }).join('');
@@ -2537,9 +2557,9 @@ function openArtworkLightbox(idx) {
   const art = (personalData.artworks || [])[idx];
   if (!art) return;
   const isEn = currentLang === 'EN';
-  document.getElementById('lightboxArtworkImg').src = art.url;
-  document.getElementById('lightboxArtworkTitle').textContent = isEn ? (art.titleEn || art.title) : art.title;
-  document.getElementById('lightboxArtworkMeta').textContent = `${art.year} · ${isEn ? (art.mediumEn || art.medium) : art.medium}${art.dimensions ? ' · ' + art.dimensions : ''}`;
+  document.getElementById('lightboxArtworkImg').src = normalizeMediaUrl(art.url);
+  document.getElementById('lightboxArtworkTitle').textContent = isEn ? (art.titleEn || art.title || '') : (art.title || '');
+  document.getElementById('lightboxArtworkMeta').textContent = `${art.year || ''} · ${isEn ? (art.mediumEn || art.medium || '') : (art.medium || '')}${art.dimensions ? ' · ' + art.dimensions : ''}`;
   document.getElementById('artworkLightboxModal').classList.add('is-open');
 }
 
@@ -2561,17 +2581,17 @@ function renderReadingsGrid() {
   grid.innerHTML = (personalData.readings || []).map(item => `
     <div class="creative-card-item">
       <div class="creative-media-box">
-        <img src="${item.url}" alt="${isEn ? (item.titleEn || item.title) : item.title}" loading="lazy" decoding="async">
+        <img src="${normalizeMediaUrl(item.url)}" alt="${isEn ? (item.titleEn || item.title || '') : (item.title || '')}" loading="lazy" decoding="async">
       </div>
       <div class="creative-info-box">
-        <h3 style="font-size:18px; font-weight:800;">${isEn ? (item.titleEn || item.title) : item.title}</h3>
-        <span class="mono" style="font-size:11px; color:var(--safety-orange); font-weight:700;">${isEn ? (item.mediumEn || item.medium) : item.medium}</span>
-        <span class="mono" style="font-size:11px; color:var(--text-muted);">${item.year}</span>
+        <h3 style="font-size:18px; font-weight:800;">${isEn ? (item.titleEn || item.title || '') : (item.title || '')}</h3>
+        <span class="mono" style="font-size:11px; color:var(--safety-orange); font-weight:700;">${isEn ? (item.mediumEn || item.medium || '') : (item.medium || '')}</span>
+        <span class="mono" style="font-size:11px; color:var(--text-muted);">${item.year || ''}</span>
       </div>
     </div>`).join('');
 }
 
-// ==================== NETLIFY FORMS SUBMISSION ====================
+// ==================== FORM SUBMISSION ====================
 async function handleNetlifyFormSubmit(e) {
   e.preventDefault();
   const isEn = currentLang === 'EN';
@@ -2589,19 +2609,18 @@ async function handleNetlifyFormSubmit(e) {
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
       body: new URLSearchParams(formData).toString()
     });
-    if (!res.ok) throw new Error('Netlify form endpoint unavailable');
+    if (!res.ok) throw new Error('Form endpoint unavailable');
     note.textContent = isEn
       ? '✓ Message sent successfully! I will get back to you within 24–48h.'
       : '✓ Message envoyé avec succès ! Je vous répondrai sous 24 à 48h.';
     note.style.color = 'var(--safety-orange)';
     form.reset();
   } catch (err) {
-    // Graceful mailto fallback if tested outside Netlify (e.g. local file or Preview)
     const subject = encodeURIComponent(`Demande de projet: ${formData.get('project_type') || 'Architecture'} — ${formData.get('name')}`);
     const body = encodeURIComponent(`Nom: ${formData.get('name')}\nEmail: ${formData.get('email')}\nService: ${formData.get('service')}\n\n${formData.get('message')}`);
     note.textContent = isEn
-      ? '✓ Ready! (Netlify Forms activates automatically once deployed on Netlify.)'
-      : '✓ Prêt ! (Netlify Forms s’activera automatiquement une fois en ligne sur Netlify.)';
+      ? '✓ Opening your email client to send the message...'
+      : '✓ Ouverture de votre messagerie pour envoyer le message...';
     note.style.color = 'var(--safety-orange)';
     window.location.href = `mailto:islam.bouhassoun.1999@gmail.com?subject=${subject}&body=${body}`;
   } finally {
