@@ -27,26 +27,100 @@
       "coverUrl": "assets/images/POV3 final-01-01.webp"
     },
     {
-      "id": "souppes",
+      "id": "Gare de souppes",
       "number": "02",
       "categoryLabel": "INFRASTRUCTURE",
       "title": "Gare de Souppes–Château-Landon",
       "place": "AREP · 2024–2025",
       "role": "Architecte assistant / Modeleur",
+      "phases": "PRO DCE ",
+      "coverUrl": "assets/images/PERSPECTIVE gris.png",
       "slides": [
         {
-          "type": "standard"
+          "type": "standard",
+          "url": "assets/images/IMG_1244.JPG"
+        },
+        {
+          "type": "standard",
+          "url": "assets/images/AREP_SPP_OST_TRA_EXI_BV_PLN_N00-DEMOL A3 100_page-0001.jpg"
+        },
+        {
+          "type": "standard",
+          "url": "assets/images/AREP_SPP_OST_TRA_PRJ_BV_PLN_N00-PRJ_100e annotation_page-0001.jpg"
+        },
+        {
+          "type": "standard",
+          "url": "assets/images/AREP_SPP_OST_TRA_EXI_FAC_SUD EST-PIGNON-DEMOL A3 100_page-0001.jpg"
+        },
+        {
+          "type": "standard",
+          "url": "assets/images/AREP_SPP_OST_TRA_EXI_FAC_SUD EST-PIGNON-PRJ A3 100_page-0001.jpg"
+        },
+        {
+          "type": "standard",
+          "url": "assets/images/_AREP_SPP_OST_TRA_PRJ_DET RAMPE-CP LG A3 50_page-0001.jpg"
+        },
+        {
+          "type": "standard",
+          "url": "assets/images/_AREP_SPP_OST_TRA_PRJ_DET RAMPE-PLN GEN A3 50_page-0001.jpg"
+        },
+        {
+          "type": "standard",
+          "url": "assets/images/AREP_SPP_OST_TRA_EXI_FAC_SUD EST-PIGNON-DETAIL 25 E_page-0001.jpg"
+        },
+        {
+          "type": "standard",
+          "afterUrl": "assets/images/PERSPECTIVE gris.png"
         }
       ]
     },
     {
-      "id": "porta",
+      "id": "L’auberge de jeunesse de Dinan ",
       "number": "03",
       "categoryLabel": "ACADÉMIQUE",
       "title": "Porta, Ponte, Pomarium",
-      "place": "Rennes · 2022",
+      "place": "Dinan · 2022",
       "role": "Concepteur",
-      "coverUrl": "assets/images/Projet.jpg"
+      "coverUrl": "assets/images/Projet.jpg",
+      "slides": [
+        {
+          "type": "standard",
+          "url": "assets/images/Existant-1.jpg"
+        },
+        {
+          "type": "standard",
+          "url": "assets/images/1_plan_R-1.jpg"
+        },
+        {
+          "type": "standard",
+          "url": "assets/images/2_plan_RDC.jpg"
+        },
+        {
+          "type": "standard",
+          "url": "assets/images/3_plan_R+1.jpg"
+        },
+        {
+          "type": "standard",
+          "url": "assets/images/4_plan_R+2.jpg"
+        },
+        {
+          "type": "standard",
+          "url": "assets/images/axono final noir et rouge final (1)_page-0001.jpg"
+        },
+        {
+          "type": "standard",
+          "url": "assets/images/DETAIL COURSIVE - 20eme_page-0001.jpg"
+        },
+        {
+          "type": "standard",
+          "url": "assets/images/axo det_page-0001.jpg"
+        },
+        {
+          "type": "compare",
+          "beforeUrl": "assets/images/Existant-2.jpg",
+          "afterUrl": "assets/images/Projet-1.jpg"
+        }
+      ]
     }
   ]
 }
