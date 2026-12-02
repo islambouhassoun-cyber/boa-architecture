@@ -189,8 +189,8 @@
         },
         {
           "type": "standard",
-          "beforeUrl": "assets/images/avant-1.png",
-          "afterUrl": "assets/images/apres-1.png"
+          "beforeUrl": "assets/images/avant.png",
+          "afterUrl": "assets/images/apres.png"
         },
         {
           "type": "standard",
