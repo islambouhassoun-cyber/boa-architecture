@@ -1,76 +1,9 @@
 {
-  "articles": [
-    {
-      "id": "artc-1",
-      "tag": "ESSAI ARCHITECTURAL",
-      "title": "L'art du 'As Found' : Sublimer la matière existante sans la dénaturer",
-      "date": "14 Octobre 2025",
-      "author": "Islam Bouhassoun",
-      "readTime": "5 min de lecture",
-      "caption": "Étude structurelle in situ — Relevé de béton brut et armature apparente.",
-      "lead": "Entre démolition aveugle et conservation muséale figée, la réhabilitation contemporaine exige un regard aiguisé sur le potentiel tectonique du bâti hérité.",
-      "paragraphs": [
-        "Dans l'exercice contemporain de l'architecture, la réhabilitation n'est plus une contrainte subie mais le terrain privilégié de la création. Le concept de 'As Found' — forgé par Alison et Peter Smithson dans l'Angleterre d'après-guerre — nous invite à regarder ce qui est déjà là, non pas comme un défaut à effacer, mais comme le point de départ d'une poétique constructive.",
-        "Travailler avec l'existant suppose une écoute matérielle rigoureuse : diagnostiquer la capacité portante des refends en béton, comprendre le grain de la pierre locale, mesurer l'inertie thermique naturelle d'une maçonnerie séculaire. Chaque marque du temps devient un repère spatial.",
-        "Cette attitude résonne directement avec l'impératif écologique du réemploi : ne pas détruire ce qui peut être transformé, économiser l'énergie grise, et tisser une continuité lisible entre la mémoire des lieux et les usages de demain."
-      ]
-    },
-    {
-      "id": "artc-2",
-      "tag": "LOGIQUE CONSTRUCTIVE",
-      "title": "De la maquette physique à la modélisation BIM : Dualité ou complémentarité ?",
-      "date": "28 Janvier 2026",
-      "author": "Islam Bouhassoun",
-      "readTime": "4 min de lecture",
-      "caption": "Moulage plâtre et étude d'ombres portées face à la maquette paramétrique.",
-      "lead": "Comment concilier le poids physique de la matière et la rigueur paramétrique de la maquette numérique dans le processus de conception.",
-      "paragraphs": [
-        "Cependant, le geste manuel — le tracé au feutre, le moulage plâtre, la découpe de carton bois — conserve une vertu irremplaçable : celle de tester immédiatement la lumière, l'échelle et la sensibilité tactile. L'un ne remplace pas l'autre, ils s'alimentent mutuellement à chaque étape du projet."
-      ]
-    }
-  ],
   "artworks": [
     {
       "id": "art-1",
-      "title": "Aquarium 3",
-      "year": "2016",
-      "medium": "Encre et pastel sur vélin",
-      "dimensions": "32 × 44 cm"
-    },
-    {
-      "id": "art-2",
-      "title": "At Alice's, Chicago",
-      "year": "2017",
-      "medium": "Crayon graphite et pigments",
-      "dimensions": "28 × 38 cm"
-    },
-    {
-      "id": "art-3",
-      "title": "At the entrance of ryokan",
-      "year": "2019",
-      "medium": "Feutre et tracé technique",
-      "dimensions": "30 × 42 cm"
-    },
-    {
-      "id": "art-4",
-      "title": "Automne",
-      "year": "2022",
-      "medium": "Gouache et collage minéral",
-      "dimensions": "35 × 35 cm"
-    },
-    {
-      "id": "art-5",
-      "title": "Autumn 1",
-      "year": "2015",
-      "medium": "Encre blanche sur fond noir",
-      "dimensions": "40 × 50 cm"
-    },
-    {
-      "id": "art-6",
-      "title": "Composition géométrique #06",
-      "year": "2024",
-      "medium": "Pastel à l'huile et filigranes",
-      "dimensions": "42 × 59.4 cm"
+      "title": "Coming soon",
+      "dimensions": " cm"
     }
   ],
   "readings": [
