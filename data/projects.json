@@ -188,7 +188,7 @@
           "url": "assets/images/Gemini_Generated_Image_r55dgyr55dgyr55d-1.png"
         },
         {
-          "type": "standard",
+          "type": "compare",
           "beforeUrl": "assets/images/avant.png",
           "afterUrl": "assets/images/apres.png"
         },
