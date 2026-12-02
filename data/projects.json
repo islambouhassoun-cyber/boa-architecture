@@ -148,15 +148,53 @@
           "url": "assets/images/PDV 1 V1.png"
         },
         {
-          "type": "standard",
-          "url": "assets/images/PDV 6 V1-1.png"
-        },
-        {
           "type": "standard"
         },
         {
           "type": "standard",
+          "url": "assets/images/PDV 7 v1.png"
+        },
+        {
+          "type": "standard",
           "url": "assets/images/larger image.png"
+        }
+      ]
+    },
+    {
+      "id": " RÉHABILITATION D’UNE TOUR À  MAUREPAS",
+      "number": "05",
+      "title": " RÉHABILITATION D’UNE TOUR À  MAUREPAS",
+      "place": "Rennes-2023",
+      "coverUrl": "assets/images/Gemini_Generated_Image_1fo8dl1fo8dl1fo8.png",
+      "slides": [
+        {
+          "type": "standard",
+          "url": "assets/images/Capture d'écran 2026-11-24 195247.png"
+        },
+        {
+          "type": "standard",
+          "url": "assets/images/PLAN DE MASSE propre_page-0001.jpg"
+        },
+        {
+          "type": "standard",
+          "url": "assets/images/RDC_page-0001.jpg"
+        },
+        {
+          "type": "standard",
+          "url": "assets/images/S Façade Sud_page-0001.jpg"
+        },
+        {
+          "type": "standard",
+          "url": "assets/images/Gemini_Generated_Image_r55dgyr55dgyr55d-1.png"
+        },
+        {
+          "type": "standard",
+          "beforeUrl": "assets/images/avant-1.png",
+          "afterUrl": "assets/images/apres-1.png"
+        },
+        {
+          "type": "standard",
+          "url": "assets/images/Gemini_Generated_Image_1fo8dl1fo8dl1fo8-1.png"
         }
       ]
     }
