@@ -1,128 +1,120 @@
 {
-"articles": [
-{
-"id": "artc-1",
-"tag": "ESSAI ARCHITECTURAL",
-"tagEn": "ARCHITECTURAL ESSAY",
-"title": "L'art du 'As Found' : Sublimer la matière existante sans la dénaturer",
-"titleEn": "The Art of 'As Found': Celebrating Existing Fabric Without Distortion",
-"date": "14 Octobre 2025",
-"dateEn": "October 14, 2025",
-"author": "Islam Bouhassoun",
-"readTime": "5 min de lecture",
-"readTimeEn": "5 min read",
-"caption": "Étude structurelle in situ — Relevé de béton brut et armature apparente.",
-"captionEn": "In-situ structural analysis — Raw concrete survey and exposed reinforcement.",
-"coverUrl": "https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=1400",
-"lead": "Entre démolition aveugle et conservation muséale figée, la réhabilitation contemporaine exige un regard aiguisé sur le potentiel tectonique du bâti hérité.",
-"leadEn": "Between wholesale demolition and rigid heritage conservation, contemporary adaptive reuse demands a discerning eye for the tectonic latent within inherited buildings.",
-"paragraphs": [
-"Dans l'exercice contemporain de l'architecture, la réhabilitation n'est plus une contrainte subie mais le terrain privilégié de la création. Le concept de 'As Found' — forgé par Alison et Peter Smithson dans l'Angleterre d'après-guerre — nous invite à regarder ce qui est déjà là, non pas comme un défaut à effacer, mais comme le point de départ d'une poétique constructive.",
-"Travailler avec l'existant suppose une écoute matérielle rigoureuse : diagnostiquer la capacité portante des refends en béton, comprendre le grain de la pierre locale, mesurer l'inertie thermique naturelle d'une maçonnerie séculaire. Chaque marque du temps devient un repère spatial.",
-"Cette attitude résonne directement avec l'impératif écologique du réemploi : ne pas détruire ce qui peut être transformé, économiser l'énergie grise, et tisser une continuité lisible entre la mémoire des lieux et les usages de demain."
-],
-"paragraphsEn": [
-"In contemporary architectural practice, adaptive reuse is no longer an imposed restriction, but the fertile ground for radical design. The 'As Found' ethos—championed by Alison and Peter Smithson in post-war Britain—invites us to look at what is already present not as a blemish to erase, but as the generative core of constructive poetics.",
-"Engaging with existing fabric necessitates rigorous material listening: evaluating the load-bearing integrity of concrete shear walls, deciphering the tooth of local stone, and harnessing the thermal inertia of century-old mass masonry. Every patina mark becomes a spatial compass.",
-"This discipline directly answers the imperative of circular construction: never demolish what can be reinvented, safeguard embodied carbon, and weave an authentic continuum between collective memory and contemporary habitation."
-]
-},
-{
-"id": "artc-2",
-"tag": "LOGIQUE CONSTRUCTIVE",
-"tagEn": "TECTONIC LOGIC",
-"title": "De la maquette physique à la modélisation BIM : Dualité ou complémentarité ?",
-"titleEn": "From Physical Casts to BIM Models: Duality or Symbiosis?",
-"date": "28 Janvier 2026",
-"dateEn": "January 28, 2026",
-"author": "Islam Bouhassoun",
-"readTime": "4 min de lecture",
-"readTimeEn": "4 min read",
-"caption": "Moulage plâtre et étude d'ombres portées face à la maquette paramétrique.",
-"captionEn": "Plaster cast study and shadow casting alongside parametric BIM coordination.",
-"coverUrl": "https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=1400",
-"lead": "Comment concilier le poids physique de la matière et la rigueur paramétrique de la maquette numérique dans le processus de conception.",
-"leadEn": "Reconciling tactile material gravity with the parametric precision of digital coordination within modern design workflows.",
-"paragraphs": [
-"La modélisation numérique sous Revit ou Archicad permet une maîtrise absolue de la géométrie, de la gestion des conflits techniques et de la quantification des matériaux. Elle assure la clarté indispensable à la phase DCE.",
-"Cependant, le geste manuel — le tracé au feutre, le moulage plâtre, la découpe de carton bois — conserve une vertu irremplaçable : celle de tester immédiatement la lumière, l'échelle et la sensibilité tactile. L'un ne remplace pas l'autre, ils s'alimentent mutuellement à chaque étape du projet."
-],
-"paragraphsEn": [
-"BIM environments such as Revit or Archicad provide absolute mastery over tolerances, MEP clash detection, and quantity takeoffs indispensable for successful tender documentation.",
-"Yet physical handcraft—ink linework, plaster casts, card relief models—retains an irreplaceable virtue: directly feeling scale, shadow, and tactile resonance. They do not compete; they enrich each other in a continuous dialogue."
-]
-}
-],
-"artworks": [
-{
-"id": "art-1",
-"title": "Aquarium 3",
-"titleEn": "Aquarium 3",
-"year": "2016",
-"medium": "Encre et pastel sur vélin",
-"mediumEn": "Ink and pastel on wove paper",
-"dimensions": "32 × 44 cm",
-"url": "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?q=80&w=1200"
-},
-{
-"id": "art-2",
-"title": "At Alice's, Chicago",
-"titleEn": "At Alice's, Chicago",
-"year": "2017",
-"medium": "Crayon graphite et pigments",
-"mediumEn": "Graphite pencil and dry pigments",
-"dimensions": "28 × 38 cm",
-"url": "https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=1200"
-},
-{
-"id": "art-3",
-"title": "At the entrance of ryokan",
-"titleEn": "At the entrance of ryokan",
-"year": "2019",
-"medium": "Feutre et tracé technique",
-"mediumEn": "Fine liner and drafting markers",
-"dimensions": "30 × 42 cm",
-"url": "https://images.unsplash.com/photo-1541888946425-d0fbb1861593?q=80&w=1200"
-},
-{
-"id": "art-4",
-"title": "Automne",
-"titleEn": "Autumn",
-"year": "2022",
-"medium": "Gouache et collage minéral",
-"mediumEn": "Gouache and mineral paper collage",
-"dimensions": "35 × 35 cm",
-"url": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1200"
-},
-{
-"id": "art-5",
-"title": "Autumn 1",
-"titleEn": "Autumn 1",
-"year": "2015",
-"medium": "Encre blanche sur fond noir",
-"mediumEn": "White ink on black cardstock",
-"dimensions": "40 × 50 cm",
-"url": "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200"
-},
-{
-"id": "art-6",
-"title": "Composition géométrique #06",
-"titleEn": "Geometric Composition #06",
-"year": "2024",
-"medium": "Pastel à l'huile et filigranes",
-"mediumEn": "Oil pastel and blueprint tracing",
-"dimensions": "42 × 59.4 cm",
-"url": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1200"
-}
-],
-"readings": [
-{
-"title": "As Found: Experiments in Architecture",
-"titleEn": "As Found: Experiments in Architecture",
-"medium": "Lecture critique & Fiche",
-"mediumEn": "Critical architectural review & reading notes",
-"year": "2024",
-"url": "https://images.unsplash.com/photo-1512820790803-83ca734da794?q=80&w=1200"
-}
-]
+  "articles": [
+    {
+      "id": "artc-1",
+      "tag": "ESSAI ARCHITECTURAL",
+      "title": "L'art du 'As Found' : Sublimer la matière existante sans la dénaturer",
+      "date": "14 Octobre 2025",
+      "author": "Islam Bouhassoun",
+      "readTime": "5 min de lecture",
+      "caption": "Étude structurelle in situ — Relevé de béton brut et armature apparente.",
+      "lead": "Entre démolition aveugle et conservation muséale figée, la réhabilitation contemporaine exige un regard aiguisé sur le potentiel tectonique du bâti hérité.",
+      "paragraphs": [
+        "Dans l'exercice contemporain de l'architecture, la réhabilitation n'est plus une contrainte subie mais le terrain privilégié de la création. Le concept de 'As Found' — forgé par Alison et Peter Smithson dans l'Angleterre d'après-guerre — nous invite à regarder ce qui est déjà là, non pas comme un défaut à effacer, mais comme le point de départ d'une poétique constructive.",
+        "Travailler avec l'existant suppose une écoute matérielle rigoureuse : diagnostiquer la capacité portante des refends en béton, comprendre le grain de la pierre locale, mesurer l'inertie thermique naturelle d'une maçonnerie séculaire. Chaque marque du temps devient un repère spatial.",
+        "Cette attitude résonne directement avec l'impératif écologique du réemploi : ne pas détruire ce qui peut être transformé, économiser l'énergie grise, et tisser une continuité lisible entre la mémoire des lieux et les usages de demain."
+      ]
+    },
+    {
+      "id": "artc-2",
+      "tag": "LOGIQUE CONSTRUCTIVE",
+      "title": "De la maquette physique à la modélisation BIM : Dualité ou complémentarité ?",
+      "date": "28 Janvier 2026",
+      "author": "Islam Bouhassoun",
+      "readTime": "4 min de lecture",
+      "caption": "Moulage plâtre et étude d'ombres portées face à la maquette paramétrique.",
+      "lead": "Comment concilier le poids physique de la matière et la rigueur paramétrique de la maquette numérique dans le processus de conception.",
+      "paragraphs": [
+        "Cependant, le geste manuel — le tracé au feutre, le moulage plâtre, la découpe de carton bois — conserve une vertu irremplaçable : celle de tester immédiatement la lumière, l'échelle et la sensibilité tactile. L'un ne remplace pas l'autre, ils s'alimentent mutuellement à chaque étape du projet."
+      ]
+    }
+  ],
+  "artworks": [
+    {
+      "id": "art-1",
+      "title": "Aquarium 3",
+      "year": "2016",
+      "medium": "Encre et pastel sur vélin",
+      "dimensions": "32 × 44 cm"
+    },
+    {
+      "id": "art-2",
+      "title": "At Alice's, Chicago",
+      "year": "2017",
+      "medium": "Crayon graphite et pigments",
+      "dimensions": "28 × 38 cm"
+    },
+    {
+      "id": "art-3",
+      "title": "At the entrance of ryokan",
+      "year": "2019",
+      "medium": "Feutre et tracé technique",
+      "dimensions": "30 × 42 cm"
+    },
+    {
+      "id": "art-4",
+      "title": "Automne",
+      "year": "2022",
+      "medium": "Gouache et collage minéral",
+      "dimensions": "35 × 35 cm"
+    },
+    {
+      "id": "art-5",
+      "title": "Autumn 1",
+      "year": "2015",
+      "medium": "Encre blanche sur fond noir",
+      "dimensions": "40 × 50 cm"
+    },
+    {
+      "id": "art-6",
+      "title": "Composition géométrique #06",
+      "year": "2024",
+      "medium": "Pastel à l'huile et filigranes",
+      "dimensions": "42 × 59.4 cm"
+    }
+  ],
+  "readings": [
+    {
+      "title": "Modern architecture a critical history",
+      "medium": "Kenneth Frampton",
+      "year": "1980",
+      "url": "assets/images/15157210-L.jpg"
+    },
+    {
+      "title": "The Anti-Aesthetic: Essays on Postmodern Culture",
+      "medium": "Bay Press / Hal Foster ed",
+      "year": "1999",
+      "url": "assets/images/images-1.jpg"
+    },
+    {
+      "title": "Architectural Regionalism Collected Writings on Place, Identity, Modernity and Tradition",
+      "medium": "Vincent B. Canizaro",
+      "year": "2007",
+      "url": "assets/images/71nWLARDqjL._AC_UF894,1000_QL80_.jpg"
+    },
+    {
+      "title": "Mimar 36: Architecture in Development",
+      "medium": "Khan, Hasan-Uddin, editor",
+      "year": "1990",
+      "url": "assets/images/default.jpg"
+    },
+    {
+      "title": "Mimar 9: Architecture in Development",
+      "medium": "Khan, Hasan-Uddin, editor",
+      "year": "1983",
+      "url": "assets/images/default (1).jpg"
+    },
+    {
+      "title": "Architecture and Community",
+      "medium": "Holod, Renata and Darl Rastorfer, editors",
+      "year": "1983",
+      "url": "assets/images/default (2).jpg"
+    },
+    {
+      "title": "Histoire et vérité",
+      "medium": "par Paul Ricœur et Editions De Seuil",
+      "year": "1955",
+      "url": "assets/images/2132592-L.jpg"
+    }
+  ]
 }
