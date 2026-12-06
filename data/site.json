@@ -1,5 +1,6 @@
 {
   "accentColor": "#ff4d00",
+  "formAccessKey": "ecb0d487-f044-414e-9af1-51287992f6e3",
   "heroSlides": [
     "assets/images/POVtree final-01-01.webp",
     "assets/images/Gemini_Generated_Image_4j18fe4j18fe4j18.png",
@@ -86,8 +87,8 @@
     {
       "id": "email",
       "type": "@",
-      "label": "islam.bouhassoun.1999@gmail.com",
-      "url": "mailto:islam.bouhassoun.1999@gmail.com"
+      "label": "birdonarch@gmail.com",
+      "url": "mailto:birdonarch@gmail.com"
     },
     {
       "id": "phone",
