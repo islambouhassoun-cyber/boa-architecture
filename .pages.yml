@@ -252,6 +252,9 @@ content:
       - name: accentColor
         label: "Couleur d'accent (ex. #ff4d00)"
         type: string
+      - name: formAccessKey
+        label: "Clé Web3Forms (Formulaire de contact — recevoir les e-mails)"
+        type: string
       - name: heroSlides
         label: "Images du diaporama d'accueil"
         type: image
