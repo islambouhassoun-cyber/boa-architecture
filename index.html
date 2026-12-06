@@ -673,6 +673,7 @@ textarea.table-input { resize: none; line-height: 1.5; }
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 16px;
   padding: 16px 20px;
   background: var(--surface);
   border-top: 1px solid var(--border);
@@ -685,6 +686,7 @@ textarea.table-input { resize: none; line-height: 1.5; }
   font-family: 'Geist Mono', monospace;
   font-size: 12px;
   font-weight: 700;
+  flex-shrink: 0;
   transition: opacity 0.15s ease;
 }
 .btn-submit-orange:hover { opacity: 0.9; }
@@ -1361,11 +1363,8 @@ section.contact-accordion-sec {
         <p id="descFormIntro" style="color:var(--text-muted);">Décrivez brièvement le contexte, le service recherché et votre calendrier.</p>
       </div>
 
-      <form class="enquiry-table" id="enquiryForm" name="project-enquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field" onsubmit="handleNetlifyFormSubmit(event)">
-        <input type="hidden" name="form-name" value="project-enquiry">
-        <p hidden>
-          <label>Ne pas remplir : <input name="bot-field"></label>
-        </p>
+      <form class="enquiry-table" id="enquiryForm" name="project-enquiry" method="POST" onsubmit="handleProjectFormSubmit(event)">
+        <input type="checkbox" name="botcheck" style="display:none;" tabindex="-1" autocomplete="off">
 
         <div class="table-row-2">
           <div class="table-cell">
@@ -1836,6 +1835,7 @@ const DEFAULT_PROJECTS_DATA = {
 
 const DEFAULT_SITE_DATA = {
   accentColor: "#ff4d00",
+  formAccessKey: "",
   heroSlides: [
     "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=2200",
     "https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=2200",
@@ -1991,6 +1991,22 @@ function normalizeMediaUrl(url) {
   if (/^(https?:|data:|mailto:|tel:|blob:)/i.test(trimmed)) return trimmed;
   const clean = trimmed.replace(/^\/+/, '');
   try { return encodeURI(decodeURI(clean)); } catch (e) { return encodeURI(clean); }
+}
+
+function getContactEmail() {
+  const list = siteData.contacts || [];
+  const entry = list.find(c =>
+    (c.id || '').toLowerCase() === 'email' ||
+    c.type === '@' ||
+    (c.url || '').toLowerCase().startsWith('mailto:') ||
+    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((c.label || '').trim())
+  );
+  if (!entry) return '';
+  const label = (entry.label || '').trim();
+  if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(label)) return label;
+  const rawUrl = (entry.url || '').trim().replace(/^mailto:/i, '').split('?')[0].trim();
+  if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(rawUrl)) return rawUrl;
+  return '';
 }
 
 function getToolFallbackSvg(name) {
@@ -2327,7 +2343,8 @@ function renderProjectSlidesDeck(p) {
 
   deck.innerHTML = (p.slides || []).filter(Boolean).map((slide, idx) => {
     const title = isEn ? (slide.titleEn || slide.title || '') : (slide.title || '');
-    if (slide.type === 'compare') {
+    const isCompare = slide.type === 'compare' || (slide.beforeUrl && slide.afterUrl && !slide.url);
+    if (isCompare) {
       const beforeSrc = normalizeMediaUrl(slide.beforeUrl);
       const afterSrc = normalizeMediaUrl(slide.afterUrl);
       return `
@@ -2373,7 +2390,8 @@ function renderProjectSlidesDeck(p) {
 
 function initInProjectSliders(p) {
   (p.slides || []).filter(Boolean).forEach((slide, idx) => {
-    if (slide.type !== 'compare') return;
+    const isCompare = slide.type === 'compare' || (slide.beforeUrl && slide.afterUrl && !slide.url);
+    if (!isCompare) return;
     const wrap = document.getElementById('inproj-compare-' + idx);
     const clip = document.getElementById('inproj-clip-' + idx);
     const handle = document.getElementById('inproj-handle-' + idx);
@@ -2537,7 +2555,10 @@ function renderContactAccordion() {
   const row = document.getElementById('contactAccordionRow');
   if (!row) return;
   row.innerHTML = (siteData.contacts || []).map(c => {
-    const url = c.url || '#';
+    let url = (c.url || '#').trim();
+    if (((c.id || '').toLowerCase() === 'email' || c.type === '@') && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((c.label || '').trim())) {
+      url = 'mailto:' + c.label.trim();
+    }
     const isExt = !url.startsWith('mailto:') && !url.startsWith('tel:');
     return `
       <a class="contact-col" href="${url}" ${isExt ? 'target="_blank" rel="noopener noreferrer"' : ''}>
@@ -2704,8 +2725,8 @@ function renderReadingsGrid() {
     </div>`).join('');
 }
 
-// ==================== FORM SUBMISSION ====================
-async function handleNetlifyFormSubmit(e) {
+// ==================== DIRECT EMAIL SUBMISSION (NO MAILTO POPUP) ====================
+async function handleProjectFormSubmit(e) {
   e.preventDefault();
   const isEn = currentLang === 'EN';
   const form = e.target;
@@ -2713,31 +2734,78 @@ async function handleNetlifyFormSubmit(e) {
   const note = document.getElementById('formFeedbackNote');
   const formData = new FormData(form);
 
+  if (formData.get('botcheck')) return;
+
+  const accessKey = (siteData.formAccessKey || '').trim();
+  const targetEmail = getContactEmail();
+  const name = (formData.get('name') || '').trim();
+  const email = (formData.get('email') || '').trim();
+  const projectType = (formData.get('project_type') || 'Architecture').trim();
+  const service = (formData.get('service') || '').trim();
+  const message = (formData.get('message') || '').trim();
+
   btn.textContent = isEn ? 'SENDING...' : 'ENVOI EN COURS...';
   btn.disabled = true;
 
   try {
-    const res = await fetch('/', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: new URLSearchParams(formData).toString()
-    });
-    if (!res.ok) throw new Error('Form endpoint unavailable');
+    if (accessKey) {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          access_key: accessKey,
+          subject: `Demande de projet (${projectType}) — ${name}`,
+          from_name: textsData.heroTitle || 'BOA ARCHITECTURE',
+          name,
+          email,
+          project_type: projectType,
+          service,
+          message
+        })
+      });
+      const result = await res.json();
+      if (!res.ok || !result.success) throw new Error(result.message || 'Web3Forms error');
+    } else {
+      if (!targetEmail) throw new Error('No recipient email configured');
+      const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(targetEmail)}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          _subject: `Demande de projet (${projectType}) — ${name}`,
+          _replyto: email,
+          _captcha: 'false',
+          Nom: name,
+          Email: email,
+          'Type de projet': projectType,
+          'Service recherché': service,
+          Message: message
+        })
+      });
+      const result = await res.json();
+      const ok = res.ok && (result.success === true || result.success === 'true');
+      if (!ok) {
+        const msg = String(result.message || '').toLowerCase();
+        if (msg.includes('activat') || msg.includes('confirm')) {
+          note.textContent = isEn
+            ? `✓ Almost done: open ${targetEmail} and click the one-time FormSubmit activation link, then send again.`
+            : `✓ Dernière étape : ouvrez ${targetEmail}, cliquez sur le lien d'activation unique FormSubmit, puis renvoyez le test.`;
+          note.style.color = 'var(--safety-orange)';
+          return;
+        }
+        throw new Error(result.message || 'FormSubmit error');
+      }
+    }
+
     note.textContent = isEn
       ? '✓ Message sent successfully! I will get back to you within 24–48h.'
       : '✓ Message envoyé avec succès ! Je vous répondrai sous 24 à 48h.';
     note.style.color = 'var(--safety-orange)';
     form.reset();
   } catch (err) {
-    const emailEntry = (siteData.contacts || []).find(c => c.id === 'email' || (c.url || '').startsWith('mailto:'));
-    const targetEmail = emailEntry ? (emailEntry.url || '').replace(/^mailto:/i, '') : 'islam.bouhassoun.1999@gmail.com';
-    const subject = encodeURIComponent(`Demande de projet: ${formData.get('project_type') || 'Architecture'} — ${formData.get('name')}`);
-    const body = encodeURIComponent(`Nom: ${formData.get('name')}\nEmail: ${formData.get('email')}\nService: ${formData.get('service')}\n\n${formData.get('message')}`);
     note.textContent = isEn
-      ? '✓ Opening your email client to send the message...'
-      : '✓ Ouverture de votre messagerie pour envoyer le message...';
-    note.style.color = 'var(--safety-orange)';
-    window.location.href = `mailto:${targetEmail}?subject=${subject}&body=${body}`;
+      ? '✕ Could not send right now. Please try again in a moment.'
+      : '✕ Envoi impossible pour le moment. Réessayez dans un instant.';
+    note.style.color = '#e11d48';
   } finally {
     btn.textContent = isEn ? 'SEND MESSAGE ↗' : 'ENVOYER LE MESSAGE ↗';
     btn.disabled = false;
