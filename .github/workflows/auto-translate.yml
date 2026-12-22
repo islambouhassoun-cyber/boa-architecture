@@ -1,0 +1,248 @@
+name: Auto-Translate (Gemini AI)
+
+on:
+  workflow_dispatch:
+    inputs:
+      payload:
+        description: Pages CMS context as JSON
+        required: false
+        type: string
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: auto-translate
+  cancel-in-progress: false
+
+jobs:
+  translate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Translate new/updated French content to English
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: gemini-3.5-flash-lite
+        run: |
+          cat << 'SCRIPT_EOF' > /tmp/translate.mjs
+          import fs from 'node:fs';
+          import path from 'node:path';
+
+          const API_KEY = (process.env.GEMINI_API_KEY || '').trim();
+          if (!API_KEY) {
+            console.error('ERROR: GEMINI_API_KEY secret is missing. Add it in Settings -> Secrets and variables -> Actions.');
+            process.exit(1);
+          }
+
+          const MODELS = [...new Set([process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite', 'gemini-3.8-flash'])];
+          const OUT_FILE = 'data/translations.en.json';
+          const CHUNK_SIZE = 25;
+
+          const readJson = (file) => {
+            if (!fs.existsSync(file)) return null;
+            return JSON.parse(fs.readFileSync(file, 'utf8'));
+          };
+
+          const collected = new Set();
+          const add = (val) => {
+            if (typeof val !== 'string') return;
+            const s = val.trim();
+            if (!s) return;
+            // Skip pure numbers, symbols, URLs, emails
+            if (!/[A-Za-zÀ-ÖØ-öø-ÿ]/.test(s)) return;
+            if (/^(https?:\/\/|mailto:|tel:|assets\/)/i.test(s)) return;
+            collected.add(s);
+          };
+
+          // 1. data/texts.json
+          const texts = readJson('data/texts.json');
+          if (texts) {
+            for (const key of [
+              'pageTitle', 'heroTitle', 'heroKicker', 'heroManifesto', 'heroAvailability',
+              'heroBtn1', 'heroBtn2', 'presentationKicker', 'presentationBody', 'teamBtnLabel',
+              'projectsTitle', 'compareKicker', 'allProjectsBanner', 'servicesTitle',
+              'servicesDesc', 'formTitle', 'formDesc', 'formNotice', 'contactSubhead'
+            ]) add(texts[key]);
+          }
+
+          // 2. data/projects.json
+          const projects = readJson('data/projects.json');
+          if (projects) {
+            for (const cat of (projects.categories || [])) add(cat?.id);
+            for (const p of (projects.projects || [])) {
+              if (!p) continue;
+              for (const k of ['categoryLabel', 'title', 'place', 'role', 'phases', 'deliverables', 'materials', 'body']) {
+                add(p[k]);
+              }
+              for (const s of (p.slides || [])) add(s?.title);
+            }
+          }
+
+          // 3. data/personal.json
+          const personal = readJson('data/personal.json');
+          if (personal) {
+            for (const a of (personal.articles || [])) {
+              if (!a) continue;
+              for (const k of ['tag', 'title', 'date', 'readTime', 'caption', 'lead']) add(a[k]);
+              if (Array.isArray(a.paragraphs)) {
+                for (const para of a.paragraphs) add(para);
+              }
+            }
+            for (const art of (personal.artworks || [])) {
+              add(art?.title);
+              add(art?.medium);
+            }
+            for (const r of (personal.readings || [])) {
+              add(r?.title);
+              add(r?.medium);
+            }
+          }
+
+          // 4. data/site.json
+          const site = readJson('data/site.json');
+          if (site) {
+            for (const c of (site.compareDeck || [])) add(c?.title);
+            for (const srv of (site.services || [])) {
+              add(srv?.title);
+              add(srv?.desc);
+              add(srv?.deliverables);
+            }
+            for (const m of (site.team || [])) {
+              add(m?.role);
+              add(m?.bio);
+            }
+          }
+
+          // 5. data/tools.json
+          const tools = readJson('data/tools.json');
+          if (tools) {
+            add(tools.kicker);
+            add(tools.title);
+          }
+
+          const existing = readJson(OUT_FILE) || {};
+          const missing = [...collected].filter((s) => !Object.prototype.hasOwnProperty.call(existing, s) || !existing[s]);
+
+          console.log(`Found ${collected.size} total strings; ${missing.length} new/untranslated.`);
+
+          const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+          async function translateChunk(chunk) {
+            const payloadObj = {};
+            chunk.forEach((txt, i) => { payloadObj[String(i)] = txt; });
+
+            const body = {
+              systemInstruction: {
+                parts: [{
+                  text:
+                    'You are a professional architectural translator translating portfolio content from French to refined, natural English. ' +
+                    'Rules: ' +
+                    '1) Keep brand names (BOA, BOA ARCHITECTURE, BIRD ON ARCH), organization/school/firm acronyms (AREP, ENSAB, RE: CENTER), software names, people names, numbers, scales, and architectural abbreviations (BIM, DCE, APS, APD, PC, PRO, PMR, 3D, 2D, POV) untouched. ' +
+                    '2) Translate French labels, titles, descriptions, dates (e.g. "14 Octobre 2025" -> "October 14, 2025"), and reading times (e.g. "5 min de lecture" -> "5 min read"). Keep city names like Rennes, Dinan, Marseille as-is. ' +
+                    '3) Preserve capitalization style (ALL CAPS stays ALL CAPS) and punctuation symbols (·, /, —, ↗, ↓). ' +
+                    '4) Return ONLY a JSON object mapping each exact numeric string key ("0", "1", ...) from the input to its English translation string.'
+                }]
+              },
+              contents: [{
+                role: 'user',
+                parts: [{ text: JSON.stringify(payloadObj) }]
+              }],
+              generationConfig: {
+                responseMimeType: 'application/json'
+              }
+            };
+
+            let lastErr = null;
+            for (const model of MODELS) {
+              const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
+              for (let attempt = 1; attempt <= 3; attempt++) {
+                try {
+                  const res = await fetch(url, {
+                    method: 'POST',
+                    headers: {
+                      'Content-Type': 'application/json',
+                      'x-goog-api-key': API_KEY
+                    },
+                    body: JSON.stringify(body)
+                  });
+                  if (!res.ok) {
+                    const errText = await res.text();
+                    lastErr = new Error(`${model} HTTP ${res.status}: ${errText.slice(0, 250)}`);
+                    if (res.status === 404) break; // try fallback model
+                    if ((res.status === 429 || res.status >= 500) && attempt < 3) {
+                      console.warn(`Retry ${attempt} after ${model} HTTP ${res.status}...`);
+                      await sleep(attempt * 5000);
+                      continue;
+                    }
+                    throw lastErr;
+                  }
+                  const data = await res.json();
+                  let raw = (data?.candidates?.[0]?.content?.parts || []).map((p) => p.text || '').join('');
+                  raw = raw.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+                  const parsed = JSON.parse(raw);
+                  return parsed;
+                } catch (err) {
+                  lastErr = err;
+                  if (attempt < 3) {
+                    console.warn(`Retry ${attempt} after error on ${model}: ${err.message}`);
+                    await sleep(attempt * 4000);
+                  }
+                }
+              }
+            }
+            throw lastErr || new Error('Translation failed across all models.');
+          }
+
+          for (let i = 0; i < missing.length; i += CHUNK_SIZE) {
+            const chunk = missing.slice(i, i + CHUNK_SIZE);
+            console.log(`Translating batch ${Math.floor(i / CHUNK_SIZE) + 1} (${chunk.length} items)...`);
+            const translated = await translateChunk(chunk);
+            chunk.forEach((orig, idx) => {
+              const t = translated[String(idx)];
+              if (typeof t === 'string' && t.trim()) {
+                existing[orig] = t.trim();
+              }
+            });
+            if (i + CHUNK_SIZE < missing.length) await sleep(1500);
+          }
+
+          // Keep only keys still active in the site JSON files
+          const finalDict = {};
+          for (const key of [...collected].sort((a, b) => a.localeCompare(b, 'fr'))) {
+            if (Object.prototype.hasOwnProperty.call(existing, key) && existing[key]) {
+              finalDict[key] = existing[key];
+            }
+          }
+
+          fs.mkdirSync(path.dirname(OUT_FILE), { recursive: true });
+          fs.writeFileSync(OUT_FILE, JSON.stringify(finalDict, null, 2) + '\n', 'utf8');
+          console.log(`Saved ${Object.keys(finalDict).length} translations to ${OUT_FILE}.`);
+          SCRIPT_EOF
+          node /tmp/translate.mjs
+
+      - name: Commit updated translations
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/translations.en.json
+          if git diff --cached --quiet; then
+            echo "No translation changes to commit."
+          else
+            git commit -m "chore: update AI English translations (Gemini)"
+            git push
+          fi
+
+      - name: Trigger GitHub Pages rebuild
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Pages rebuild trigger skipped."
