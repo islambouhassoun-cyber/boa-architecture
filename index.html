@@ -1221,13 +1221,13 @@ section.contact-accordion-sec {
 
 <!-- ==================== FIXED HEADER ==================== -->
 <header class="site-header">
-  <div class="brand-group" onclick="showHomePage(true)">
+  <div class="brand-group" onclick="goHomeTop()">
     <div class="logo-square" id="brandLogoSquare" aria-hidden="true">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <path d="M3 21h18M6 21V9a6 6 0 0 1 12 0v12M12 9V3m0 0l-3 3m3-3l3 3"></path>
       </svg>
     </div>
-    <span class="brand-name mono" id="brandNameTxt">BOA/2026</span>
+    <span class="brand-name mono" id="brandNameTxt">BOA</span>
   </div>
 
   <nav class="main-nav" id="mainNavMenu" aria-label="Navigation principale"></nav>
@@ -1250,7 +1250,7 @@ section.contact-accordion-sec {
 
     <div class="hero-screen-layer">
       <div class="hero-top-bar-mono">
-        <div class="hero-kicker-mono" id="heroKickerLabel">ISLAM BOUHASSOUN — ARCHITECTE DIPLÔMÉ D’ÉTAT — MARSEILLE</div>
+        <div class="hero-kicker-mono" id="heroKickerLabel"></div>
         <div class="hero-diapo-nav">
           <button class="hero-nav-arrow" onclick="event.stopPropagation(); prevHeroSlide();" aria-label="Image précédente">←</button>
           <button class="hero-nav-arrow" onclick="event.stopPropagation(); toggleHeroPlay();" id="heroPlayPauseBtn" aria-label="Lecture / Pause">⏸</button>
@@ -1268,10 +1268,10 @@ section.contact-accordion-sec {
 
       <div class="hero-cinematic-bottom">
         <div class="hero-manifesto-unit">
-          <p id="heroManifestoTxt">Architecte diplômé d’État, j’interviens de la conception au développement technique, à la modélisation 3D, au rendu et à la mise en page de documents de présentation.</p>
+          <p id="heroManifestoTxt"></p>
           <div class="availability-cue-line">
             <span class="dot-green-square"></span>
-            <span id="heroAvailTxt">DISPONIBLE POUR UN CDD, UN CDI OU DES MISSIONS FREELANCE — FRANCE &amp; INTERNATIONAL</span>
+            <span id="heroAvailTxt"></span>
           </div>
         </div>
         <span class="scroll-cue-txt" id="heroScrollTxt">DÉFILER ↓</span>
@@ -1283,7 +1283,7 @@ section.contact-accordion-sec {
   <section class="presentation-sec" id="presentation">
     <div class="section-kicker" id="kickerPresentation">00 / PRÉSENTATION</div>
     <div>
-      <p class="presentation-body" id="bodyPresentation">Ma pratique couvre le projet neuf, la transformation de l’existant, les infrastructures et les programmes publics ou mixtes. Je travaille à différentes échelles, de l’esquisse au DCE, en associant recherche spatiale, logique constructive et qualité de représentation.</p>
+      <p class="presentation-body" id="bodyPresentation"></p>
       <a class="btn-profile" id="btnDecouvrirEquipe" onclick="openTeamView()">Découvrir l'équipe ↗</a>
     </div>
   </section>
@@ -1323,12 +1323,12 @@ section.contact-accordion-sec {
     <div class="section-kicker" id="kickerServices" style="padding-left: 24px; margin-bottom: 12px;">02 / SERVICES</div>
     <div class="services-container">
       <div style="margin-bottom:48px;">
-        <h2 id="titleServicesIntro" style="font-size:32px; font-weight:800; margin-bottom:8px;">Comment je peux vous accompagner</h2>
-        <p id="descServicesIntro" style="color:var(--text-muted); max-width:640px;">Une production architecturale claire, de l’idée aux documents : conception, dessin, modélisation et représentation, adaptée au cadre et aux besoins de chaque mission.</p>
+        <h2 id="titleServicesIntro" style="font-size:32px; font-weight:800; margin-bottom:8px;"></h2>
+        <p id="descServicesIntro" style="color:var(--text-muted); max-width:640px;"></p>
       </div>
       <div class="services-split-layout">
         <div class="services-sticky-photo">
-          <img id="img-service" src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=1000" alt="Services BOA Architecture" loading="lazy" decoding="async">
+          <img id="img-service" src="" alt="Services BOA Architecture" loading="lazy" decoding="async">
         </div>
         <div class="services-list-stack" id="servicesListStack"></div>
       </div>
@@ -1412,7 +1412,7 @@ section.contact-accordion-sec {
 <!-- ==================== SUBPAGE: TEAM ==================== -->
 <div id="teamView" class="full-screen-view">
   <div class="subpage-container">
-    <button class="btn-back-nav" id="btnBackNavTeam" onclick="showHomePage(true)">← RETOUR</button>
+    <button class="btn-back-nav" id="btnBackNavTeam" onclick="goBack('home')">← RETOUR</button>
     <div style="border-bottom:2px solid var(--border); padding-bottom:20px;">
       <div class="section-kicker" id="teamKickerHeader">STUDIO &amp; COLLABORATEURS</div>
       <h1 style="font-size:48px; font-weight:900; margin-top:8px;" id="teamTitleHeader">L'Équipe</h1>
@@ -1424,15 +1424,15 @@ section.contact-accordion-sec {
 <!-- ==================== SUBPAGE: PROJECT DETAIL ==================== -->
 <div id="projectDetailView" class="full-screen-view">
   <div class="subpage-container">
-    <button class="btn-back-nav" id="btnBackNavProj" onclick="showHomePage(true)">← RETOUR AUX PROJETS</button>
+    <button class="btn-back-nav" id="btnBackNavProj" onclick="goBack('home')">← RETOUR AUX PROJETS</button>
 
     <div style="border-bottom:2px solid var(--border); padding-bottom:30px; margin-bottom:40px;">
       <div style="display:flex; gap:16px; margin-bottom:16px; font-family:'Geist Mono'; font-size:12px; color:var(--safety-orange); font-weight:700;">
         <span id="projDetailNumber">01</span>
         <span>/</span>
-        <span id="projDetailCategory">RÉHABILITATION</span>
+        <span id="projDetailCategory"></span>
         <span>·</span>
-        <span id="projDetailPlace">Rennes · 2025</span>
+        <span id="projDetailPlace"></span>
       </div>
       <h1 style="font-size:clamp(2rem, 5vw, 4rem); font-weight:900; letter-spacing:-0.02em; margin-bottom:24px;" id="projDetailTitle"></h1>
     </div>
@@ -1471,7 +1471,7 @@ section.contact-accordion-sec {
 <!-- ==================== SUBPAGE: ARCHIVE ==================== -->
 <div id="archiveView" class="full-screen-view">
   <div class="subpage-container">
-    <button class="btn-back-nav" id="btnBackNavArchive" onclick="showHomePage(true)">← RETOUR À L'ACCUEIL</button>
+    <button class="btn-back-nav" id="btnBackNavArchive" onclick="goBack('home')">← RETOUR À L'ACCUEIL</button>
     <div class="section-kicker" id="archiveKickerHeader" style="margin-bottom:8px;">ARCHIVE COMPLÈTE</div>
     <h1 style="font-size:42px; font-weight:900; margin-bottom:12px;" id="archiveTitleHeader">Tous les projets</h1>
     <div class="archive-filter-bar" id="archiveFilterBar"></div>
@@ -1482,7 +1482,7 @@ section.contact-accordion-sec {
 <!-- ==================== SUBPAGE: READINGS ==================== -->
 <div id="creativeView" class="full-screen-view">
   <div class="subpage-container">
-    <button class="btn-back-nav" id="btnBackNavCreative" onclick="showHomePage(true)">← RETOUR</button>
+    <button class="btn-back-nav" id="btnBackNavCreative" onclick="goBack('home')">← RETOUR</button>
     <div style="margin-bottom:30px; border-bottom:2px solid var(--border); padding-bottom:20px;">
       <div class="section-kicker" id="creativeKickerHeader">TRAVAUX PERSONNELS</div>
       <h1 style="font-size:42px; font-weight:900; margin-top:8px;" id="creativeTitleHeader">Lectures recommandées</h1>
@@ -1494,7 +1494,7 @@ section.contact-accordion-sec {
 <!-- ==================== SUBPAGE: DESSINS & ARTWORKS ==================== -->
 <div id="artworksGalleryView" class="full-screen-view">
   <div class="subpage-container">
-    <button class="btn-back-nav" id="btnBackNavArtworks" onclick="showHomePage(true)">← RETOUR À L'ACCUEIL</button>
+    <button class="btn-back-nav" id="btnBackNavArtworks" onclick="goBack('home')">← RETOUR À L'ACCUEIL</button>
     <div style="border-bottom:2px solid var(--border); padding-bottom:20px; margin-bottom:24px;">
       <div class="section-kicker" id="artworksKickerHeader">TRAVAUX PERSONNELS — ARCHIVE D'ART</div>
       <h1 style="font-size:44px; font-weight:900; margin-top:8px;" id="artworksTitleHeader">Dessins &amp; Œuvres</h1>
@@ -1519,7 +1519,7 @@ section.contact-accordion-sec {
 <!-- ==================== SUBPAGE: ARTICLES INDEX ==================== -->
 <div id="articlesIndexView" class="full-screen-view">
   <div class="subpage-container">
-    <button class="btn-back-nav" id="btnBackNavArticlesIndex" onclick="showHomePage(true)">← RETOUR À L'ACCUEIL</button>
+    <button class="btn-back-nav" id="btnBackNavArticlesIndex" onclick="goBack('home')">← RETOUR À L'ACCUEIL</button>
     <div style="border-bottom:2px solid var(--border); padding-bottom:20px; margin-bottom:28px;">
       <div class="section-kicker" id="articlesKickerHeader">JOURNAL &amp; PUBLICATIONS</div>
       <h1 style="font-size:44px; font-weight:900; margin-top:8px;" id="articlesTitleHeader">Articles &amp; Réflexions</h1>
@@ -1531,7 +1531,7 @@ section.contact-accordion-sec {
 <!-- ==================== SUBPAGE: SINGLE ARTICLE ==================== -->
 <div id="singleArticleView" class="full-screen-view">
   <div class="subpage-container">
-    <button class="btn-back-nav" id="btnBackNavSingleArticle" onclick="openArticlesIndexView()">← TOUS LES ARTICLES</button>
+    <button class="btn-back-nav" id="btnBackNavSingleArticle" onclick="goBack('articles')">← TOUS LES ARTICLES</button>
     <div class="journal-layout-container">
       <aside class="journal-sticky-aside">
         <div class="journal-aside-media">
@@ -1727,193 +1727,37 @@ const serviceIcons = [
 
 const phoneSvgIcon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>';
 
-// ==================== FALLBACK DATA ====================
+// ==================== MINIMAL SHELLS (LIVE CONTENT LOADS FROM ./data/*.json) ====================
 const DEFAULT_TEXTS_DATA = {
-  brandName: "BOA/2026",
+  brandName: "BOA",
   logoUrl: "",
-  pageTitle: "BOA ARCHITECTURE — Islam Bouhassoun, Architecte DE",
+  pageTitle: "BOA ARCHITECTURE",
   heroTitle: "BOA ARCHITECTURE",
-  heroKicker: "ISLAM BOUHASSOUN — ARCHITECTE DIPLÔMÉ D’ÉTAT — MARSEILLE",
-  heroManifesto: "Architecte diplômé d’État, j’interviens de la conception au développement technique, à la modélisation 3D, au rendu et à la mise en page de documents de présentation.",
-  heroAvailability: "DISPONIBLE POUR UN CDD, UN CDI OU DES MISSIONS FREELANCE — FRANCE & INTERNATIONAL",
+  heroKicker: "",
+  heroManifesto: "",
+  heroAvailability: "",
   heroBtn1: "VOIR LES PROJETS",
   heroBtn2: "DISCUTER D’UN PROJET",
   presentationKicker: "00 / PRÉSENTATION",
-  presentationBody: "Ma pratique couvre le projet neuf, la transformation de l’existant, les infrastructures et les programmes publics ou mixtes. Je travaille à différentes échelles, de l’esquisse au DCE, en associant recherche spatiale, logique constructive et qualité de représentation.",
+  presentationBody: "",
   teamBtnLabel: "Découvrir l'équipe ↗",
   projectsTitle: "Projets sélectionnés",
   compareKicker: "ÉVOLUTION — AVANT / APRÈS INTERVENTION",
   allProjectsBanner: "VOIR TOUS LES PROJETS",
   servicesTitle: "Comment je peux vous accompagner",
-  servicesDesc: "Une production architecturale claire, de l’idée aux documents : conception, dessin, modélisation et représentation, adaptée au cadre et aux besoins de chaque mission.",
+  servicesDesc: "",
   formTitle: "Parlons de votre projet",
   formDesc: "Décrivez brièvement le contexte, le service recherché et votre calendrier.",
   formNotice: "Réponse directe sous 24 à 48h.",
   contactSubhead: "DISPONIBLE SUR TOUTES LES PLATEFORMES"
 };
 
-const DEFAULT_PROJECTS_DATA = {
-  categories: [
-    { id: "TOUS", labelEn: "ALL" },
-    { id: "RÉHABILITATION", labelEn: "ADAPTIVE REUSE" },
-    { id: "ÉQUIPEMENT PUBLIC", labelEn: "PUBLIC FACILITY" },
-    { id: "ACADÉMIQUE", labelEn: "ACADEMIC" },
-    { id: "INFRASTRUCTURE", labelEn: "INFRASTRUCTURE" }
-  ],
-  projects: [
-    {
-      id: "brutalisme",
-      number: "01",
-      categoryLabel: "RÉHABILITATION",
-      title: "La Prévalaye — Brutalisme revisité & As Found",
-      titleEn: "La Prévalaye — Brutalism Revisited & As Found",
-      place: "Rennes · 2025",
-      role: "Concepteur principal",
-      roleEn: "Lead Designer",
-      phases: "Esquisse · APS · APD · DCE",
-      phasesEn: "Concept · Schematic Design · Detailed Design · Tender (DCE)",
-      deliverables: "Plan guide territorial, Master plan, Axonométries, Plans 1:200, Coupes, Élévations, Détails, Perspectives",
-      deliverablesEn: "Territorial master plan, Site plan, Axonometrics, 1:200 Floor plans, Sections, Elevations, Details, Perspectives",
-      materials: "Béton brut, Structure métallique, Gabions de béton concassé réemployé, Verre",
-      materialsEn: "Raw concrete, Structural steel, Recycled crushed concrete gabions, Glass",
-      body: "Projet de fin d’études explorant la requalification et la mutation d'un complexe industriel désaffecté à La Prévalaye. Développé selon la posture du « As Found », le projet préserve et sublime les volumes existants (cuves, silos et charpente béton) en les reliant par une faille centrale traversante et une promenade haute bordée de rampes.",
-      bodyEn: "Graduation thesis exploring the regeneration and architectural mutation of an industrial facility in La Prévalaye. Anchored in the 'As Found' ethos, the proposal preserves and reveals inherited industrial structures (silos, tanks, and brutalist concrete frames) articulated around a central bridging breach and an elevated rooftop promenade.",
-      coverUrl: "assets/images/p01-prevalaye/p01-cover.webp",
-      slides: [
-        { type: "standard", title: "Perspective d'approche — La tour belvédère, le parvis minéral et l'ombre portée du grand chêne", titleEn: "Approach perspective — Belvedere tower, mineral forecourt and tree canopy shadow", scale: "POV", url: "assets/images/p01-prevalaye/p01-cover.webp" },
-        { type: "standard", title: "Plan guide territorial — Trame hydrographique de la Vilaine et continuités écologiques", titleEn: "Territorial master plan — Vilaine river network and ecological corridors", scale: "1:10 000", url: "assets/images/p01-prevalaye/p01-plan-territorial.webp" },
-        { type: "compare", title: "Axonométrie paysagère territoriale — Évolution avant / après requalification du site", titleEn: "Territorial landscape axonometric — Before / after site evolution", scale: "Axono", beforeUrl: "assets/images/p01-prevalaye/p01-axono-avant.webp", afterUrl: "assets/images/p01-prevalaye/p01-axono-apres.webp" },
-        { type: "standard", title: "Plan du Rez-de-Chaussée (RDC) — Organisation spatiale, galeries et traversée", titleEn: "Ground Floor Plan (GF) — Spatial layout, galleries and central threshold crossing", scale: "1:200", url: "assets/images/p01-prevalaye/p01-plan-rdc.webp" }
-      ]
-    },
-    {
-      id: "souppes",
-      number: "02",
-      categoryLabel: "INFRASTRUCTURE",
-      title: "Gare de Souppes–Château-Landon",
-      titleEn: "Souppes–Château-Landon Railway Station",
-      place: "AREP · 2024–2025",
-      role: "Architecte assistant / Modeleur",
-      roleEn: "Assistant Architect / BIM Modeller",
-      phases: "DCE · Suivi d'études",
-      phasesEn: "Tender Design (DCE) · Technical Coordination",
-      deliverables: "Maquette numérique BIM, Détails d'aménagement",
-      deliverablesEn: "BIM model, Spatial layout details, Execution sheets",
-      materials: "Acier thermolaqué, Granit, Verre de sécurité",
-      materialsEn: "Powder-coated steel, Granite stone, Safety glass",
-      body: "Mission professionnelle chez AREP. Modernisation des flux voyageurs, accessibilité PMR et requalification des abris de quais de la gare ferroviaire régionale.",
-      bodyEn: "Professional assignment at AREP. Upgrading commuter passenger flows, PRM accessibility compliance, and structural canopy redesign for the regional railway station.",
-      coverUrl: "https://images.unsplash.com/photo-1541888946425-d0fbb1861593?q=80&w=1000",
-      slides: [
-        { type: "standard", title: "Vue perspective des quais et passerelle voyageur", titleEn: "Perspective view of platforms and passenger footbridge", scale: "POV", url: "https://images.unsplash.com/photo-1541888946425-d0fbb1861593?q=80&w=1400" }
-      ]
-    },
-    {
-      id: "porta",
-      number: "03",
-      categoryLabel: "ACADÉMIQUE",
-      title: "Porta, Ponte, Pomarium",
-      titleEn: "Porta, Ponte, Pomarium",
-      place: "Rennes · 2022",
-      role: "Concepteur",
-      roleEn: "Designer",
-      phases: "Esquisse & Maquette physique",
-      phasesEn: "Concept design & Physical model making",
-      deliverables: "Plans 1/200, Maquette plâtre, Axonométrie éclatée",
-      deliverablesEn: "1:200 Floor plans, Plaster casts, Exploded axonometry",
-      materials: "Pierre calcaire, Chêne massif, Laiton",
-      materialsEn: "Limestone, Solid oak, Brushed brass",
-      body: "Recherche sur le franchissement et la porte urbaine liant la vieille ville et les vergers historiques. Expérimentation sur la massivité de la pierre et la légèreté de la charpente bois.",
-      bodyEn: "Exploration of the urban gateway and threshold connecting the historic centre with adjacent heritage orchards. Tectonic dialogue between heavy mineral stereotomy and lightweight timber framing.",
-      coverUrl: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1000",
-      slides: [
-        { type: "standard", title: "Perspective de la galerie franchissante", titleEn: "Perspective view of the pedestrian bridge gallery", scale: "POV", url: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1400" }
-      ]
-    }
-  ]
-};
+const DEFAULT_PROJECTS_DATA = { categories: [{ id: "TOUS", labelEn: "ALL" }], projects: [] };
+const DEFAULT_SITE_DATA = { accentColor: "#ff4d00", formAccessKey: "", heroSlides: [], servicesPhotoUrl: "", compareDeck: [], services: [], team: [], contacts: [] };
+const DEFAULT_TOOLS_DATA = { kicker: "OUTILS", title: "LOGICIELS", tools: softwareTools.map(t => ({ name: t.name, iconUrl: "" })) };
+const DEFAULT_PERSONAL_DATA = { articles: [], artworks: [], readings: [] };
 
-const DEFAULT_SITE_DATA = {
-  accentColor: "#ff4d00",
-  formAccessKey: "",
-  heroSlides: [
-    "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=2200",
-    "https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=2200",
-    "https://images.unsplash.com/photo-1590381105924-c72589b9ef3f?q=80&w=2200",
-    "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2200"
-  ],
-  servicesPhotoUrl: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=1000",
-  compareDeck: [
-    { id: "comp1", title: "La Prévalaye — Réhabilitation", titleEn: "La Prévalaye — Adaptive Reuse", beforeUrl: "https://images.unsplash.com/photo-1590381105924-c72589b9ef3f?q=80&w=1800", afterUrl: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1800" },
-    { id: "comp2", title: "Gare ferroviaire — Modernisation", titleEn: "Railway Station — Modernization", beforeUrl: "https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=1800", afterUrl: "https://images.unsplash.com/photo-1541888946425-d0fbb1861593?q=80&w=1800" },
-    { id: "comp3", title: "Ateliers urbains — Réemploi", titleEn: "Urban Workshops — Material Reuse", beforeUrl: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1800", afterUrl: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=1800" }
-  ],
-  services: [
-    { num: "01", title: "Conception architecturale", titleEn: "Architectural Concept Design", desc: "Esquisses, scénarios spatiaux et développement d’une intention architecturale cohérente.", descEn: "Early sketches, spatial testing and crafting a clear, coherent architectural narrative.", deliverables: "Esquisses · plans · coupes · axonométries", deliverablesEn: "Sketches · floor plans · sections · axonometrics" },
-    { num: "02", title: "Plans et dossiers graphiques", titleEn: "Drawings & Technical Packages", desc: "Production et mise au propre de documents lisibles pour l’étude, la coordination ou la présentation.", descEn: "Production and drafting of legible drawings for approvals, interdisciplinary coordination, or stakeholder reviews.", deliverables: "Plans 2D · coupes · détails · dossiers PC / PRO / DCE", deliverablesEn: "2D Drawings · sections · details · planning & tender packages" },
-    { num: "03", title: "Modélisation 3D / BIM", titleEn: "3D Modelling / BIM", desc: "Modèles structurés pour comprendre, coordonner et développer le projet avec précision.", descEn: "Structured parametric digital models built to communicate, resolve, and detail architectural intent with accuracy.", deliverables: "Archicad · Revit · maquettes de coordination", deliverablesEn: "Archicad · Revit · coordination models" },
-    { num: "04", title: "Rendus et insertions paysagères", titleEn: "Visualisation & Contextual Insertions", desc: "Images d’ambiance, perspectives et insertions pour communiquer clairement une proposition.", descEn: "Atmospheric imagery, interior/exterior perspectives, and photomontages communicating design vision convincingly.", deliverables: "Rendus · photomontages · perspectives · retouches", deliverablesEn: "3D Renders · photomontages · perspectives · post-production" },
-    { num: "05", title: "Présentations et mise en page", titleEn: "Editorial Presentation & Layout", desc: "Hiérarchie, narration et mise en page de planches, portfolios et dossiers professionnels.", descEn: "Editorial structure, hierarchy, and graphic presentation for competition panels, publications, and portfolios.", deliverables: "Planches · portfolios · dossiers · diagrammes", deliverablesEn: "Competition boards · portfolios · reports · analytical diagrams" },
-    { num: "06", title: "Réhabilitation, patrimoine et réemploi", titleEn: "Heritage, Adaptive Reuse & Circularity", desc: "Analyse de l’existant et développement de propositions attentives aux ressources, aux usages et à l’identité du lieu.", descEn: "Diagnostic analysis of built fabric formulating interventions sensitive to site heritage, material reuse, and lived memory.", deliverables: "Diagnostic · stratégie · détails · représentation", deliverablesEn: "Site diagnosis · reuse strategies · details · drawings" }
-  ],
-  team: [
-    { name: "Islam Bouhassoun", role: "Architecte Diplômé d’État", roleEn: "State-Qualified Architect", bio: "Diplômé de l'ENSAB (Master en Architecture, 2025). Fondateur du studio. Spécialisé en conception contemporaine, valorisation du patrimoine existant et modélisation BIM.", bioEn: "ENSAB Graduate (Master of Architecture, 2025). Studio founder. Specializing in contemporary design, adaptive heritage reuse, and advanced BIM modelling.", photoUrl: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=800" },
-    { name: "Collaborateur Associé", role: "Ingénieur Structure / Concepteur", roleEn: "Structural Engineer / Designer", bio: "Intervient sur les calculs de descentes de charges, les assemblages constructifs bois/acier et les détails techniques d'exécution.", bioEn: "Specializes in structural load-bearing calculations, mass timber and steel joinery, and technical construction detailing.", photoUrl: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=800" }
-  ],
-  contacts: [
-    { id: "linkedin", type: "in", label: "Islam Bouhassoun", url: "https://www.linkedin.com/in/islam-bouhassoun-903442193/" },
-    { id: "email", type: "@", label: "islam.bouhassoun.1999@gmail.com", url: "mailto:islam.bouhassoun.1999@gmail.com" },
-    { id: "phone", type: "phone", label: "+33 6 66 87 86 43", url: "tel:+33666878643" },
-    { id: "twitter", type: "𝕏", label: "@Bouhassoun_is", url: "https://x.com/Bouhassoun_is" },
-    { id: "instagram", type: "◎", label: "@the_islam_bouhassoun", url: "https://www.instagram.com/the_islam_bouhassoun/" }
-  ]
-};
-
-const DEFAULT_TOOLS_DATA = {
-  kicker: "OUTILS",
-  title: "LOGICIELS",
-  tools: softwareTools.map(t => ({ name: t.name, iconUrl: "" }))
-};
-
-const DEFAULT_PERSONAL_DATA = {
-  articles: [
-    {
-      id: "artc-1",
-      tag: "ESSAI ARCHITECTURAL",
-      tagEn: "ARCHITECTURAL ESSAY",
-      title: "L'art du 'As Found' : Sublimer la matière existante sans la dénaturer",
-      titleEn: "The Art of 'As Found': Celebrating Existing Fabric Without Distortion",
-      date: "14 Octobre 2025",
-      dateEn: "October 14, 2025",
-      author: "Islam Bouhassoun",
-      readTime: "5 min de lecture",
-      readTimeEn: "5 min read",
-      caption: "Étude structurelle in situ — Relevé de béton brut et armature apparente.",
-      captionEn: "In-situ structural analysis — Raw concrete survey and exposed reinforcement.",
-      coverUrl: "https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=1400",
-      lead: "Entre démolition aveugle et conservation muséale figée, la réhabilitation contemporaine exige un regard aiguisé sur le potentiel tectonique du bâti hérité.",
-      leadEn: "Between wholesale demolition and rigid heritage conservation, contemporary adaptive reuse demands a discerning eye for the tectonic latent within inherited buildings.",
-      paragraphs: [
-        "Dans l'exercice contemporain de l'architecture, la réhabilitation n'est plus une contrainte subie mais le terrain privilégié de la création. Le concept de 'As Found' — forgé par Alison et Peter Smithson dans l'Angleterre d'après-guerre — nous invite à regarder ce qui est déjà là, non pas comme un défaut à effacer, mais comme le point de départ d'une poétique constructive.",
-        "Travailler avec l'existant suppose une écoute matérielle rigoureuse : diagnostiquer la capacité portante des refends en béton, comprendre le grain de la pierre locale, mesurer l'inertie thermique naturelle d'une maçonnerie séculaire. Chaque marque du temps devient un repère spatial."
-      ],
-      paragraphsEn: [
-        "In contemporary architectural practice, adaptive reuse is no longer an imposed restriction, but the fertile ground for radical design. The 'As Found' ethos—championed by Alison and Peter Smithson in post-war Britain—invites us to look at what is already present not as a blemish to erase, but as the generative core of constructive poetics.",
-        "Engaging with existing fabric necessitates rigorous material listening: evaluating the load-bearing integrity of concrete shear walls, deciphering the tooth of local stone, and harnessing the thermal inertia of century-old mass masonry."
-      ]
-    }
-  ],
-  artworks: [
-    { id: "art-1", title: "Aquarium 3", titleEn: "Aquarium 3", year: "2016", medium: "Encre et pastel sur vélin", mediumEn: "Ink and pastel on wove paper", dimensions: "32 × 44 cm", url: "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?q=80&w=1200" },
-    { id: "art-2", title: "At Alice's, Chicago", titleEn: "At Alice's, Chicago", year: "2017", medium: "Crayon graphite et pigments", mediumEn: "Graphite pencil and dry pigments", dimensions: "28 × 38 cm", url: "https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=1200" },
-    { id: "art-3", title: "At the entrance of ryokan", titleEn: "At the entrance of ryokan", year: "2019", medium: "Feutre et tracé technique", mediumEn: "Fine liner and drafting markers", dimensions: "30 × 42 cm", url: "https://images.unsplash.com/photo-1541888946425-d0fbb1861593?q=80&w=1200" }
-  ],
-  readings: [
-    { title: "As Found: Experiments in Architecture", titleEn: "As Found: Experiments in Architecture", medium: "Lecture critique & Fiche", mediumEn: "Critical architectural review & reading notes", year: "2024", url: "https://images.unsplash.com/photo-1512820790803-83ca734da794?q=80&w=1200" }
-  ]
-};
-
-// ==================== RUNTIME STATE ====================
+// ==================== RUNTIME STATE & HISTORY ROUTER ====================
 let textsData = DEFAULT_TEXTS_DATA;
 let projectsData = DEFAULT_PROJECTS_DATA;
 let siteData = DEFAULT_SITE_DATA;
@@ -1931,6 +1775,187 @@ let currentSliderPercent = 50;
 let activeCategoryFilter = 'TOUS';
 let activeProjectId = null;
 let activeArticleId = null;
+
+// Browser history & scroll position memory
+if ('scrollRestoration' in history) {
+  history.scrollRestoration = 'manual';
+}
+let currentRoute = { boa: true, view: 'home', key: null, lightboxIdx: null, depth: 0, scrollY: 0 };
+const scrollByDepth = {};
+
+window.addEventListener('scroll', () => {
+  scrollByDepth[currentRoute.depth] = window.scrollY || window.pageYOffset || 0;
+}, { passive: true });
+
+function instantScrollTo(y) {
+  const target = Math.max(0, Number(y) || 0);
+  const root = document.documentElement;
+  root.style.scrollBehavior = 'auto';
+  window.scrollTo(0, target);
+  requestAnimationFrame(() => {
+    window.scrollTo(0, target);
+    root.style.scrollBehavior = '';
+  });
+}
+
+function getHashForRoute(view, key) {
+  if (view === 'home') return '';
+  if (view === 'project' && key !== null && key !== undefined) return '#project/' + key;
+  if (view === 'article' && key !== null && key !== undefined) return '#article/' + key;
+  if (view === 'artworks') return '#drawings';
+  return '#' + view;
+}
+
+function parseInitialHash() {
+  const raw = (window.location.hash || '').replace(/^#/, '').trim();
+  if (!raw) return { view: 'home', key: null, section: null };
+  if (raw === 'team' || raw === 'archive' || raw === 'readings' || raw === 'articles') {
+    return { view: raw, key: null, section: null };
+  }
+  if (raw === 'drawings' || raw === 'artworks') {
+    return { view: 'artworks', key: null, section: null };
+  }
+  if (raw.startsWith('project/')) {
+    const k = raw.slice('project/'.length);
+    const num = Number(k);
+    return { view: 'project', key: Number.isInteger(num) && String(num) === k ? num : k, section: null };
+  }
+  if (raw.startsWith('article/')) {
+    const k = raw.slice('article/'.length);
+    const num = Number(k);
+    return { view: 'article', key: Number.isInteger(num) && String(num) === k ? num : k, section: null };
+  }
+  return { view: 'home', key: null, section: raw };
+}
+
+function pushRoute(view, key = null, lightboxIdx = null) {
+  const savedY = window.scrollY || window.pageYOffset || 0;
+  scrollByDepth[currentRoute.depth] = savedY;
+  try {
+    history.replaceState({ ...currentRoute, scrollY: savedY }, '');
+  } catch (e) {}
+
+  const nextState = {
+    boa: true,
+    view,
+    key,
+    lightboxIdx,
+    depth: (currentRoute.depth || 0) + 1,
+    scrollY: lightboxIdx !== null ? savedY : 0
+  };
+  const hash = getHashForRoute(view, key);
+  const newUrl = hash ? hash : (window.location.pathname + window.location.search);
+  try {
+    history.pushState(nextState, '', newUrl);
+  } catch (e) {}
+
+  applyRouteState(nextState, lightboxIdx === null);
+}
+
+function goBack(fallbackView = 'home') {
+  if ((currentRoute.depth || 0) > 0) {
+    history.back();
+    return;
+  }
+  const nextState = { boa: true, view: fallbackView, key: null, lightboxIdx: null, depth: 0, scrollY: 0 };
+  const hash = getHashForRoute(fallbackView, null);
+  const newUrl = hash ? hash : (window.location.pathname + window.location.search);
+  try {
+    history.replaceState(nextState, '', newUrl);
+  } catch (e) {}
+  applyRouteState(nextState, true);
+}
+
+function goHomeTop() {
+  closeMobileMenu();
+  if (currentRoute.view === 'home' && currentRoute.lightboxIdx === null) {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return;
+  }
+  pushRoute('home', null, null);
+}
+
+function applyRouteState(state, resetScroll = false) {
+  const prevView = currentRoute.view;
+  const target = (state && state.boa) ? state : { boa: true, view: 'home', key: null, lightboxIdx: null, depth: 0, scrollY: 0 };
+  currentRoute = { ...target };
+
+  const lbModal = document.getElementById('artworkLightboxModal');
+  if (target.lightboxIdx !== null && target.lightboxIdx !== undefined) {
+    renderLightboxContent(target.lightboxIdx);
+    if (lbModal) lbModal.classList.add('is-open');
+  } else if (lbModal) {
+    lbModal.classList.remove('is-open');
+  }
+
+  // Opening/closing the lightbox while already on the drawings page needs no re-render or scroll jump
+  if (target.view === 'artworks' && prevView === 'artworks' && document.getElementById('artworksGalleryView').classList.contains('is-visible')) {
+    return;
+  }
+
+  if (target.view === 'home') {
+    hideAllViews(false);
+    document.getElementById('mainHomePageView').style.display = 'block';
+    activeProjectId = null;
+    activeArticleId = null;
+    setTimeout(initActiveSliderDrag, 50);
+  } else if (target.view === 'team') {
+    hideAllViews(true);
+    renderTeamMembers();
+    document.getElementById('teamView').classList.add('is-visible');
+  } else if (target.view === 'archive') {
+    hideAllViews(true);
+    renderArchiveFilters();
+    renderArchiveView();
+    document.getElementById('archiveView').classList.add('is-visible');
+  } else if (target.view === 'project') {
+    activeProjectId = target.key;
+    if (!renderProjectDetailContent(target.key)) {
+      applyRouteState({ boa: true, view: 'home', key: null, lightboxIdx: null, depth: target.depth, scrollY: 0 }, true);
+      return;
+    }
+    hideAllViews(true);
+    document.getElementById('projectDetailView').classList.add('is-visible');
+  } else if (target.view === 'articles') {
+    hideAllViews(true);
+    renderArticlesIndex();
+    document.getElementById('articlesIndexView').classList.add('is-visible');
+  } else if (target.view === 'article') {
+    activeArticleId = target.key;
+    if (!renderSingleArticle(target.key)) {
+      applyRouteState({ boa: true, view: 'articles', key: null, lightboxIdx: null, depth: target.depth, scrollY: 0 }, true);
+      return;
+    }
+    hideAllViews(true);
+    document.getElementById('singleArticleView').classList.add('is-visible');
+  } else if (target.view === 'artworks') {
+    hideAllViews(true);
+    renderArtworksGallery();
+    document.getElementById('artworksGalleryView').classList.add('is-visible');
+  } else if (target.view === 'readings') {
+    hideAllViews(true);
+    renderReadingsGrid();
+    document.getElementById('creativeView').classList.add('is-visible');
+  }
+
+  if (target.lightboxIdx === null || target.lightboxIdx === undefined) {
+    if (resetScroll) {
+      instantScrollTo(0);
+    } else {
+      const saved = (typeof scrollByDepth[target.depth] === 'number') ? scrollByDepth[target.depth] : (target.scrollY || 0);
+      instantScrollTo(saved);
+    }
+  }
+}
+
+window.addEventListener('popstate', (e) => {
+  if (e.state && e.state.boa) {
+    applyRouteState(e.state, false);
+  } else {
+    const parsed = parseInitialHash();
+    applyRouteState({ boa: true, view: parsed.view, key: parsed.key, lightboxIdx: null, depth: 0, scrollY: 0 }, false);
+  }
+});
 
 // ==================== STATIC JSON DATA LOADER ====================
 async function fetchJsonWithFallback(url, fallback) {
@@ -1974,6 +1999,18 @@ async function initApp() {
   initRippleCanvas();
   applyLanguage(currentLang);
   renderContactAccordion();
+
+  const initial = parseInitialHash();
+  const initState = { boa: true, view: initial.view, key: initial.key, lightboxIdx: null, depth: 0, scrollY: 0 };
+  try {
+    history.replaceState(initState, '');
+  } catch (e) {}
+
+  if (initial.view !== 'home') {
+    applyRouteState(initState, true);
+  } else if (initial.section) {
+    setTimeout(() => scrollToHomeSection(initial.section), 80);
+  }
 }
 
 window.addEventListener('DOMContentLoaded', initApp);
@@ -2183,7 +2220,8 @@ function applyLanguage(lang) {
   if (document.getElementById('articlesIndexView').classList.contains('is-visible')) renderArticlesIndex();
   if (document.getElementById('creativeView').classList.contains('is-visible')) renderReadingsGrid();
   if (activeArticleId !== null && document.getElementById('singleArticleView').classList.contains('is-visible')) renderSingleArticle(activeArticleId);
-  if (activeProjectId !== null && document.getElementById('projectDetailView').classList.contains('is-visible')) openProjectView(activeProjectId);
+  if (activeProjectId !== null && document.getElementById('projectDetailView').classList.contains('is-visible')) renderProjectDetailContent(activeProjectId);
+  if (currentRoute.lightboxIdx !== null && currentRoute.lightboxIdx !== undefined) renderLightboxContent(currentRoute.lightboxIdx);
 }
 
 // ==================== NAVIGATION ====================
@@ -2208,35 +2246,24 @@ function closeMobileMenu() {
   document.getElementById('mobileMenuBtn').textContent = '☰';
 }
 
+function scrollToHomeSection(sectionId) {
+  const el = document.getElementById(String(sectionId || '').replace(/^#/, ''));
+  if (!el) return;
+  const headerHeight = document.querySelector('header.site-header').offsetHeight || 64;
+  window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + window.pageYOffset - headerHeight), behavior: 'smooth' });
+}
+
 function navigateToSection(target) {
-  const home = document.getElementById('mainHomePageView');
-  const wasHidden = home.style.display === 'none';
-  if (wasHidden) {
-    hideAllViews(false);
-    home.style.display = 'block';
-    setTimeout(initActiveSliderDrag, 80);
+  const wasNotHome = currentRoute.view !== 'home' || currentRoute.lightboxIdx !== null;
+  if (wasNotHome) {
+    pushRoute('home', null, null);
   }
-  setTimeout(() => {
-    const el = document.getElementById(target.replace(/^#/, ''));
-    if (el) {
-      const headerHeight = document.querySelector('header.site-header').offsetHeight || 64;
-      window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + window.pageYOffset - headerHeight), behavior: 'smooth' });
-    }
-  }, wasHidden ? 60 : 10);
+  setTimeout(() => scrollToHomeSection(target), wasNotHome ? 60 : 10);
 }
 
 function hideAllViews(hideHome = true) {
   if (hideHome) document.getElementById('mainHomePageView').style.display = 'none';
   document.querySelectorAll('.full-screen-view').forEach(v => v.classList.remove('is-visible'));
-}
-
-function showHomePage(scrollToTop = false) {
-  hideAllViews(false);
-  document.getElementById('mainHomePageView').style.display = 'block';
-  activeProjectId = null;
-  activeArticleId = null;
-  if (scrollToTop) window.scrollTo({ top: 0, behavior: 'smooth' });
-  setTimeout(initActiveSliderDrag, 80);
 }
 
 // ==================== HERO DIAPORAMA & RIPPLE ====================
@@ -2338,11 +2365,13 @@ function renderHomepageProjects() {
 }
 
 function openProjectView(projKey) {
-  activeProjectId = projKey;
+  pushRoute('project', projKey, null);
+}
+
+function renderProjectDetailContent(projKey) {
   const list = projectsData.projects || [];
   const p = (typeof projKey === 'number') ? list[projKey] : list.find(x => x.id === projKey);
-  if (!p) return;
-  hideAllViews(true);
+  if (!p) return false;
 
   const fallbackNum = String((typeof projKey === 'number' ? projKey : Math.max(0, list.indexOf(p))) + 1).padStart(2, '0');
   document.getElementById('projDetailNumber').textContent = p.number || fallbackNum;
@@ -2356,8 +2385,7 @@ function openProjectView(projKey) {
   document.getElementById('projDetailBody').textContent = tr(p.body || '', p.bodyEn || '');
 
   renderProjectSlidesDeck(p);
-  document.getElementById('projectDetailView').classList.add('is-visible');
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  return true;
 }
 
 function renderProjectSlidesDeck(p) {
@@ -2554,10 +2582,7 @@ function renderServicesList() {
 }
 
 function openTeamView() {
-  hideAllViews(true);
-  renderTeamMembers();
-  document.getElementById('teamView').classList.add('is-visible');
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  pushRoute('team', null, null);
 }
 
 function renderTeamMembers() {
@@ -2598,11 +2623,7 @@ function renderContactAccordion() {
 
 // ==================== ARCHIVE VIEW ====================
 function openArchiveView() {
-  hideAllViews(true);
-  renderArchiveFilters();
-  renderArchiveView();
-  document.getElementById('archiveView').classList.add('is-visible');
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  pushRoute('archive', null, null);
 }
 
 function renderArchiveFilters() {
@@ -2631,10 +2652,7 @@ function renderArchiveView() {
 
 // ==================== PERSONAL WORKS (ARTICLES, DESSINS, READINGS) ====================
 function openArticlesIndexView() {
-  hideAllViews(true);
-  renderArticlesIndex();
-  document.getElementById('articlesIndexView').classList.add('is-visible');
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  pushRoute('articles', null, null);
 }
 
 function renderArticlesIndex() {
@@ -2656,17 +2674,13 @@ function renderArticlesIndex() {
 }
 
 function openSingleArticle(articleKey) {
-  activeArticleId = articleKey;
-  hideAllViews(true);
-  renderSingleArticle(articleKey);
-  document.getElementById('singleArticleView').classList.add('is-visible');
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  pushRoute('article', articleKey, null);
 }
 
 function renderSingleArticle(articleKey) {
   const list = personalData.articles || [];
   const a = (typeof articleKey === 'number') ? list[articleKey] : list.find(x => x.id === articleKey);
-  if (!a) return;
+  if (!a) return false;
   const isEn = currentLang === 'EN';
   document.getElementById('singleArticleAsideImg').src = normalizeMediaUrl(a.coverUrl);
   document.getElementById('singleArticleCaption').textContent = tr(a.caption || '', a.captionEn || '');
@@ -2681,13 +2695,11 @@ function renderSingleArticle(articleKey) {
   document.getElementById('singleArticleBody').innerHTML = srcParas
     .map((p, i) => `<p>${escapeHtml(tr(p, enParas[i] || ''))}</p>`)
     .join('');
+  return true;
 }
 
 function openArtworksView() {
-  hideAllViews(true);
-  renderArtworksGallery();
-  document.getElementById('artworksGalleryView').classList.add('is-visible');
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  pushRoute('artworks', null, null);
 }
 
 function renderArtworksGallery() {
@@ -2716,25 +2728,32 @@ function renderArtworksGallery() {
   }).join('');
 }
 
-function openArtworkLightbox(idx) {
+function renderLightboxContent(idx) {
   const art = (personalData.artworks || [])[idx];
   if (!art) return;
   document.getElementById('lightboxArtworkImg').src = normalizeMediaUrl(art.url);
   document.getElementById('lightboxArtworkTitle').textContent = tr(art.title || '', art.titleEn || '');
   document.getElementById('lightboxArtworkMeta').textContent = `${art.year || ''} · ${tr(art.medium || '', art.mediumEn || '')}${art.dimensions ? ' · ' + art.dimensions : ''}`;
-  document.getElementById('artworkLightboxModal').classList.add('is-open');
+}
+
+function openArtworkLightbox(idx) {
+  const art = (personalData.artworks || [])[idx];
+  if (!art) return;
+  pushRoute('artworks', null, idx);
 }
 
 function closeArtworkLightbox(e) {
   if (e && e.target !== document.getElementById('artworkLightboxModal') && !e.target.classList.contains('lightbox-close-btn')) return;
-  document.getElementById('artworkLightboxModal').classList.remove('is-open');
+  if (currentRoute.lightboxIdx !== null && currentRoute.lightboxIdx !== undefined && currentRoute.depth > 0) {
+    history.back();
+  } else {
+    currentRoute.lightboxIdx = null;
+    document.getElementById('artworkLightboxModal').classList.remove('is-open');
+  }
 }
 
 function openReadingsView() {
-  hideAllViews(true);
-  renderReadingsGrid();
-  document.getElementById('creativeView').classList.add('is-visible');
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  pushRoute('readings', null, null);
 }
 
 function renderReadingsGrid() {
@@ -2844,7 +2863,9 @@ async function handleProjectFormSubmit(e) {
 }
 
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') closeArtworkLightbox();
+  if (e.key === 'Escape' && document.getElementById('artworkLightboxModal').classList.contains('is-open')) {
+    closeArtworkLightbox();
+  }
 });
 </script>
 </body>
