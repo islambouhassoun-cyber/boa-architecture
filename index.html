@@ -1919,6 +1919,7 @@ let projectsData = DEFAULT_PROJECTS_DATA;
 let siteData = DEFAULT_SITE_DATA;
 let personalData = DEFAULT_PERSONAL_DATA;
 let toolsData = DEFAULT_TOOLS_DATA;
+let enDict = {};
 
 let currentLang = 'FR';
 let currentTheme = 'light';
@@ -1944,12 +1945,13 @@ async function fetchJsonWithFallback(url, fallback) {
 }
 
 async function initApp() {
-  const [loadedTexts, loadedProjects, loadedSite, loadedPersonal, loadedTools] = await Promise.all([
+  const [loadedTexts, loadedProjects, loadedSite, loadedPersonal, loadedTools, loadedEnDict] = await Promise.all([
     fetchJsonWithFallback('./data/texts.json', DEFAULT_TEXTS_DATA),
     fetchJsonWithFallback('./data/projects.json', DEFAULT_PROJECTS_DATA),
     fetchJsonWithFallback('./data/site.json', DEFAULT_SITE_DATA),
     fetchJsonWithFallback('./data/personal.json', DEFAULT_PERSONAL_DATA),
-    fetchJsonWithFallback('./data/tools.json', DEFAULT_TOOLS_DATA)
+    fetchJsonWithFallback('./data/tools.json', DEFAULT_TOOLS_DATA),
+    fetchJsonWithFallback('./data/translations.en.json', {})
   ]);
 
   textsData = { ...DEFAULT_TEXTS_DATA, ...(loadedTexts || {}) };
@@ -1957,6 +1959,7 @@ async function initApp() {
   siteData = loadedSite;
   personalData = loadedPersonal;
   toolsData = loadedTools;
+  enDict = (loadedEnDict && typeof loadedEnDict === 'object') ? loadedEnDict : {};
 
   if (siteData.accentColor) {
     document.documentElement.style.setProperty('--safety-orange', siteData.accentColor);
@@ -1975,12 +1978,33 @@ async function initApp() {
 
 window.addEventListener('DOMContentLoaded', initApp);
 
-// ==================== HELPERS ====================
+// ==================== TRANSLATION & HELPERS ====================
+function tr(frText, fallbackEn = '') {
+  const src = (frText === null || frText === undefined) ? '' : String(frText);
+  if (currentLang !== 'EN') return src;
+  const trimmed = src.trim();
+  if (!trimmed) return fallbackEn || '';
+  if (enDict && Object.prototype.hasOwnProperty.call(enDict, src) && enDict[src]) {
+    return enDict[src];
+  }
+  if (enDict && Object.prototype.hasOwnProperty.call(enDict, trimmed) && enDict[trimmed]) {
+    return enDict[trimmed];
+  }
+  return fallbackEn || src;
+}
+
 function escapeAttr(str) {
   return String(str || '')
     .replace(/&/g, '&amp;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+function escapeHtml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;');
 }
@@ -2019,7 +2043,7 @@ function getToolFallbackSvg(name) {
 function getCategoryLabel(catId) {
   if (currentLang !== 'EN') return catId || '';
   const found = (projectsData.categories || []).find(c => c.id === catId);
-  return (found && found.labelEn) ? found.labelEn : (catId || '');
+  return tr(catId || '', (found && found.labelEn) ? found.labelEn : '');
 }
 
 function imgFallbackAttr(label) {
@@ -2040,7 +2064,7 @@ function renderBrandIdentity() {
       : defaultBrandLogoSvg;
   }
   if (textsData.pageTitle) {
-    document.title = textsData.pageTitle;
+    document.title = tr(textsData.pageTitle, textsData.pageTitle);
   }
 }
 
@@ -2068,19 +2092,20 @@ function applyLanguage(lang) {
   }
 
   const dict = siteTranslations[lang] || siteTranslations.FR;
-  const setTxt = (id, key, customField, alwaysCustom = false) => {
+  const setTxt = (id, key, customField) => {
     const el = document.getElementById(id);
     if (!el) return;
-    const customVal = customField && textsData[customField] ? textsData[customField] : '';
-    if (customVal && (!isEn || alwaysCustom)) {
-      el.textContent = customVal;
+    const customVal = (customField && textsData[customField]) ? textsData[customField] : '';
+    if (customVal) {
+      const defaultFallback = (isEn && customVal === DEFAULT_TEXTS_DATA[customField]) ? (dict[key] || '') : '';
+      el.textContent = tr(customVal, defaultFallback);
     } else if (dict[key]) {
       el.textContent = dict[key];
     }
   };
 
   setTxt('heroKickerLabel', 'hero_kicker', 'heroKicker');
-  setTxt('heroTitleTxt', 'hero_title', 'heroTitle', true);
+  setTxt('heroTitleTxt', 'hero_title', 'heroTitle');
   setTxt('btnHeroWork', 'hero_btn1', 'heroBtn1');
   setTxt('btnHeroDiscuss', 'hero_btn2', 'heroBtn2');
   setTxt('heroManifestoTxt', 'hero_manifesto', 'heroManifesto');
@@ -2284,23 +2309,23 @@ function triggerHeroRipple(e) {
 
 // ==================== PROJECTS GRID & DETAIL ====================
 function renderProjectCardHtml(proj, idx) {
-  const isEn = currentLang === 'EN';
-  const title = isEn ? (proj.titleEn || proj.title || '') : (proj.title || '');
+  const title = tr(proj.title || '', proj.titleEn || '');
   const cat = getCategoryLabel(proj.categoryLabel);
+  const place = tr(proj.place || '', proj.placeEn || '');
   const cover = normalizeMediaUrl(proj.coverUrl);
   const allProjects = projectsData.projects || [];
   const realIdx = allProjects.indexOf(proj);
   const clickIdx = realIdx >= 0 ? realIdx : idx;
   return `
     <article class="project-card" onclick="openProjectView(${clickIdx})">
-      <div class="project-num-stamp mono">${proj.number || String(clickIdx + 1).padStart(2, '0')}</div>
+      <div class="project-num-stamp mono">${escapeHtml(proj.number || String(clickIdx + 1).padStart(2, '0'))}</div>
       <div class="project-square-media">
         <img src="${cover}" alt="${escapeAttr(title)}" loading="lazy" decoding="async" ${imgFallbackAttr(cover)}>
       </div>
       <div class="project-meta-box">
-        <span class="project-category">${cat}</span>
-        <h3 class="project-title">${title}</h3>
-        <span class="project-place">${proj.place || ''}</span>
+        <span class="project-category">${escapeHtml(cat)}</span>
+        <h3 class="project-title">${escapeHtml(title)}</h3>
+        <span class="project-place">${escapeHtml(place)}</span>
       </div>
     </article>`;
 }
@@ -2319,17 +2344,16 @@ function openProjectView(projKey) {
   if (!p) return;
   hideAllViews(true);
 
-  const isEn = currentLang === 'EN';
   const fallbackNum = String((typeof projKey === 'number' ? projKey : Math.max(0, list.indexOf(p))) + 1).padStart(2, '0');
   document.getElementById('projDetailNumber').textContent = p.number || fallbackNum;
   document.getElementById('projDetailCategory').textContent = getCategoryLabel(p.categoryLabel);
-  document.getElementById('projDetailPlace').textContent = p.place || '';
-  document.getElementById('projDetailTitle').textContent = isEn ? (p.titleEn || p.title || '') : (p.title || '');
-  document.getElementById('projDetailRole').textContent = isEn ? (p.roleEn || p.role || '') : (p.role || '');
-  document.getElementById('projDetailPhases').textContent = isEn ? (p.phasesEn || p.phases || '') : (p.phases || '');
-  document.getElementById('projDetailDeliverables').textContent = isEn ? (p.deliverablesEn || p.deliverables || '') : (p.deliverables || '');
-  document.getElementById('projDetailMaterials').textContent = isEn ? (p.materialsEn || p.materials || '') : (p.materials || '');
-  document.getElementById('projDetailBody').textContent = isEn ? (p.bodyEn || p.body || '') : (p.body || '');
+  document.getElementById('projDetailPlace').textContent = tr(p.place || '', p.placeEn || '');
+  document.getElementById('projDetailTitle').textContent = tr(p.title || '', p.titleEn || '');
+  document.getElementById('projDetailRole').textContent = tr(p.role || '', p.roleEn || '');
+  document.getElementById('projDetailPhases').textContent = tr(p.phases || '', p.phasesEn || '');
+  document.getElementById('projDetailDeliverables').textContent = tr(p.deliverables || '', p.deliverablesEn || '');
+  document.getElementById('projDetailMaterials').textContent = tr(p.materials || '', p.materialsEn || '');
+  document.getElementById('projDetailBody').textContent = tr(p.body || '', p.bodyEn || '');
 
   renderProjectSlidesDeck(p);
   document.getElementById('projectDetailView').classList.add('is-visible');
@@ -2342,7 +2366,7 @@ function renderProjectSlidesDeck(p) {
   const dict = siteTranslations[currentLang] || siteTranslations.FR;
 
   deck.innerHTML = (p.slides || []).filter(Boolean).map((slide, idx) => {
-    const title = isEn ? (slide.titleEn || slide.title || '') : (slide.title || '');
+    const title = tr(slide.title || '', slide.titleEn || '');
     const isCompare = slide.type === 'compare' || (slide.beforeUrl && slide.afterUrl && !slide.url);
     if (isCompare) {
       const beforeSrc = normalizeMediaUrl(slide.beforeUrl);
@@ -2361,8 +2385,8 @@ function renderProjectSlidesDeck(p) {
             <span class="badge-stamp-apres">${dict.badge_apres}</span>
           </div>
           <div class="slide-caption-bar">
-            <span>${title}</span>
-            <span class="slide-scale-badge mono">${slide.scale || ''}</span>
+            <span>${escapeHtml(title)}</span>
+            <span class="slide-scale-badge mono">${escapeHtml(slide.scale || '')}</span>
           </div>
         </div>`;
     }
@@ -2377,10 +2401,10 @@ function renderProjectSlidesDeck(p) {
         </div>
         <div class="slide-caption-bar">
           <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
-            <span>${title}</span>
+            <span>${escapeHtml(title)}</span>
             ${pdfBtn}
           </div>
-          <span class="slide-scale-badge mono">${slide.scale || ''}</span>
+          <span class="slide-scale-badge mono">${escapeHtml(slide.scale || '')}</span>
         </div>
       </div>`;
   }).join('');
@@ -2425,16 +2449,17 @@ function renderCompareCarousel() {
   const prevIdx = (activeCompareIndex - 1 + total) % total;
   const nextIdx = (activeCompareIndex + 1) % total;
   const activeProj = deck[activeCompareIndex];
+  const activeTitle = tr(activeProj.title || '', activeProj.titleEn || '');
 
   stage.innerHTML = `
     <div class="carousel-card is-side" onclick="selectCompareSlide(${prevIdx})">
-      <img class="side-preview-img" src="${normalizeMediaUrl(deck[prevIdx].afterUrl)}" alt="Preview" loading="lazy" decoding="async">
+      <img class="side-preview-img" src="${normalizeMediaUrl(deck[prevIdx].afterUrl)}" alt="${escapeAttr(tr(deck[prevIdx].title || '', deck[prevIdx].titleEn || 'Preview'))}" loading="lazy" decoding="async">
     </div>
     <div class="carousel-card is-active">
       <div class="active-slider-container" id="activeSliderBox">
-        <img class="slider-img-after" src="${normalizeMediaUrl(activeProj.afterUrl)}" alt="After" loading="lazy" decoding="async">
+        <img class="slider-img-after" src="${normalizeMediaUrl(activeProj.afterUrl)}" alt="${escapeAttr(activeTitle)}" loading="lazy" decoding="async">
         <div class="slider-clip-before" id="sliderClipBefore" style="width:${currentSliderPercent}%;">
-          <img src="${normalizeMediaUrl(activeProj.beforeUrl)}" alt="Before" loading="lazy" decoding="async">
+          <img src="${normalizeMediaUrl(activeProj.beforeUrl)}" alt="${escapeAttr(activeTitle)}" loading="lazy" decoding="async">
         </div>
         <div class="slider-handle-bar" id="sliderHandleBar" style="left:${currentSliderPercent}%;">
           <div class="slider-handle-knob">↔</div>
@@ -2444,7 +2469,7 @@ function renderCompareCarousel() {
       </div>
     </div>
     <div class="carousel-card is-side" onclick="selectCompareSlide(${nextIdx})">
-      <img class="side-preview-img" src="${normalizeMediaUrl(deck[nextIdx].afterUrl)}" alt="Preview" loading="lazy" decoding="async">
+      <img class="side-preview-img" src="${normalizeMediaUrl(deck[nextIdx].afterUrl)}" alt="${escapeAttr(tr(deck[nextIdx].title || '', deck[nextIdx].titleEn || 'Preview'))}" loading="lazy" decoding="async">
     </div>`;
 
   initActiveSliderDrag();
@@ -2483,16 +2508,18 @@ function renderSoftwareTools() {
   if (!grid) return;
   const isEn = currentLang === 'EN';
   const dict = siteTranslations[currentLang] || siteTranslations.FR;
-  const kicker = isEn ? dict.outils_kicker : (toolsData.kicker || dict.outils_kicker);
-  const title = isEn ? dict.outils_title : (toolsData.title || dict.outils_title);
+  const rawKicker = toolsData.kicker || dict.outils_kicker;
+  const rawTitle = toolsData.title || dict.outils_title;
+  const kicker = tr(rawKicker, (isEn && rawKicker === DEFAULT_TOOLS_DATA.kicker) ? dict.outils_kicker : '');
+  const title = tr(rawTitle, (isEn && rawTitle === DEFAULT_TOOLS_DATA.title) ? dict.outils_title : '');
   const toolsList = (toolsData && Array.isArray(toolsData.tools) && toolsData.tools.length)
     ? toolsData.tools
     : ((siteData && Array.isArray(siteData.tools) && siteData.tools.length) ? siteData.tools : softwareTools);
 
   grid.innerHTML = `
     <div class="tool-header-cell">
-      <span class="mono" style="font-size:10px; color:var(--text-muted); font-weight:700;">${kicker}</span>
-      <h3 style="font-size:15px; font-weight:800; text-transform:uppercase;">${title}</h3>
+      <span class="mono" style="font-size:10px; color:var(--text-muted); font-weight:700;">${escapeHtml(kicker)}</span>
+      <h3 style="font-size:15px; font-weight:800; text-transform:uppercase;">${escapeHtml(title)}</h3>
     </div>` +
     toolsList.map(tool => {
       const iconSrc = normalizeMediaUrl(tool.iconUrl);
@@ -2502,7 +2529,7 @@ function renderSoftwareTools() {
       return `
         <div class="tool-item-cell">
           <div class="tool-icon-media">${iconHtml}</div>
-          <span class="tool-label">${tool.name || ''}</span>
+          <span class="tool-label">${escapeHtml(tool.name || '')}</span>
         </div>`;
     }).join('');
 }
@@ -2510,17 +2537,16 @@ function renderSoftwareTools() {
 function renderServicesList() {
   const container = document.getElementById('servicesListStack');
   if (!container) return;
-  const isEn = currentLang === 'EN';
   const dict = siteTranslations[currentLang] || siteTranslations.FR;
   container.innerHTML = (siteData.services || []).map((srv, i) => `
     <div class="service-row-item">
-      <span class="service-num">${srv.num || ''}</span>
+      <span class="service-num">${escapeHtml(srv.num || '')}</span>
       <div class="service-body">
-        <h3>${isEn ? (srv.titleEn || srv.title || '') : (srv.title || '')}</h3>
-        <p>${isEn ? (srv.descEn || srv.desc || '') : (srv.desc || '')}</p>
+        <h3>${escapeHtml(tr(srv.title || '', srv.titleEn || ''))}</h3>
+        <p>${escapeHtml(tr(srv.desc || '', srv.descEn || ''))}</p>
         <div class="service-deliverables">
           <dt>${dict.deliverables_label} :</dt>
-          <dd>${isEn ? (srv.deliverablesEn || srv.deliverables || '') : (srv.deliverables || '')}</dd>
+          <dd>${escapeHtml(tr(srv.deliverables || '', srv.deliverablesEn || ''))}</dd>
         </div>
       </div>
       <div class="service-icon-box">${serviceIcons[i % serviceIcons.length]}</div>
@@ -2537,16 +2563,15 @@ function openTeamView() {
 function renderTeamMembers() {
   const grid = document.getElementById('teamCardsGrid');
   if (!grid) return;
-  const isEn = currentLang === 'EN';
   grid.innerHTML = (siteData.team || []).map(m => `
     <div class="team-card-member">
       <div class="team-portrait-box">
         <img src="${normalizeMediaUrl(m.photoUrl)}" alt="${escapeAttr(m.name || '')}" loading="lazy" decoding="async">
       </div>
       <div class="team-details-box">
-        <h3 style="font-size:20px; font-weight:800;">${m.name || ''}</h3>
-        <span class="mono" style="font-size:12px; color:var(--safety-orange); font-weight:700;">${isEn ? (m.roleEn || m.role || '') : (m.role || '')}</span>
-        <p style="font-size:13.5px; color:var(--text-muted); line-height:1.5; margin-top:8px;">${isEn ? (m.bioEn || m.bio || '') : (m.bio || '')}</p>
+        <h3 style="font-size:20px; font-weight:800;">${escapeHtml(m.name || '')}</h3>
+        <span class="mono" style="font-size:12px; color:var(--safety-orange); font-weight:700;">${escapeHtml(tr(m.role || '', m.roleEn || ''))}</span>
+        <p style="font-size:13.5px; color:var(--text-muted); line-height:1.5; margin-top:8px;">${escapeHtml(tr(m.bio || '', m.bioEn || ''))}</p>
       </div>
     </div>`).join('');
 }
@@ -2561,10 +2586,10 @@ function renderContactAccordion() {
     }
     const isExt = !url.startsWith('mailto:') && !url.startsWith('tel:');
     return `
-      <a class="contact-col" href="${url}" ${isExt ? 'target="_blank" rel="noopener noreferrer"' : ''}>
-        <div class="contact-icon-circle">${c.type === 'phone' ? phoneSvgIcon : (c.type || '')}</div>
+      <a class="contact-col" href="${escapeAttr(url)}" ${isExt ? 'target="_blank" rel="noopener noreferrer"' : ''}>
+        <div class="contact-icon-circle">${c.type === 'phone' ? phoneSvgIcon : escapeHtml(c.type || '')}</div>
         <div class="contact-col-meta">
-          <strong class="${c.id === 'email' ? 'contact-email-txt' : ''}">${c.label || ''}</strong>
+          <strong class="${c.id === 'email' ? 'contact-email-txt' : ''}">${escapeHtml(c.label || '')}</strong>
         </div>
         <span class="contact-arrow-indicator">↗</span>
       </a>`;
@@ -2585,7 +2610,7 @@ function renderArchiveFilters() {
   if (!bar) return;
   bar.innerHTML = (projectsData.categories || []).map((cat, idx) => `
     <button type="button" class="filter-btn-pill ${activeCategoryFilter === cat.id ? 'is-active' : ''}" onclick="setArchiveFilterByIndex(${idx})">
-      ${currentLang === 'EN' ? (cat.labelEn || cat.id) : cat.id}
+      ${escapeHtml(tr(cat.id, currentLang === 'EN' ? (cat.labelEn || cat.id) : ''))}
     </button>`).join('');
 }
 
@@ -2614,18 +2639,20 @@ function openArticlesIndexView() {
 
 function renderArticlesIndex() {
   const grid = document.getElementById('articlesSubpageGrid');
-  const isEn = currentLang === 'EN';
-  grid.innerHTML = (personalData.articles || []).map((a, idx) => `
-    <article class="article-thumb-card" onclick="openSingleArticle(${idx})">
-      <div class="article-thumb-media">
-        <img src="${normalizeMediaUrl(a.coverUrl)}" alt="${escapeAttr(isEn ? (a.titleEn || a.title || '') : (a.title || ''))}" loading="lazy" decoding="async">
-      </div>
-      <div class="article-thumb-meta">
-        <span class="article-thumb-tagline">${isEn ? (a.tagEn || a.tag || '') : (a.tag || '')}</span>
-        <h3 class="article-thumb-title">${isEn ? (a.titleEn || a.title || '') : (a.title || '')}</h3>
-        <span class="article-thumb-date">${isEn ? (a.dateEn || a.date || '') : (a.date || '')}</span>
-      </div>
-    </article>`).join('');
+  grid.innerHTML = (personalData.articles || []).map((a, idx) => {
+    const title = tr(a.title || '', a.titleEn || '');
+    return `
+      <article class="article-thumb-card" onclick="openSingleArticle(${idx})">
+        <div class="article-thumb-media">
+          <img src="${normalizeMediaUrl(a.coverUrl)}" alt="${escapeAttr(title)}" loading="lazy" decoding="async">
+        </div>
+        <div class="article-thumb-meta">
+          <span class="article-thumb-tagline">${escapeHtml(tr(a.tag || '', a.tagEn || ''))}</span>
+          <h3 class="article-thumb-title">${escapeHtml(title)}</h3>
+          <span class="article-thumb-date">${escapeHtml(tr(a.date || '', a.dateEn || ''))}</span>
+        </div>
+      </article>`;
+  }).join('');
 }
 
 function openSingleArticle(articleKey) {
@@ -2642,15 +2669,18 @@ function renderSingleArticle(articleKey) {
   if (!a) return;
   const isEn = currentLang === 'EN';
   document.getElementById('singleArticleAsideImg').src = normalizeMediaUrl(a.coverUrl);
-  document.getElementById('singleArticleCaption').textContent = isEn ? (a.captionEn || a.caption || '') : (a.caption || '');
-  document.getElementById('singleArticleTag').textContent = isEn ? (a.tagEn || a.tag || '') : (a.tag || '');
-  document.getElementById('singleArticleHeadline').textContent = isEn ? (a.titleEn || a.title || '') : (a.title || '');
-  document.getElementById('singleArticleDate').textContent = isEn ? (a.dateEn || a.date || '') : (a.date || '');
+  document.getElementById('singleArticleCaption').textContent = tr(a.caption || '', a.captionEn || '');
+  document.getElementById('singleArticleTag').textContent = tr(a.tag || '', a.tagEn || '');
+  document.getElementById('singleArticleHeadline').textContent = tr(a.title || '', a.titleEn || '');
+  document.getElementById('singleArticleDate').textContent = tr(a.date || '', a.dateEn || '');
   document.getElementById('singleArticleAuthor').textContent = (isEn ? 'By ' : 'Par ') + (a.author || 'Islam Bouhassoun');
-  document.getElementById('singleArticleReadTime').textContent = isEn ? (a.readTimeEn || a.readTime || '') : (a.readTime || '');
-  document.getElementById('singleArticleLead').textContent = isEn ? (a.leadEn || a.lead || '') : (a.lead || '');
-  const paras = isEn ? (a.paragraphsEn || a.paragraphs) : a.paragraphs;
-  document.getElementById('singleArticleBody').innerHTML = (paras || []).map(p => `<p>${p}</p>`).join('');
+  document.getElementById('singleArticleReadTime').textContent = tr(a.readTime || '', a.readTimeEn || '');
+  document.getElementById('singleArticleLead').textContent = tr(a.lead || '', a.leadEn || '');
+  const srcParas = Array.isArray(a.paragraphs) ? a.paragraphs : [];
+  const enParas = Array.isArray(a.paragraphsEn) ? a.paragraphsEn : [];
+  document.getElementById('singleArticleBody').innerHTML = srcParas
+    .map((p, i) => `<p>${escapeHtml(tr(p, enParas[i] || ''))}</p>`)
+    .join('');
 }
 
 function openArtworksView() {
@@ -2662,10 +2692,9 @@ function openArtworksView() {
 
 function renderArtworksGallery() {
   const grid = document.getElementById('artworksGalleryGrid');
-  const isEn = currentLang === 'EN';
   grid.innerHTML = (personalData.artworks || []).map((art, idx) => {
-    const title = isEn ? (art.titleEn || art.title || '') : (art.title || '');
-    const medium = isEn ? (art.mediumEn || art.medium || '') : (art.medium || '');
+    const title = tr(art.title || '', art.titleEn || '');
+    const medium = tr(art.medium || '', art.mediumEn || '');
     return `
       <article class="artwork-card" onclick="openArtworkLightbox(${idx})">
         <div class="artwork-frame-mat">
@@ -2673,15 +2702,15 @@ function renderArtworksGallery() {
             <img src="${normalizeMediaUrl(art.url)}" alt="${escapeAttr(title)}" loading="lazy" decoding="async">
           </div>
           <div class="artwork-hover-overlay">
-            <div class="artwork-overlay-title">${title}</div>
+            <div class="artwork-overlay-title">${escapeHtml(title)}</div>
             <div class="artwork-overlay-meta">
-              <span>${art.year || ''}</span><span>·</span><span>${art.dimensions || medium}</span>
+              <span>${escapeHtml(art.year || '')}</span><span>·</span><span>${escapeHtml(art.dimensions || medium)}</span>
             </div>
           </div>
         </div>
         <div class="artwork-caption-bottom">
-          <h3 class="artwork-caption-title">${title}</h3>
-          <div class="artwork-caption-meta">${art.year || ''} · ${medium}${art.dimensions ? ' · ' + art.dimensions : ''}</div>
+          <h3 class="artwork-caption-title">${escapeHtml(title)}</h3>
+          <div class="artwork-caption-meta">${escapeHtml(art.year || '')} · ${escapeHtml(medium)}${art.dimensions ? ' · ' + escapeHtml(art.dimensions) : ''}</div>
         </div>
       </article>`;
   }).join('');
@@ -2690,10 +2719,9 @@ function renderArtworksGallery() {
 function openArtworkLightbox(idx) {
   const art = (personalData.artworks || [])[idx];
   if (!art) return;
-  const isEn = currentLang === 'EN';
   document.getElementById('lightboxArtworkImg').src = normalizeMediaUrl(art.url);
-  document.getElementById('lightboxArtworkTitle').textContent = isEn ? (art.titleEn || art.title || '') : (art.title || '');
-  document.getElementById('lightboxArtworkMeta').textContent = `${art.year || ''} · ${isEn ? (art.mediumEn || art.medium || '') : (art.medium || '')}${art.dimensions ? ' · ' + art.dimensions : ''}`;
+  document.getElementById('lightboxArtworkTitle').textContent = tr(art.title || '', art.titleEn || '');
+  document.getElementById('lightboxArtworkMeta').textContent = `${art.year || ''} · ${tr(art.medium || '', art.mediumEn || '')}${art.dimensions ? ' · ' + art.dimensions : ''}`;
   document.getElementById('artworkLightboxModal').classList.add('is-open');
 }
 
@@ -2711,18 +2739,21 @@ function openReadingsView() {
 
 function renderReadingsGrid() {
   const grid = document.getElementById('creativeCardsGrid');
-  const isEn = currentLang === 'EN';
-  grid.innerHTML = (personalData.readings || []).map(item => `
-    <div class="creative-card-item">
-      <div class="creative-media-box">
-        <img src="${normalizeMediaUrl(item.url)}" alt="${escapeAttr(isEn ? (item.titleEn || item.title || '') : (item.title || ''))}" loading="lazy" decoding="async">
-      </div>
-      <div class="creative-info-box">
-        <h3 style="font-size:18px; font-weight:800;">${isEn ? (item.titleEn || item.title || '') : (item.title || '')}</h3>
-        <span class="mono" style="font-size:11px; color:var(--safety-orange); font-weight:700;">${isEn ? (item.mediumEn || item.medium || '') : (item.medium || '')}</span>
-        <span class="mono" style="font-size:11px; color:var(--text-muted);">${item.year || ''}</span>
-      </div>
-    </div>`).join('');
+  grid.innerHTML = (personalData.readings || []).map(item => {
+    const title = tr(item.title || '', item.titleEn || '');
+    const medium = tr(item.medium || '', item.mediumEn || '');
+    return `
+      <div class="creative-card-item">
+        <div class="creative-media-box">
+          <img src="${normalizeMediaUrl(item.url)}" alt="${escapeAttr(title)}" loading="lazy" decoding="async">
+        </div>
+        <div class="creative-info-box">
+          <h3 style="font-size:18px; font-weight:800;">${escapeHtml(title)}</h3>
+          <span class="mono" style="font-size:11px; color:var(--safety-orange); font-weight:700;">${escapeHtml(medium)}</span>
+          <span class="mono" style="font-size:11px; color:var(--text-muted);">${escapeHtml(item.year || '')}</span>
+        </div>
+      </div>`;
+  }).join('');
 }
 
 // ==================== DIRECT EMAIL SUBMISSION (NO MAILTO POPUP) ====================
