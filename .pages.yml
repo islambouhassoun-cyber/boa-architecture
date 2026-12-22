@@ -2,6 +2,15 @@ media:
   input: assets/images
   output: assets/images
 
+actions:
+  - name: translate_en
+    label: "Traduire tout en EN (IA)"
+    workflow: auto-translate.yml
+    confirm:
+      title: "Lancer la traduction IA ?"
+      message: "Traduit automatiquement tous les textes nouveaux ou modifiés en anglais (via Gemini AI)."
+      button: "Traduire maintenant"
+
 content:
   - name: texts
     label: Textes & Identité
