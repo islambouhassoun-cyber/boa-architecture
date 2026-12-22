@@ -20,11 +20,52 @@
     {
       "id": "brutalisme",
       "number": "01",
-      "categoryLabel": "RÉHABILITATION",
       "title": "Brutalisme revisité",
       "place": "Rennes · 2025",
       "role": "Concepteur principal",
-      "coverUrl": "assets/images/POV3 final-01-01.webp"
+      "coverUrl": "assets/images/POV3 final-01-01.webp",
+      "slides": [
+        {
+          "type": "standard",
+          "url": "assets/images/1-01.jpg"
+        },
+        {
+          "type": "standard",
+          "url": "assets/images/axono final état 1.jpg"
+        },
+        {
+          "type": "standard",
+          "url": "assets/images/intention3-03.jpg"
+        },
+        {
+          "type": "standard",
+          "url": "assets/images/axono 1-flou (1).webp"
+        },
+        {
+          "type": "standard",
+          "url": "assets/images/gabion-01.jpg"
+        },
+        {
+          "type": "standard",
+          "url": "assets/images/plan masse masse-01.jpg"
+        },
+        {
+          "type": "standard",
+          "url": "assets/images/RDC PLAN 200eme.jpg"
+        },
+        {
+          "type": "standard",
+          "url": "assets/images/A0 axono eclate copi-1.webp"
+        },
+        {
+          "type": "standard",
+          "url": "assets/images/POV3 final-01-01.webp"
+        },
+        {
+          "type": "standard",
+          "url": "assets/images/POVtree final-01-01.webp"
+        }
+      ]
     },
     {
       "id": "Gare de souppes",
