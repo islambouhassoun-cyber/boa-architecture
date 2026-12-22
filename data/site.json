@@ -43,13 +43,13 @@
       "num": "02",
       "title": "Plans et dossiers graphiques",
       "desc": "Production et mise au propre de documents lisibles pour l’étude, la coordination ou la présentation.",
-      "deliverables": "Plans 2D · coupes · détails · dossiers PC / PRO / DCE"
+      "deliverables": "Plans 2D · coupes · détails · dossiers ESQ / APS / APD / PC"
     },
     {
       "num": "03",
       "title": "Modélisation 3D / BIM",
       "desc": "Modèles structurés pour comprendre, coordonner et développer le projet avec précision.",
-      "deliverables": "Archicad · Revit · maquettes de coordination"
+      "deliverables": "maquettes 3D"
     },
     {
       "num": "04",
@@ -67,7 +67,7 @@
       "num": "06",
       "title": "Réhabilitation, patrimoine et réemploi",
       "desc": "Analyse de l’existant et développement de propositions attentives aux ressources, aux usages et à l’identité du lieu.",
-      "deliverables": "Diagnostic · stratégie · détails · représentation"
+      "deliverables": "Analyse de l'existant · scénarios de réemploi · intentions · représentation"
     }
   ],
   "team": [
